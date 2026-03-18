@@ -5,20 +5,20 @@ export default class extends BaseSchema {
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-      table.increments('id').primary()
+      table.increments('id').notNullable()
       table.string('full_name', 100).notNullable()
       table.string('pseudo', 50).unique().nullable()
       table.string('email', 150).notNullable().unique()
       table.string('phone', 20).unique().nullable()
       table.string('bio', 200).nullable()
       table.string('address', 100).nullable()
-      table.text('password').nullable()
+      table.text('password').notNullable()
       table.boolean('is_verified').defaultTo(false)
       // table.boolean('is_active').defaultTo(true)
       table.string('token_verification').nullable()
       table.timestamp('token_verification_expires_at').nullable()
-      table.timestamp('created_at').notNullable()
-      table.timestamp('updated_at').nullable()
+      table.timestamp('created_at').notNullable().defaultTo(this.now())
+      table.timestamp('updated_at').nullable().defaultTo(this.now())
     })
   }
 

@@ -1,7 +1,11 @@
 import { DateTime } from 'luxon'
-import { BaseModel, column, belongsTo } from '@adonisjs/lucid/orm'
-import type { BelongsTo } from '@adonisjs/lucid/types/relations'
+import { BaseModel, column, belongsTo, hasMany, manyToMany } from '@adonisjs/lucid/orm'
+import type { BelongsTo, HasMany, ManyToMany } from '@adonisjs/lucid/types/relations'
 import User from '#models/user'
+import Like from '#models/like'
+import Retweet from '#models/retweet'
+import Media from '#models/media'
+import Commentaire from '#models/commentaire'
 
 export default class Tweet extends BaseModel {
   // public static table = 'tweets'
@@ -20,4 +24,36 @@ export default class Tweet extends BaseModel {
 
   @belongsTo(() => User)
   declare user: BelongsTo<typeof User>
+
+  // Les Médias attachés au tweet
+  @hasMany(() => Media, { foreignKey: 'idTweet' })
+  declare medias: HasMany<typeof Media>
+
+  // Les Commentaires sous ce tweet
+  @hasMany(() => Commentaire, { foreignKey: 'idTweet' })
+  declare commentaires: HasMany<typeof Commentaire>
+
+  // Les entrées de Likes (utile pour compter ou vérifier la date d'un like)
+  @hasMany(() => Like, { foreignKey: 'idTweet' })
+  declare likes: HasMany<typeof Like>
+
+  // Les Utilisateurs qui ont liké (Relation Many-to-Many directe)
+  @manyToMany(() => User, {
+    pivotTable: 'likes',
+    pivotForeignKey: 'id_tweet',
+    pivotRelatedForeignKey: 'id_utilisateur',
+  })
+  declare utilisateursLikes: ManyToMany<typeof User>
+
+  // Les entrées de Retweets (utile pour compter)
+  @hasMany(() => Retweet, { foreignKey: 'idTweet' })
+  declare retweets: HasMany<typeof Retweet>
+
+  // Les Utilisateurs qui ont retweeté (Relation Many-to-Many directe)
+  @manyToMany(() => User, {
+    pivotTable: 'retweets',
+    pivotForeignKey: 'id_tweet',
+    pivotRelatedForeignKey: 'id_utilisateur',
+  })
+  declare utilisateursRetweets: ManyToMany<typeof User>
 }

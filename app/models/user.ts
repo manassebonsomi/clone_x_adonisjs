@@ -1,16 +1,28 @@
 import { DateTime } from 'luxon'
-import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm'
-import type { HasMany } from '@adonisjs/lucid/types/relations'
+import { BaseModel, column, hasMany, manyToMany } from '@adonisjs/lucid/orm'
+import type { HasMany, ManyToMany } from '@adonisjs/lucid/types/relations'
 import Tweet from '#models/tweet'
+import Like from '#models/like'
+import Commentaire from '#models/commentaire'
+import Retweet from '#models/retweet'
+import Message from '#models/message'
+import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
+import hash from '@adonisjs/core/services/hash'
+import { compose } from '@adonisjs/core/helpers'
 
-export default class User extends BaseModel {
+const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
+  uids: ['email'],
+  passwordColumnName: 'password',
+})
+
+export default class User extends compose(BaseModel, AuthFinder) {
   // public static table = 'users'
 
   @column({ isPrimary: true })
   declare id: number
 
-  @column()
-  declare full_name: string
+  @column({ columnName: 'full_name' })
+  declare name: string
 
   @column()
   declare pseudo: string
@@ -39,9 +51,49 @@ export default class User extends BaseModel {
   @column.dateTime({ columnName: 'token_verification_expires_at' })
   declare tokenVerificationExpiresAt: DateTime | null
 
+  /*
   @column.dateTime({ autoCreate: true, columnName: 'date_creation' })
-  declare dateCreation: DateTime
+  declare dateCreation: DateTime */
+
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
 
   @hasMany(() => Tweet)
   declare tweets: HasMany<typeof Tweet>
+
+  @hasMany(() => Like, { foreignKey: 'idUser' })
+  declare likes: HasMany<typeof Like>
+
+  @hasMany(() => Commentaire, { foreignKey: 'idUser' })
+  declare commentaires: HasMany<typeof Commentaire>
+
+  @hasMany(() => Retweet, { foreignKey: 'idUser' })
+  declare retweets: HasMany<typeof Retweet>
+
+  // Les Messages Privés envoyés par l'utilisateur
+  @hasMany(() => Message, { foreignKey: 'idExpediteur' })
+  declare messagesEnvoyes: HasMany<typeof Message>
+
+  // Les Messages Privés  reçus par l'utilisateur
+  @hasMany(() => Message, { foreignKey: 'idDestinataire' })
+  declare messagesRecus: HasMany<typeof Message>
+
+  // Les Abonnements (Les comptes que cet utilisateur suit)
+  @manyToMany(() => User, {
+    pivotTable: 'follows',
+    pivotForeignKey: 'id_follower',
+    pivotRelatedForeignKey: 'id_following',
+  })
+  declare abonnements: ManyToMany<typeof User>
+
+  // Les Abonnés (Les comptes qui suivent cet utilisateur)
+  @manyToMany(() => User, {
+    pivotTable: 'follows',
+    pivotForeignKey: 'id_following',
+    pivotRelatedForeignKey: 'id_follower',
+  })
+  declare abonnes: ManyToMany<typeof User>
 }
