@@ -1,6 +1,5 @@
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
 import db from '@adonisjs/lucid/services/db'
-import { create } from 'domain'
 
 export default class extends BaseSeeder {
   async run() {
