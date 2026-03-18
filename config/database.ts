@@ -1,36 +1,57 @@
-import app from '@adonisjs/core/services/app'
+// import app from '@adonisjs/core/services/app'
+import env from '#start/env'
 import { defineConfig } from '@adonisjs/lucid'
 
 const dbConfig = defineConfig({
-  /**
-   * Default connection used for all queries.
-   */
-  connection: 'sqlite',
-
-  /**
-   * Pretty-print SQL debug output in development logs.
-   */
-  prettyPrintDebugQueries: true,
-
+  connection: 'postgres',
   connections: {
-    /**
-     * SQLite connection (default).
-     */
-    sqlite: {
-      client: 'better-sqlite3',
+    postgres: {
+      client: 'pg',
       connection: {
-        filename: app.tmpPath('db.sqlite3'),
+        host: env.get('DB_HOST'),
+        port: env.get('DB_PORT'),
+        user: env.get('DB_USER'),
+        password: env.get('DB_PASSWORD'),
+        database: env.get('DB_DATABASE'),
       },
-      useNullAsDefault: true,
       migrations: {
         naturalSort: true,
         paths: ['database/migrations'],
       },
-      /**
-       * Emit SQL queries to the logger in development.
-       */
-      debug: app.inDev,
     },
+  },
+})
+
+// /* const dbConfig = defineConfig({
+//   /**
+//    * Default connection used for all queries.
+//    */
+//   connection: 'sqlite',
+
+//   /**
+//    * Pretty-print SQL debug output in development logs.
+//    */
+//   prettyPrintDebugQueries: true,
+
+//   connections: {
+//     /**
+//      * SQLite connection (default).
+//      */
+//     sqlite: {
+//       client: 'better-sqlite3',
+//       connection: {
+//         filename: app.tmpPath('db.sqlite3'),
+//       },
+//       useNullAsDefault: true,
+//       migrations: {
+//         naturalSort: true,
+//         paths: ['database/migrations'],
+//       },
+//       /**
+//        * Emit SQL queries to the logger in development.
+//        */
+//       debug: app.inDev,
+//     }, */
 
     /**
      * PostgreSQL connection.
@@ -109,7 +130,7 @@ const dbConfig = defineConfig({
     //   },
     //   debug: app.inDev,
     // },
-  },
-})
+//   },
+// })
 
 export default dbConfig

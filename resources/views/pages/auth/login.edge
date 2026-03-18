@@ -1,34 +1,63 @@
-@layout()
-  <div class="form-container">
-    <div>
-      <h1> Login </h1>
-      <p>
-        Enter your email and password below to log in
-      </p>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    <title>Se connecter</title>
+</head>
+<body>
+    <!-- PAGE SE CONNECTER1 -->
+     <!-- header(cfr Header Page Compte.html) -->
+    <header class="header_compte">
+        <nav class="flex-row nav-compte">
+            <ul class="flex-row icone-X-entete">
+                <li class="ul-li"><a href="/"><img class="icone-quitter" src="{{ asset('images/round_16171663.png') }}" alt="" ></a></li>
+            </ul>
+            <ul class="flex-row icX">
+                <li class="ul-li"><a href="/"><img class="iconX-header" src="{{ asset('images/icone de X.jpg') }}" alt=""></a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Main de connecter1 -->
+    <main class="main-connecter1 flex-column">
+        <!-- connexion par un compte déjà créer -->
+        <section class="conteneur-compteCréer flex-column">
+            <h1>Connectez-vous à X</h1>
+            <div class="conteneurConnexion flex-column">
+                <!-- Choix de compte pour se connecter -->
+                <ul class="flex-column conteneurConnexion  listStyleNone">
+                    <li class="flex-row connecterCompte"><img src="{{ asset('images/google.png') }}" alt="" class="img-compte"><a href="" class="txtblack">Se connecter avec Google</a></li>
+                    <li class="flex-row connecterCompte"><img src="{{ asset('images/AAPL.png') }}" alt="" class="img-compte"><a href="" class="txtblack">Se connecter avec Apple</a></li>
+                    <li class="OU-ligne flex-row">
+                        <hr>
+                        <span class="txtwhite">OU</span>
+                        <hr>
+                    </li>
+                </ul>
+                <!-- Se connecter en insérant les informations -->
 
-    <div>
-      @form({ route: 'session.store', method: 'POST' })
-        <div>
-          @field.root({ name: 'email' })
-            @!field.label({ text: 'Email' })
-            @!input.control({ type: 'email' })
-            @!field.error()
-          @end
-        </div>
+                <!--  <form> -->
+            <form id="loginForm_e1" class="auth-form" autocomplete="on" novalidate>
+                <div class="conteneurConnexion flex-column">
+                    <div class="flex-column save">
+                        <input type="text" id="loginInfo" placeholder="Numéro téléphone ou adresse email" required>
+                    </div>
+                    <ul class="flex-column conteneurConnexion  listStyleNone">
 
-        <div>
-          @field.root({ name: 'password' })
-            @!field.label({ text: 'Password' })
-            @!input.control({ type: 'password' })
-            @!field.error()
-          @end
-        </div>
+                            <button type="submit" class="txtblack btn-next auth-next">Suivant</button>
 
-        <div>
-          @!button({ text: 'Login', type: 'submit' })
-        </div>
-      @end
-    </div>
-  </div>
-@end
+                        <li class=" flex-row monDePasseOublié text-dec-none"><a href="" class="txtwhite connexion">Mot de passe oublié?</a></li>
+                    </ul>
+                </div>
+                <!--  </form> -->
+            </form>
+            </div>
+        </section>
+        <section class="pasDeCompte">
+            <p class="text-dec-none">Vous n'avez pas de compte ? <a href="/signup" class="txtbleu text-dec-none">Inscrivez-vous</a></p>
+        </section>
+    </main>
+    <script src="{{ asset('js/login.js') }}"></script>
+</body>
+</html>

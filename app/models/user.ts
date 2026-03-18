@@ -1,24 +1,47 @@
-import { UserSchema } from '#database/schema'
-import hash from '@adonisjs/core/services/hash'
-import { compose } from '@adonisjs/core/helpers'
-import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
+import { DateTime } from 'luxon'
+import { BaseModel, column, hasMany } from '@adonisjs/lucid/orm'
+import type { HasMany } from '@adonisjs/lucid/types/relations'
+import Tweet from '#models/tweet'
 
-/**
- * User model represents a user in the application.
- * It extends UserSchema and includes authentication capabilities
- * through the withAuthFinder mixin.
- */
-export default class User extends compose(UserSchema, withAuthFinder(hash)) {
-  /**
-   * Get the user's initials from their full name or email.
-   * Returns the first letter of first and last name if available,
-   * otherwise returns the first two characters of the email username.
-   */
-  get initials() {
-    const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
-    if (first && last) {
-      return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
-    }
-    return `${first.slice(0, 2)}`.toUpperCase()
-  }
+export default class User extends BaseModel {
+  // public static table = 'users'
+
+  @column({ isPrimary: true })
+  declare id: number
+
+  @column()
+  declare full_name: string
+
+  @column()
+  declare pseudo: string
+
+  @column()
+  declare email: string
+
+  @column()
+  declare phone: string | null
+
+  @column()
+  declare bio: string | null
+
+  @column()
+  declare adress: string | null
+
+  @column({ serializeAs: null })
+  declare password: string
+
+  @column()
+  declare is_verified: boolean
+
+  @column()
+  declare token_verification: string | null
+
+  @column.dateTime({ columnName: 'token_verification_expires_at' })
+  declare tokenVerificationExpiresAt: DateTime | null
+
+  @column.dateTime({ autoCreate: true, columnName: 'date_creation' })
+  declare dateCreation: DateTime
+
+  @hasMany(() => Tweet)
+  declare tweets: HasMany<typeof Tweet>
 }

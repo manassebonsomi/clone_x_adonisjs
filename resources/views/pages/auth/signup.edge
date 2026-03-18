@@ -1,50 +1,98 @@
-@layout()
-  <div class="form-container">
-    <div>
-      <h1> Signup </h1>
-      <p>
-        Enter your details below to create your account
-      </p>
-    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    <title>Création compte</title>
+</head>
+<body>
+    <!-- PAGE COMPTE -->
+     <!-- header -->
+    <header class="header_compte">
+        <nav class="flex-row nav-compte">
+            <ul class="flex-row icone-X-entete">
+                <li class="ul-li"><a href="/"><img class="icone-quitter" src="{{ asset('images/round_16171663.png') }}" alt="" ></a></li>
+            </ul>
+            <ul class="flex-row icX">
+                <li class="ul-li"><a href="/"><img class="iconX-header" src="{{ asset('images/icone de X.jpg') }}" alt=""></a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- Partie main compte -->
+    <main class="main-compte flex-column">
+        <div class="formulaire-compte flex-column">
 
-    <div>
-      @form({ route: 'new_account.store', method: 'POST' })
-        <div>
-          @field.root({ name: 'fullName' })
-            @!field.label({ text: 'Full name' })
-            @!input.control()
-            @!field.error()
-          @end
+            <!--  <form> -->
+            <!-- premier formulaire -->
+        <form id="registerForm" class="auth-form" autocomplete="on" novalidate>
+            <section class="first-formulaire flex-column">
+                <!-- insertion des données -->
+                <div class="conteneur-données flex-column">
+                    <h1>Créer votre compte</h1>
+                    <div class="flex-column save">
+                        <input id="regName" name="name" type="text" required placeholder="Nom et prénom">
+                        <input id="regPhone" name="phone" type="tel" required placeholder="Téléphone">
+                        <input id="regEmail" name="email" type="email" required placeholder="Adresse Email" style="display:none;">
+                    </div>
+                </div>
+                <!-- Utilisez email or phone? -->
+                <div class="conteneur-email flex-row">
+                    <p id="useEmail" class="switch">Utiliser un email</p>
+                    <p id="usePhone" class="switch" style="display:none;">Utiliser un numéro de téléphone</p>
+                </div>
+            </section>
+            <!-- second formulaire -->
+            <section class="flex-column born">
+                <h2>Date de naissance</h2>
+                <div><p>Cette information ne sera pas affichée publiquement. Confirmez votre âge,même si ce compte
+                    est pour une entreprise, un animal de compagnie ou autre chose.</p>
+                </div>
+                <div class="date_born flex-row">
+                    <select id="regMois" name="mois">
+                        <option value="">Mois</option>
+                        <optgroup class="optiongroupe">
+                            <option value="Janvier">Janvier</option>
+                            <option value="Février">Février</option>
+                            <option value="Mars">Mars</option>
+                            <option value="Avril">Avril</option>
+                            <option value="Mai">Mai</option>
+                            <option value="Juin">Juin</option>
+                            <option value="Juillet">Juillet</option>
+                            <option value="Aout">Aout</option>
+                            <option value="Septembre">Septembre</option>
+                            <option value="Octobre">Octobre</option>
+                            <option value="Novembre">Novembre</option>
+                            <option value="Décembre">Décembre</option>
+                        </optgroup>
+                    </select>
+                    <select id="regJour" name="Jour">
+                        <option value="">Jour</option>
+                        <optgroup class="optiongroupe">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </optgroup>
+                    </select>
+                    <select id="regAnnee" name="annee">
+                        <option value="">Année</option>
+                        <optgroup class="optiongroupe" >
+                            <option value="2000">2000</option>
+                            <option value="2001">2001</option>
+                            <option value="2002">2002</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </section>
+            <div class="conteneur-suivant flex-row">
+                <button type="submit" id="next-step" class="auth-next">Suivant</button>
+            </div>
+         </form>
+                <!--  </form> -->
         </div>
+    </main>
+    <!-- FOOTER COMPTE -->
 
-        <div>
-          @field.root({ name: 'email' })
-            @!field.label({ text: 'Email' })
-            @!input.control({ type: 'email', autocomplete: 'email' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @field.root({ name: 'password' })
-            @!field.label({ text: 'Password' })
-            @!input.control({ type: 'password', autocomplete: 'new-password' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @field.root({ name: 'passwordConfirmation' })
-            @!field.label({ text: 'Confirm password' })
-            @!input.control({ type: 'password', autocomplete: 'new-password' })
-            @!field.error()
-          @end
-        </div>
-
-        <div>
-          @!button({ text: 'Sign up', type: 'submit' })
-        </div>
-      @end
-    </div>
-  </div>
-@end
+    <script src="{{ asset('js/register.js') }}"></script>
+</body>
+</html>

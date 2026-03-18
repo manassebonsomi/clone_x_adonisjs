@@ -1,23 +1,90 @@
-@layout()
-  <div class="hero">
-    <h1>It works — welcome to the simplicity of a Hypermedia app</h1>
-    <p>A lightweight foundation for building modern web interfaces — straightforward, flexible, and true to the web's core simplicity.</p>
-  </div>
-
-  <div class="cards">
-    <a href="https://insiders.adonisjs.com/docs/v7-alpha/introduction" target="_blank">
-      <h3>Official Docs &nbsp;›</h3>
-      <p>Comprehensive reference for building with AdonisJS</p>
-    </a>
-
-    <a href="https://adocasts.com/" target="_blank">
-      <h3>Adocasts &nbsp;›</h3>
-      <p>Guided video tutorials for everyday development</p>
-    </a>
-
-    <a href="https://discord.gg/vDcEjq6" target="_blank">
-      <h3>Discord &nbsp;›</h3>
-      <p>Connect with developers building with AdonisJS every day</p>
-    </a>
-  </div>
-@end
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    <title>Authentification</title>
+   <!-- @vite(['resources/js/app.js']) -->
+</head>
+<body>
+    <!-- PARTIE MAIN -->
+    <main class="flex-row index_main">
+        <!-- Insertion icone X partie gauche -->
+        <div class="conteneur-img-icone flex-row ">
+            <img class="iconeX" src="{{ asset('images/icone de X.jpg') }}" alt="">
+        </div>
+        <!-- partie droite connexion -->
+        <div class="flex-column contenair_index_main">
+            <!-- conteneur contenant le titre comment ça marche -->
+            <div class="contenair_index_main_div1">
+                <p><span class="big-C">ç</span>a se passe maintenant</p>
+            </div>
+            <!-- partie inscription -->
+            <div class="contenair_index_main_div2 flex-column">
+                <h2 class="txtwhite">Inscrivez-vous.</h2>
+                <ul class="flex-column ul_index ul-li">
+                    <li class="ul_index-li text-dec-none flex-row iconR"><img src="{{ asset('images/google.png') }}" alt="" class="img-compte"><a href="" class="txtblack">S'inscrire avec Google</a></li>
+                    <li class="ul_index-li text-dec-none flex-row iconR"><img src="{{ asset('images/AAPL.png') }}" alt="" class="img-compte"><a href="" class="txtblack">S'inscrire avec Apple</a></li>
+                    <li class="OU flex-row">
+                        <hr>
+                        <span class="txtwhite">OU</span>
+                        <hr>
+                    </li>
+                    <li class="ul_index-li text-dec-none Creer_compte"><a href="/signup" class="txtwhite">Créer un compte</a></li>
+                    <li class="text-dec-none txtgray">En vous inscrivant, vous acceptez les <a href="" class="txtbleu">Conditions d'utilisations</a> et la <a href="" class="txtbleu">Politique de confidentialité.</a> notamment l'<a href="" class="txtbleu">utilisation des cookies.</a></li>
+                </ul>
+            </div>
+            <!-- déjà un compte(connexion) -->
+            <div class="contenair_index_main_div3 flex-column">
+                <h3 class="txtwhite">Vous avez déjà un compte?</h3>
+                <ul class="ul-li">
+                    <li class="ul_index-li text-dec-none connecter"><a href="/login" class="txtbleu connexion">Se connecter</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <!-- PARTIE FOOTER POUR INDEX  -->
+    <footer class="footer_index">
+        <ul class="flex-row index_footer_ul ul-li">
+            <li class="text-dec-none"><a href="">A propos</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Télécharger l'application X</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Grok</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Centre d'assistance</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Conditions d'utilisation</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Politique de Confidentialité</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Politique relative aux cookies</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Accessibilité</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Informations sur les publicités</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Blog</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Carrières</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Ressources de la marque</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Publicité</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Marketing</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">X pour les professionnels</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Développeurs</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Répertoire</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">Paramètres</a></li>
+            <li>&#124</li>
+            <li class="text-dec-none"><a href="">&#169 2025 X Corp</a></li>
+        </ul>
+    </footer>
+</body>
+</html>
