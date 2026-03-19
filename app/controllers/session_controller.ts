@@ -37,7 +37,13 @@ export default class SessionController {
       return response.redirect().back()
     }
 
-    // Si le compte existe, on garde l'identifiant en session et on passe à l'étape 2
+    // Vérification de l'état du compte
+    if (!utilisateur.is_verified) {
+      session.flash('errors.identifiant', "Votre compte n'est pas encore vérifié. Veuillez finaliser votre inscription grâce au code envoyé par email.")
+      return response.redirect().back()
+    }
+
+    // Si le compte existe et verifié, on garde l'identifiant en session et on passe à l'étape 2
     session.put('login_identifiant', payload.email)
     return response.redirect('/login/s2')
   }

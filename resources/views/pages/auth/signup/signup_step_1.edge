@@ -51,6 +51,11 @@
                         @if(errorMap?.email)
                           <p class="" style="color: red;">{{ errorMap.email }}</p>
                         @end
+                        @if(flashMessages.has('errors.mail'))
+                          <div class="" style="color: red;">
+                            {{ flashMessages.get('errors.mail') }}
+                          </div>
+                        @endif
                     </div>
                 </div>
                 <!-- Utilisez email or phone? -->

@@ -1,5 +1,6 @@
 import User from '#models/user'
 import type { HttpContext } from '@adonisjs/core/http'
+import { DateTime } from 'luxon'
 import vine from '@vinejs/vine'
 import mail from '@adonisjs/mail/services/main'
 import VerifyEmailNotification from '#mails/verify_email_notification'
@@ -30,14 +31,14 @@ function mapErrors(errors: ValidationErrorItem[]) {
 
 export default class NewAccountController {
 
-  async showStep1({ view }: HttpContext) {
-    return view.render('pages/auth/signup/signup_step_1')
-  }
-
   public async accueil({ view, auth }: HttpContext) {
     const user = auth.user!
     await user
     return view.render('pages/accueil')
+  }
+
+  async showStep1({ view }: HttpContext) {
+    return view.render('pages/auth/signup/signup_step_1')
   }
 
   async processStep1({ request, session, response, view }: HttpContext) {
@@ -46,7 +47,8 @@ export default class NewAccountController {
         fullname: vine.string().trim().minLength(3).maxLength(100),
         email: vine.string().email().normalizeEmail().unique({
           table: 'users',
-          column: 'email'
+          column: 'email',
+          filter: (db) => db.where('is_verified', true)
         }),
       })
     )
@@ -65,6 +67,7 @@ export default class NewAccountController {
       )
      }
 
+    /*
     const existingUser = await User.findBy('email', payload.email)
 
       if (existingUser) {
@@ -77,14 +80,28 @@ export default class NewAccountController {
         })
       )
       }
+      */
 
     // Génération d'un code OTP numérique à 6 chiffres
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
 
+    /*
+    const utilisateur = await User.firstOrNew({ email: payload.email })
+    utilisateur.name = payload.fullname
+    utilisateur.token_verification = otpCode
+    await utilisateur.save()
+      */
+    const utilisateur = await User.updateOrCreate(
+      { email: payload.email },
+      {
+        name: payload.fullname,
+        token_verification: otpCode,
+        tokenVerificationExpiresAt: DateTime.now().plus({ minutes: 30 }),
+      }
+    )
+
     // Stockage en session
-    session.put('register_data', { nom: payload.fullname, email: payload.email })
-    session.put('register_otp', otpCode)
-    session.put('otp_verified', false) // Sécurité pour l'étape 3
+    session.put('register_email', utilisateur.email)
 
     const info = { email: payload.email, name: payload.fullname, code: otpCode }
     await mail.send(new VerifyEmailNotification(info))
@@ -93,10 +110,10 @@ export default class NewAccountController {
   }
 
   async showStep2({ view, session, response }: HttpContext) {
-    if (!session.has('register_data')) {
+    if (!session.has('register_email')) {
       return response.redirect('/signup/s1')
     }
-    const email = session.get('register_data').email
+    const email = session.get('register_email')
     return view.render('pages/auth/signup/signup_step_2', { email })
   }
 
@@ -115,30 +132,31 @@ export default class NewAccountController {
       return response.redirect().back()
     }
 
-    const expectedCode = session.get('register_otp')
+    const email = session.get('register_email')
+    // Récupération de l'utilisateur en BDD
+    const utilisateur = await User.findBy('email', email)
 
-    if (payload.code !== expectedCode) {
+    if (!utilisateur || utilisateur.token_verification !== payload.code) {
       session.flash('errors.code', 'Le code de vérification est incorrect.')
       return response.redirect().back()
     }
 
-    // Le code est bon, on autorise le passage à l'étape 3
-    session.put('otp_verified', true)
+    utilisateur.token_verification = null
+    utilisateur.is_verified = true
+    await utilisateur.save()
     return response.redirect('/signup/s3')
   }
 
   async showStep3({ view, session, response }: HttpContext) {
     // On s'assure que l'utilisateur a bien validé son email
-    if (!session.get('otp_verified')) {
+    if (!session.get('register_email')) {
       return response.redirect('/signup/s1')
     }
     return view.render('pages/auth/signup/signup_step_3')
   }
 
   async processStep3({ request, session, response, auth }: HttpContext) {
-    if (!session.get('otp_verified') || !session.has('register_data')) {
-      return response.redirect('/signup/s1')
-    }
+    const email = session.get('register_email')
 
     const step3Schema = vine.compile(
       vine.object({
@@ -160,25 +178,18 @@ export default class NewAccountController {
       return response.redirect().back()
       }
 
-    const userData = session.get('register_data')
-
     try {
-      // Création en base de données
-      const utilisateur = await User.create({
-        name: userData.nom,
-        email: userData.email,
-       // pseudo: payload.pseudo,
-        password: payload.password
-      })
+      const utilisateur = await User.findByOrFail('email', email)
 
-      // Nettoyage complet de la session
-      session.forget('register_data')
-      session.forget('register_otp')
-      session.forget('otp_verified')
+      // Mise à jour finale en base de données
+      // utilisateur.pseudo = payload.pseudo
+      utilisateur.password = payload.password
+      await utilisateur.save()
 
+      // Nettoyage
+      session.forget('register_email')
       // Connexion automatique
       await auth.use('web').login(utilisateur)
-
       return response.redirect('/accueil')
 
     } catch (error) {

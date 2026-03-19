@@ -12,7 +12,7 @@ export default class extends BaseSchema {
       table.string('phone', 20).unique().nullable()
       table.string('bio', 200).nullable()
       table.string('address', 100).nullable()
-      table.text('password').notNullable()
+      table.text('password').nullable()
       table.boolean('is_verified').defaultTo(false)
       // table.boolean('is_active').defaultTo(true)
       table.string('token_verification').nullable()

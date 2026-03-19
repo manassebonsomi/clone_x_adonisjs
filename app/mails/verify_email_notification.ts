@@ -1,7 +1,7 @@
 import { BaseMail } from '@adonisjs/mail'
 
 export default class VerifyEmailNotification extends BaseMail {
-  subject = 'Vérifiez votre adresse e-mail'
+  subject = 'Code vérification du compte'
 
   constructor(private user: { email: string, name: string, code: string }) {
     super()

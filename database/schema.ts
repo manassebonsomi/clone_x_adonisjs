@@ -120,7 +120,7 @@ export class UserSchema extends BaseModel {
   @column()
   declare address: string | null
   @column({ serializeAs: null })
-  declare password: string
+  declare password: string | null
   @column()
   declare isVerified: boolean | null
   @column()
