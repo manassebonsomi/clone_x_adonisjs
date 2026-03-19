@@ -56,6 +56,7 @@ export default class Tweet extends BaseModel {
     pivotTable: 'retweets',
     pivotForeignKey: 'id_tweet',
     pivotRelatedForeignKey: 'id_user',
+    pivotColumns: ['date_retweet']
   })
   declare utilisateursRetweets: ManyToMany<typeof User>
 }

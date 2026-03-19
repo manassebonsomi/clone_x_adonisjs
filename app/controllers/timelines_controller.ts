@@ -11,13 +11,18 @@ export default class TimelineController {
       .preload('utilisateursLikes', (query) => {
         query.where('users.id', user.id)
       })
+      .preload('utilisateursRetweets', (query) => {
+        query.where('id_user', auth.user!.id)
+      })
       .withCount('commentaires')
       .withCount('retweets')
+      .withCount('utilisateursRetweets')
       .withCount('likes')
       .orderBy('datePublication', 'desc')
       .limit(50)
 
-    // console.log(tweets)
+    //console.log("=========================")
+    //console.log(tweets)
 
     return view.render('pages/timeline', { tweets, user })
   }

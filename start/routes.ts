@@ -5,6 +5,7 @@ import ForgotPasswordController from '#controllers/forgot_passwords_controller'
 import TimelineController from '#controllers/timelines_controller'
 import TweetsController from '#controllers/tweets_controller'
 import LikesController from '#controllers/likes_controller'
+import RetweetsController from '#controllers/retweets_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -43,6 +44,8 @@ router
     router.delete('/tweets/:id', [TweetsController, 'destroy'])
 
     router.post('/tweets/:id/like', [LikesController, 'toggle'])
-    
+
+    router.post('/tweets/:id/retweet', [RetweetsController, 'toggle'])
+
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())

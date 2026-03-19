@@ -27,6 +27,7 @@ export type ScannedRoutes = {
     'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'likes.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -66,6 +67,7 @@ export type ScannedRoutes = {
     'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
     'tweets.store': { paramsTuple?: []; params?: {} }
     'likes.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   PUT: {
