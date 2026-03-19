@@ -22,6 +22,7 @@ export type ScannedRoutes = {
     'password.reset.step3': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
     'timeline.index': { paramsTuple?: []; params?: {} }
+    'timeline.store': { paramsTuple?: []; params?: {} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -57,6 +58,7 @@ export type ScannedRoutes = {
     'forgot_password.process_step_1': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_2': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
+    'timeline.store': { paramsTuple?: []; params?: {} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
 }

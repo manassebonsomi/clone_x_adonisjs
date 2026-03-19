@@ -34,5 +34,6 @@ router
   .group(() => {
     // router.get('accueil', [controllers.NewAccount, 'accueil'])
     router.get('home', [TimelineController, 'index'])
+    router.post('/tweets', [TimelineController, 'store'])
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())
