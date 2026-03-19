@@ -5,6 +5,7 @@
 
 export const controllers = {
   ForgotPasswords: () => import('#controllers/forgot_passwords_controller'),
+  Likes: () => import('#controllers/likes_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Session: () => import('#controllers/session_controller'),
   Timelines: () => import('#controllers/timelines_controller'),

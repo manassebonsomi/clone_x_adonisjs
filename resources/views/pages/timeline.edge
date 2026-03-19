@@ -133,9 +133,25 @@
               <button class="hover:text-green-400 flex items-center space-x-2">
                 <span>🔄</span> <span>{{ tweet.$extras.retweets_count }}</span>
               </button>
-              <button class="hover:text-red-400 flex items-center space-x-2">
-                <span>❤️</span> <span>{{ tweet.$extras.likes_count }}</span>
-              </button>
+
+              @let(aLike = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
+
+                <form action="/tweets/{{ tweet.$attributes.id }}/like" method="POST">
+                  {{ csrfField() }}
+                  <button type="submit" class="flex items-center space-x-2 group transition {{ aLike ? 'text-red-500' : 'hover:text-red-400' }}">
+                    <div class="p-2 rounded-full {{ aLike ? 'bg-red-900/20' : 'group-hover:bg-red-900/30' }}">
+                      @if(aLike)
+                        ❤️
+                      @else
+                        🤍
+                      @end
+                    </div>
+                    <span class="{{ aLike ? 'font-bold' : '' }}">
+                      {{ tweet.$extras.likes_count || 0 }}
+                    </span>
+                  </button>
+                </form>
+
             </div>
           </div>
         </div>

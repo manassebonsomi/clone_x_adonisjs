@@ -7,7 +7,10 @@ export default class TimelineController {
     // Récupération des tweets avec les relations
     // On trie par date de création décroissante (plus récent en haut)
     const tweets = await Tweet.query()
-      .preload('user') // Chargement de l'auteur
+      .preload('user')
+      .preload('utilisateursLikes', (query) => {
+        query.where('users.id', user.id)
+      })
       .withCount('commentaires')
       .withCount('retweets')
       .withCount('likes')

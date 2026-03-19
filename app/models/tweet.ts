@@ -43,7 +43,7 @@ export default class Tweet extends BaseModel {
   @manyToMany(() => User, {
     pivotTable: 'likes',
     pivotForeignKey: 'id_tweet',
-    pivotRelatedForeignKey: 'id_utilisateur',
+    pivotRelatedForeignKey: 'id_user',
   })
   declare utilisateursLikes: ManyToMany<typeof User>
 
