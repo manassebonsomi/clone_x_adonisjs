@@ -3,6 +3,7 @@ import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 import ForgotPasswordController from '#controllers/forgot_passwords_controller'
 import TimelineController from '#controllers/timelines_controller'
+import TweetsController from '#controllers/tweets_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -34,6 +35,9 @@ router
   .group(() => {
     // router.get('accueil', [controllers.NewAccount, 'accueil'])
     router.get('home', [TimelineController, 'index'])
-    router.post('/tweets', [TimelineController, 'store'])
+    router.post('/tweets', [TweetsController, 'store'])
+    router.get('/tweets/:id/edit', [TweetsController, 'edit'])
+    router.put('/tweets/:id', [TweetsController, 'update'])
+    router.delete('/tweets/:id', [TweetsController, 'destroy'])
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())

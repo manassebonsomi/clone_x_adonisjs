@@ -28,7 +28,6 @@
       <div class="mb-4">
         <div class="flex items-center justify-between p-3 hover:bg-gray-900 rounded-full cursor-pointer transition">
           <div class="flex items-center space-x-3">
-            {{-- Avatar par défaut --}}
             <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
               {{ user.name ? user.name.charAt(0).toUpperCase() : 'U' }}
             </div>
@@ -76,15 +75,16 @@
               </button>
             </div>
             @if(flashMessages.has('error.contenu'))
-            <div class="" style="color: red;">
+            <p class="text-red-500 text-sm mt-1">
               {{ flashMessages.get('error.contenu') }}
-            </div>
+            </p>
             @endif
             @if(flashMessages.has('success'))
-            <div class="" style="color: green;">
+            <p class="text-green-500 text-sm mt-1">
               {{ flashMessages.get('success') }}
-            </div>
+            </p>
             @endif
+            
           </div>
         </div>
       </form>
@@ -93,6 +93,22 @@
     <div class="divide-y divide-gray-800">
       @each(tweet in tweets)
       <div class="p-4 hover:bg-gray-900/50 transition cursor-pointer">
+
+        @if(auth.user && auth.user.id === tweet.$attributes.idUser)
+          <div class="text-white flex space-x-4 justify-end">
+            <a href="/tweets/{{ tweet.$attributes.id }}/edit" class="text-gray-500 hover:text-blue-500">
+              ✏️ Modifier
+            </a>
+
+            <form action="/tweets/{{ tweet.$attributes.id }}?_method=DELETE" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer ce tweet ?');">
+              {{ csrfField() }}
+              <button type="submit" class="text-white-500 hover:text-red-500">
+                🗑️ Supprimer
+              </button>
+            </form>
+          </div>
+        @end
+
         <div class="flex space-x-3">
           <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
             {{ tweet.user.name ? tweet.user.name.charAt(0).toUpperCase() : 'U' }}

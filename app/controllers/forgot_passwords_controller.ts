@@ -6,10 +6,6 @@ import mail from '@adonisjs/mail/services/main'
 
 export default class ForgotPasswordController {
 
-  // ==========================================
-  // ÉTAPE 1 : Demande de réinitialisation (Email)
-  // ==========================================
-
   async showStep1({ view }: HttpContext) {
     return view.render('pages/auth/forgotmdp/forgot_password_step_1')
   }
@@ -60,10 +56,6 @@ export default class ForgotPasswordController {
     return response.redirect().toRoute('password.reset.step2')
   }
 
-  // ==========================================
-  // ÉTAPE 2 : Vérification du Code OTP
-  // ==========================================
-
   async showStep2({ view, session, response }: HttpContext) {
     if (!session.has('reset_email')) {
       return response.redirect().toRoute('password.reset.step1')
@@ -98,10 +90,6 @@ export default class ForgotPasswordController {
     session.put('reset_verified', true)
     return response.redirect().toRoute('password.reset.step3')
   }
-
-  // ==========================================
-  // ÉTAPE 3 : Nouveau mot de passe
-  // ==========================================
 
   async showStep3({ view, session, response }: HttpContext) {
     if (!session.get('reset_verified')) {

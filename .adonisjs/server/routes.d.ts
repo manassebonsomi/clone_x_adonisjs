@@ -22,7 +22,10 @@ export type ScannedRoutes = {
     'password.reset.step3': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
     'timeline.index': { paramsTuple?: []; params?: {} }
-    'timeline.store': { paramsTuple?: []; params?: {} }
+    'tweets.store': { paramsTuple?: []; params?: {} }
+    'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'tweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -36,6 +39,7 @@ export type ScannedRoutes = {
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
     'timeline.index': { paramsTuple?: []; params?: {} }
+    'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -48,6 +52,7 @@ export type ScannedRoutes = {
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
     'timeline.index': { paramsTuple?: []; params?: {} }
+    'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'new_account.process_step_1': { paramsTuple?: []; params?: {} }
@@ -58,8 +63,14 @@ export type ScannedRoutes = {
     'forgot_password.process_step_1': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_2': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
-    'timeline.store': { paramsTuple?: []; params?: {} }
+    'tweets.store': { paramsTuple?: []; params?: {} }
     'session.logout': { paramsTuple?: []; params?: {} }
+  }
+  PUT: {
+    'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+  }
+  DELETE: {
+    'tweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {
