@@ -31,11 +31,12 @@ function mapErrors(errors: ValidationErrorItem[]) {
 
 export default class NewAccountController {
 
+  /*
   public async accueil({ view, auth }: HttpContext) {
     const user = auth.user!
     await user
-    return view.render('pages/accueil')
-  }
+    return view.render('pages/home')
+  } */
 
   async showStep1({ view }: HttpContext) {
     return view.render('pages/auth/signup/signup_step_1')
@@ -192,7 +193,7 @@ export default class NewAccountController {
       session.forget('register_email')
       // Connexion automatique
       await auth.use('web').login(utilisateur)
-      return response.redirect('/accueil')
+      return response.redirect('/home')
 
     } catch (error) {
       session.flash('error.compte', 'Erreur lors de la création du compte.')

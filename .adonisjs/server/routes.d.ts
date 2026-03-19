@@ -21,7 +21,7 @@ export type ScannedRoutes = {
     'forgot_password.process_step_2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
-    'new_account.accueil': { paramsTuple?: []; params?: {} }
+    'timeline.index': { paramsTuple?: []; params?: {} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -34,7 +34,7 @@ export type ScannedRoutes = {
     'password.reset.step1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
-    'new_account.accueil': { paramsTuple?: []; params?: {} }
+    'timeline.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -46,7 +46,7 @@ export type ScannedRoutes = {
     'password.reset.step1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
-    'new_account.accueil': { paramsTuple?: []; params?: {} }
+    'timeline.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'new_account.process_step_1': { paramsTuple?: []; params?: {} }

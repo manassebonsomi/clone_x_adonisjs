@@ -100,7 +100,7 @@ export default class SessionController {
 
       // Redirection vers la Timeline
       // session.flash('success', 'Bon retour sur X !')
-      return response.redirect('/accueil')
+      return response.redirect('/home')
 
     } catch (error) {
       session.flash('error', 'Une erreur inattendue est survenue.')

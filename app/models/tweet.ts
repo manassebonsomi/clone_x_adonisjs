@@ -17,12 +17,14 @@ export default class Tweet extends BaseModel {
   declare contenu: string
 
   @column.dateTime({ autoCreate: true, columnName: 'date_publication' })
-  declare datePublicationt: DateTime
+  declare datePublication: DateTime
 
-  @column()
-  declare id_user: number
+  @column({ columnName: 'id_user' })
+  declare idUser: number
 
-  @belongsTo(() => User)
+  @belongsTo(() => User, {
+    foreignKey: 'idUser'
+  })
   declare user: BelongsTo<typeof User>
 
   // Les Médias attachés au tweet
@@ -53,7 +55,7 @@ export default class Tweet extends BaseModel {
   @manyToMany(() => User, {
     pivotTable: 'retweets',
     pivotForeignKey: 'id_tweet',
-    pivotRelatedForeignKey: 'id_utilisateur',
+    pivotRelatedForeignKey: 'id_user',
   })
   declare utilisateursRetweets: ManyToMany<typeof User>
 }

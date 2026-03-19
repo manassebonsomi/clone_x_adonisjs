@@ -2,6 +2,7 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 import ForgotPasswordController from '#controllers/forgot_passwords_controller'
+import TimelineController from '#controllers/timelines_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -31,6 +32,7 @@ router
 
 router
   .group(() => {
-    router.get('accueil', [controllers.NewAccount, 'accueil'])
+    // router.get('accueil', [controllers.NewAccount, 'accueil'])
+    router.get('home', [TimelineController, 'index'])
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())
