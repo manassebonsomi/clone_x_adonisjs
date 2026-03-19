@@ -1,30 +1,36 @@
-/*
-|--------------------------------------------------------------------------
-| Routes file
-|--------------------------------------------------------------------------
-|
-| The routes file is used for defining the HTTP routes.
-|
-*/
-
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
+import ForgotPasswordController from '#controllers/forgot_passwords_controller'
 
 router.on('/').render('pages/home').as('home')
 
 router
   .group(() => {
-    router.get('signup', [controllers.NewAccount, 'create'])
-    router.post('signup', [controllers.NewAccount, 'store'])
+    router.get('signup/s1', [controllers.NewAccount, 'showStep1'])
+    router.post('signup/e1', [controllers.NewAccount, 'processStep1'])
+    router.get('signup/s2', [controllers.NewAccount, 'showStep2'])
+    router.post('signup/e2', [controllers.NewAccount, 'processStep2'])
+    router.get('signup/s3', [controllers.NewAccount, 'showStep3'])
+    router.post('signup/e3', [controllers.NewAccount, 'processStep3'])
 
-    router.get('login', [controllers.Session, 'create'])
-    router.post('login', [controllers.Session, 'store'])
-  })
-  .use(middleware.guest())
+    router.get('login/s1', [controllers.Session, 'showStep1'])
+    router.post('login/e1', [controllers.Session, 'processStep1'])
+    router.get('login/s2', [controllers.Session, 'showStep2'])
+    router.post('login/e2', [controllers.Session, 'processStep2'])
+  }).use(middleware.guest())
+
+  router.group(() => {
+    router.get('/password/reset', [ForgotPasswordController, 'showStep1']).as('password.reset.step1')
+    router.post('/password/reset', [ForgotPasswordController, 'processStep1'])
+    router.get('/password/reset/verify', [ForgotPasswordController, 'showStep2']).as('password.reset.step2')
+    router.post('/password/reset/verify', [ForgotPasswordController, 'processStep2'])
+    router.get('/password/reset/new', [ForgotPasswordController, 'showStep3']).as('password.reset.step3')
+    router.post('/password/reset/new', [ForgotPasswordController, 'processStep3'])
+  }).use(middleware.guest())
 
 router
   .group(() => {
-    router.post('logout', [controllers.Session, 'destroy'])
-  })
-  .use(middleware.auth())
+    router.get('accueil', [controllers.NewAccount, 'accueil'])
+    router.post('logout', [controllers.Session, 'logout'])
+  }).use(middleware.auth())

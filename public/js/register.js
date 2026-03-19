@@ -1,4 +1,4 @@
-/* ------ SWITCH EMAIL OR PHONE ----------------*/ 
+/* ------ SWITCH EMAIL OR PHONE ----------------*/
 const phoneField = document.getElementById("regPhone");
 const emailField = document.getElementById("regEmail");
 const usePhone = document.getElementById("usePhone");
@@ -66,9 +66,6 @@ if(regForm){
     // Sauvegarde temporaire
     localStorage.setItem("registerData", JSON.stringify(user));
 
-    alert("Étape 1 enregistrée");
-    window.location.href = "compte_two.html";
-        
     });
 }
 
@@ -94,43 +91,6 @@ if (regForm_e2) {
       return;
     }
 
-    // Construction utilisateur final
-    const newUser = {
-      id: Date.now(),
-      name: dataUser.name,
-      username: dataUser.email
-        ? dataUser.email.split("@")[0]
-        : "user" + Date.now(),
-      email: dataUser.email || "",
-      phone: dataUser.phone || "",
-      password: pass,
-      profilePicture: null,
-      bio: null,
-      location: null,
-      website: null,
-      createdAt: new Date().toISOString(),
-      followers: 0,
-      following: 0
-    };
 
-    try {
-      const response = await fetch("http://localhost:3000/users", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newUser)
-      });
-
-      if (response.status === 201) {
-        alert("Compte créé avec succès");
-        localStorage.removeItem("registerData");
-        window.location.href = "one_connect.html";
-      } else {
-        alert("Erreur lors de l'inscription");
-      }
-
-    } catch (error) {
-      console.error("Erreur :", error);
-      alert("Erreur réseau");
-    }
   });
 }

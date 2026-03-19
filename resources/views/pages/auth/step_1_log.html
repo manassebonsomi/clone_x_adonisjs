@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOG 1</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-gray-900">
+  <div class="w-full max-w-md p-8 bg-black border border-gray-800 rounded-2xl">
+    <div class="flex justify-center mb-6">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="h-10 w-10 fill-white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.964H5.078z"></path></svg>
+    </div>
+
+    <h1 class="text-3xl font-bold text-white mb-8 text-center">Connectez-vous à X</h1>
+
+    <form action="/login/e1" method="POST" class="space-y-6">
+      {{ csrfField() }}
+
+      <div>
+        <label class="block text-sm text-gray-400">Adresse email ou @nom_d_utilisateur</label>
+        <input type="text" name="identifiant" value="{{ old('identifiant') || '' }}" autofocus class="mt-1 w-full px-4 py-3 bg-transparent border {{ flashMessages.has('errors.identifiant') ? 'border-red-500' : 'border-gray-700' }} rounded-md text-white outline-none focus:border-blue-500">
+        @if(flashMessages.has('error.email'))
+        <div class="" style="color: red;">
+          {{ flashMessages.get('error.email') }}
+        </div>
+        @endif
+        @if(flashMessages.has('errors.identifiant'))
+        <div class="" style="color: red;">
+          {{ flashMessages.get('errors.identifiant') }}
+        </div>
+        @endif
+      </div>
+
+      <button type="submit" class="w-full py-3 bg-white text-black font-bold rounded-full hover:bg-gray-200">Suivant</button>
+    </form>
+
+    <p class="mt-6 text-gray-500 text-sm text-center">
+      Vous n'avez pas de compte ? <a href="" class="text-blue-500 hover:underline">Inscrivez-vous</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

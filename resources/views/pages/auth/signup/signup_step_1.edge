@@ -23,17 +23,34 @@
     <main class="main-compte flex-column">
         <div class="formulaire-compte flex-column">
 
+          @if(errors && errors.length)
+            <div class="" style="color: red;">
+              <p class="">Merci de corriger les erreurs suivantes :</p>
+              <ul class="">
+                @each(error in errors)
+                  <li>{{ error.message }}</li>
+                @end
+              </ul>
+            </div>
+          @end
             <!--  <form> -->
             <!-- premier formulaire -->
-        <form id="registerForm" class="auth-form" autocomplete="on" novalidate>
+        <form action="/signup/e1" method="POST" id="registerForm" class="auth-form" autocomplete="on" novalidate>
+          {{csrfField()}}
             <section class="first-formulaire flex-column">
                 <!-- insertion des données -->
                 <div class="conteneur-données flex-column">
                     <h1>Créer votre compte</h1>
                     <div class="flex-column save">
-                        <input id="regName" name="name" type="text" required placeholder="Nom et prénom">
-                        <input id="regPhone" name="phone" type="tel" required placeholder="Téléphone">
-                        <input id="regEmail" name="email" type="email" required placeholder="Adresse Email" style="display:none;">
+                        <input id="regName"  name="fullname" value="{{ values?.fullname ?? '' }}" type="text" required placeholder="Nom et prénom">
+                        @if(errorMap?.fullname)
+                          <p class="" style="color: red;">{{ errorMap.fullname }}</p>
+                        @end
+                        <input id="regPhone" name="phone" value="{{ values?.phone ?? '' }}" type="tel" required placeholder="Téléphone">
+                        <input id="regEmail" name="email" value="{{ values?.email ?? '' }}"type="email" required placeholder="Adresse Email">
+                        @if(errorMap?.email)
+                          <p class="" style="color: red;">{{ errorMap.email }}</p>
+                        @end
                     </div>
                 </div>
                 <!-- Utilisez email or phone? -->
@@ -93,6 +110,8 @@
     </main>
     <!-- FOOTER COMPTE -->
 
-    <script src="{{ asset('js/register.js') }}"></script>
+    <!-- <script src="{{ asset('js/register.js') }}"></script> -->
 </body>
 </html>
+
+

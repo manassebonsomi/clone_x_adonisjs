@@ -38,16 +38,28 @@
                 <!-- Se connecter en insérant les informations -->
 
                 <!--  <form> -->
-            <form id="loginForm_e1" class="auth-form" autocomplete="on" novalidate>
+            <form action="/login/e1" method="POST" id="loginForm_e1" class="auth-form" autocomplete="on" novalidate>
+                {{csrfField()}}
                 <div class="conteneurConnexion flex-column">
                     <div class="flex-column save">
-                        <input type="text" id="loginInfo" placeholder="Numéro téléphone ou adresse email" required>
-                    </div>
+                        <input type="email" name="email" id="loginInfo" value="{{ values?.email ?? '' }}" placeholder="Numéro téléphone ou adresse email" required>
+                        @if(flashMessages.has('error.email'))
+                        <div class="" style="color: red;">
+                          {{ flashMessages.get('error.email') }}
+                        </div>
+                        @endif
+                        @if(flashMessages.has('errors.identifiant'))
+                        <div class="" style="color: red;">
+                          {{ flashMessages.get('errors.identifiant') }}
+                        </div>
+                        @endif
+
+                      </div>
                     <ul class="flex-column conteneurConnexion  listStyleNone">
 
                             <button type="submit" class="txtblack btn-next auth-next">Suivant</button>
 
-                        <li class=" flex-row monDePasseOublié text-dec-none"><a href="" class="txtwhite connexion">Mot de passe oublié?</a></li>
+                        <li class=" flex-row monDePasseOublié text-dec-none"><a href="/password/reset" class="txtwhite connexion">Mot de passe oublié?</a></li>
                     </ul>
                 </div>
                 <!--  </form> -->
@@ -55,9 +67,9 @@
             </div>
         </section>
         <section class="pasDeCompte">
-            <p class="text-dec-none">Vous n'avez pas de compte ? <a href="/signup" class="txtbleu text-dec-none">Inscrivez-vous</a></p>
+            <p class="text-dec-none">Vous n'avez pas de compte ? <a href="/signup/s1" class="txtbleu text-dec-none">Inscrivez-vous</a></p>
         </section>
     </main>
-    <script src="{{ asset('js/login.js') }}"></script>
+    <!-- <script src="{{ asset('js/login.js') }}"></script> -->
 </body>
 </html>

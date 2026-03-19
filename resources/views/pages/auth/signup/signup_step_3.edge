@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    <title>Mot de passe et username</title>
+</head>
+<body>
+    <!-- PAGE SE CONNECTER2 -->
+    <!-- header(cfr Header Page Compte.html) -->
+    <header class="header_compte">
+        <nav class="flex-row nav-compte">
+            <ul class="flex-row icone-X-entete">
+                <li class="ul-li"><a href="/"><img class="icone-quitter" src="{{ asset('images/round_16171663.png') }}" alt="" ></a></li>
+            </ul>
+            <ul class="flex-row icX">
+                <li class="ul-li"><a href="/"><img class="iconX-header" src="{{ asset('images/icone de X.jpg') }}" alt=""></a></li>
+            </ul>
+        </nav>
+    </header>
+    <!--  Main de connecter2 -->
+    <main class="main-connecter2 flex-column">
+        <!--  <form> -->
+        <div class="conteneurSectionConnecter2 flex-column">
+            <section class="MotDePasse flex-column">
+                <h1>Entrez votre mot de passe</h1>
+        <form action="/signup/e3" method="POST" id="registerForm_e2" class="auth-form" autocomplete="on" novalidate>
+          {{ csrfField() }}
+
+          <div class="saisieMotDePasse flex-column">
+            <input type="password" name="password" id="regPass" placeholder="Mot de passe" autocomplete="current-password" required>
+              </div>
+              @if(flashMessages.has('error.password'))
+              <div class="" style="color: red;">
+                {{ flashMessages.get('error.password') }}
+              </div>
+            @endif
+
+            </section>
+            <section class="validéConnexion flex-column">
+                <ul class="flex-column conteneurConnexion  listStyleNone">
+                    <button type="submit" id="register" class="txtblack btn-next auth-next">Créer le compte</button>
+                </ul>
+            <!--  </form> -->
+        </form>
+
+                <section class="pasDeCompte compteNonExistant">
+                    <p class="text-dec-none ">Vous n'avez pas de compte ? <a href="/signup/s1" class="txtbleu text-dec-none">Inscrivez-vous</a></p>
+                </section>
+            </section>
+        </div>
+    </main>
+    <!-- <script src="{{ asset('js/register.js') }}"></script> -->
+</body>
+
+</html>
