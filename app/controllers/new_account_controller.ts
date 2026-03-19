@@ -48,7 +48,9 @@ export default class NewAccountController {
         email: vine.string().email().normalizeEmail().unique({
           table: 'users',
           column: 'email',
-          filter: (db) => db.where('is_verified', true)
+          filter: (db) => {
+            db.where('is_verified', true)
+          }
         }),
       })
     )
