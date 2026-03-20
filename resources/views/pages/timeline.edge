@@ -84,7 +84,7 @@
               {{ flashMessages.get('success') }}
             </p>
             @endif
-            
+
           </div>
         </div>
       </form>
@@ -128,16 +128,19 @@
 
             <div class="flex justify-between mt-3 max-w-md text-gray-500">
               <button class="hover:text-blue-400 flex items-center space-x-2">
-                <span>💬</span> <span>{{ tweet.$extras.commentaires_count }}</span>
+                <a href="/tweets/{{ tweet.$attributes.id }}/comments" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
+                  <span>💬</span>
+                </a>
+                <span>{{ tweet.$extras.commentaires_count }}</span>
               </button>
               <button class="hover:text-green-400 flex items-center space-x-2">
                 <span>🔄</span> <span>{{ tweet.$extras.retweets_count }}</span>
               </button>
-              
+
               @let(hasRetweeted = tweet.retweeters && tweet.retweeters.length > 0)
               <form action="/tweets/{{ tweet.$attributes.id }}/retweet" method="POST">
                 {{ csrfField() }}
-                <button type="submit" 
+                <button type="submit"
                   class="flex items-center space-x-2 group transition {{ hasRetweeted ? 'text-green-500' : 'hover:text-green-500' }}">
                   <div class="p-2 rounded-full {{ hasRetweeted ? 'bg-green-500/10' : 'group-hover:bg-green-500/10' }}">
                     <span class="text-lg">🔄</span>
@@ -157,7 +160,7 @@
                       @if(aLike)
                         ❤️
                       @else
-                        🤍
+                        ♡
                       @end
                     </div>
                     <span class="{{ aLike ? 'font-bold' : '' }}">
@@ -178,10 +181,10 @@
 
   <aside class="w-1/4 p-4 sticky top-0 h-screen">
     <div class="bg-gray-900 rounded-2xl p-4">
-      <h2 class="text-xl font-bold mb-4">Ce qu'il se passe</h2>
-      <p class="text-gray-500 text-sm">Bientôt : Faire un commentaire pour le tweet, afficher les commentaires du tweet...</p>
+      <h2 class="text-xl font-bold mb-4">Ce qu'il se passe ===</h2>
       <p class="text-gray-500 text-sm">Bientôt : Gestion de retweets...</p>
-      <p class="text-gray-500 text-sm">Bientôt : Gestion de followers, following...</p>
+      <p class="text-gray-500 text-sm">Bientôt : Gestion de followers, following, et vision des tweets de ses follows uniquement...</p>
+      <p class="text-gray-500 text-sm">Bientôt : Authentication 2FA...</p>
       <p class="text-gray-500 text-sm">Bientôt : Gestion de blockage des users...</p>
       <p class="text-gray-500 text-sm">Bientôt : Intégration Grok IA pour les tendances...</p>
     </div>

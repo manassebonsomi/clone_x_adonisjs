@@ -16,6 +16,9 @@ export default class Retweet extends BaseModel {
   @column({ columnName: 'id_tweet' })
   declare idTweet: number
 
+  @column()
+  declare contenu: string
+
   @column.dateTime({ autoCreate: true, columnName: 'date_retweet' })
   declare dateRetweet: DateTime
 

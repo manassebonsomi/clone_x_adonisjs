@@ -1,10 +1,9 @@
-// app/controllers/tweets_controller.ts
 import type { HttpContext } from '@adonisjs/core/http'
 import Tweet from '#models/tweet'
 import vine from '@vinejs/vine'
 
 export default class TweetsController {
-  
+
     async store({ request, response, auth, session }: HttpContext) {
     // Validation du contenu
     const tweetSchema = vine.compile(
@@ -42,7 +41,7 @@ export default class TweetsController {
     return view.render('pages/tweets/edit', { tweet })
   }
 
- 
+
   async update({ params, request, response, auth, session }: HttpContext) {
     const tweet = await Tweet.findOrFail(params.id)
 
@@ -61,9 +60,9 @@ export default class TweetsController {
        payload = await request.validateUsing(updateSchema)
     } catch (error){
       session.flash('error.contenu', 'Contenu Invalide.')
-        return response.redirect().back()       
+        return response.redirect().back()
         }
-        
+
     tweet.contenu = payload.contenu
     await tweet.save()
 

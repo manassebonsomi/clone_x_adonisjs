@@ -26,6 +26,11 @@ export type ScannedRoutes = {
     'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.comments': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'likes.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
@@ -42,6 +47,8 @@ export type ScannedRoutes = {
     'password.reset.step3': { paramsTuple?: []; params?: {} }
     'timeline.index': { paramsTuple?: []; params?: {} }
     'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.comments': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -55,6 +62,8 @@ export type ScannedRoutes = {
     'password.reset.step3': { paramsTuple?: []; params?: {} }
     'timeline.index': { paramsTuple?: []; params?: {} }
     'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.comments': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   POST: {
     'new_account.process_step_1': { paramsTuple?: []; params?: {} }
@@ -66,15 +75,18 @@ export type ScannedRoutes = {
     'forgot_password.process_step_2': { paramsTuple?: []; params?: {} }
     'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
     'tweets.store': { paramsTuple?: []; params?: {} }
+    'comments.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'likes.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   PUT: {
     'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
   DELETE: {
     'tweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'comments.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

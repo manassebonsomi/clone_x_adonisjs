@@ -69,7 +69,7 @@
     "@vinejs/vine": "^4.3.0",
     "better-sqlite3": "^12.6.2",
     "edge.js": "^6.5.0",
-    "lucid": "^2.21.0",
+    "lucid": "^0.0.1",
     "luxon": "^3.7.2",
     "pg": "^8.20.0",
     "reflect-metadata": "^0.2.2"

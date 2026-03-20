@@ -6,6 +6,7 @@ import TimelineController from '#controllers/timelines_controller'
 import TweetsController from '#controllers/tweets_controller'
 import LikesController from '#controllers/likes_controller'
 import RetweetsController from '#controllers/retweets_controller'
+import CommentsController from '#controllers/comments_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -42,6 +43,13 @@ router
     router.get('/tweets/:id/edit', [TweetsController, 'edit'])
     router.put('/tweets/:id', [TweetsController, 'update'])
     router.delete('/tweets/:id', [TweetsController, 'destroy'])
+
+
+    router.get('/tweets/:id/comments', [CommentsController, 'comments'])
+    router.post('/tweets/:id/comments', [CommentsController, 'store'])
+    router.get('/comments/:id/edit', [CommentsController, 'edit'])
+    router.put('/comments/:id', [CommentsController, 'update'])
+    router.delete('/comments/:id', [CommentsController, 'destroy'])
 
     router.post('/tweets/:id/like', [LikesController, 'toggle'])
 

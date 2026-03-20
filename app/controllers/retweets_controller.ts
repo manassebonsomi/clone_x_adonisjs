@@ -20,6 +20,7 @@ export default class RetweetsController {
     } else {
       // Sinon, on ajoute le retweet (Attach)
       await tweet.related('utilisateursRetweets').attach([user.id])
+
     }
 
     return response.redirect().back()
