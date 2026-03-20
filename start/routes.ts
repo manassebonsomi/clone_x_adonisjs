@@ -53,6 +53,8 @@ router
 
     router.post('/tweets/:id/like', [LikesController, 'toggle'])
 
+    router.get('/tweets/:id', [RetweetsController, 'show']).as('tweets.show')
+    router.post('/tweets/:id', [RetweetsController, 'index'])
     router.post('/tweets/:id/retweet', [RetweetsController, 'toggle'])
 
     router.post('logout', [controllers.Session, 'logout'])

@@ -49,7 +49,7 @@ export default class CommentsController {
   // Validation du contenu du commentaire
   const validation = vine.compile(
     vine.object({
-      contenu: vine.string().trim().minLength(1),
+      contenu: vine.string().trim().minLength(1).maxLength(280)
     })
   )
 
