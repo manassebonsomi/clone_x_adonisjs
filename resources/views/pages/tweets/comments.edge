@@ -58,9 +58,6 @@
               </a>
               <span>{{ tweet.$extras.commentaires_count }}</span>
             </button>
-            <button class="hover:text-green-400 flex items-center space-x-2">
-              <span>🔄</span> <span>{{ tweet.$extras.retweets_count }}</span>
-            </button>
 
             @let(hasRetweeted = tweet.retweeters && tweet.retweeters.length > 0)
             <form action="/tweets/{{ tweet.$attributes.id }}/retweet" method="POST">

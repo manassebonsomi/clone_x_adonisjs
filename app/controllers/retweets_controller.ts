@@ -76,8 +76,8 @@ export default class RetweetsController {
     session.flash('error', 'Contenu Invalide.')
     return response.redirect().back()
     }
-  // Création du commentaire
 
+  // Création du Retweet
   await Retweet.create({
     contenu: data.contenu,
     idUser: user.id,

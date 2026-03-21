@@ -47,16 +47,16 @@ export default class Tweet extends BaseModel {
   })
   declare utilisateursLikes: ManyToMany<typeof User>
 
-  // Les entrées de Retweets (utile pour compter)
+  // Les entrées de Retweets
   @hasMany(() => Retweet, { foreignKey: 'idTweet' })
   declare retweets: HasMany<typeof Retweet>
 
-  // Les Utilisateurs qui ont retweeté (Relation Many-to-Many directe)
+  // Les Utilisateurs qui ont retweeté
   @manyToMany(() => User, {
     pivotTable: 'retweets',
     pivotForeignKey: 'id_tweet',
     pivotRelatedForeignKey: 'id_user',
-    pivotColumns: ['date_retweet']
+    pivotColumns: ['date_retweet', 'contenu']
   })
   declare utilisateursRetweets: ManyToMany<typeof User>
 }

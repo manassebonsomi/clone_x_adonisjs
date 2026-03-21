@@ -70,6 +70,7 @@ export default class CommentsController {
   })
 
   // Redirection vers la page des commentaires du tweet
+  session.flash('success', 'Commenter avec succès !')
   return response.redirect().toPath(`/tweets/${tweet.id}/comments`)
   }
 
