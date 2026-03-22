@@ -9,26 +9,36 @@
 <body class="bg-gray-900">
 <div class="flex flex-row min-h-screen bg-black text-white">
 
-  {{-- SIDEBAR GAUCHE (Inchangée) --}}
+  {{-- SIDEBAR GAUCHE --}}
   <aside class="w-1/4 border-r border-gray-800 p-4 sticky top-0 h-screen">
     <div class="mb-8 px-4">
        <svg viewBox="0 0 24 24" class="h-8 w-8 fill-white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.964H5.078z"></path></svg>
     </div>
     <nav class="space-y-2">
-      <a href="/" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
+      <a href="/home" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
         <span>🏠 Accueil</span>
       </a>
       <a href="#" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
         <span>🔍 Explorer</span>
       </a>
-      <a href="#" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
+      <a href="{{ route('profile.show', [auth.user.id]) }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
         <span>👤 Profil</span>
       </a>
       <div class="mb-4">
         <div class="flex items-center justify-between p-3 hover:bg-gray-900 rounded-full cursor-pointer transition">
           <div class="flex items-center space-x-3">
             <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-              {{ auth.user.name.charAt(0).toUpperCase() }}
+              <!-- {{ auth.user.name.charAt(0).toUpperCase() }} -->
+              @if(auth.user.avatarUrl)
+                <img src="/uploads/avatars/{{ auth.user.avatarUrl }}"
+                    alt="Avatar de {{ auth.user.name }}"
+                    class="w-10 h-10 rounded-full object-cover">
+                @else
+                  {{-- Fallback sur l initiale si pas d avatar --}}
+                  <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
+                    {{ auth.user.name.charAt(0).toUpperCase() }}
+                  </div>
+                @end
             </div>
             <div class="hidden lg:block">
               <p class="font-bold text-sm text-white">{{ auth.user.name }}</p>
@@ -52,7 +62,6 @@
       <h1 class="text-xl font-bold">Accueil</h1>
     </header>
 
-    {{-- FORMULAIRE POSTER (Inchangé) --}}
     <div class="p-4 border-b border-gray-800">
       <form action="/tweets" method="POST">
         {{ csrfField() }}
@@ -106,15 +115,26 @@
           @end
 
           <div class="flex space-x-3 {{ isRetweet ? 'ml-10 p-3 border border-gray-800 rounded-2xl bg-black' : '' }}">
-            {{-- Photo de l auteur du TWEET --}}
             <div class="w-10 h-10 bg-blue-500 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-white">
-              {{ tweet.user.name.charAt(0).toUpperCase() }}
+              <!-- {{ tweet.user.name.charAt(0).toUpperCase() }} -->
+                @if(tweet.user.avatarUrl)
+                  <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}"
+                       alt="Avatar de {{ tweet.user.name }}"
+                       class="w-10 h-10 rounded-full object-cover">
+                @else
+                  {{-- Fallback sur l'initiale si pas d'avatar --}}
+                  <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
+                    {{ tweet.user.name.charAt(0).toUpperCase() }}
+                  </div>
+                @end
             </div>
 
             <div class="flex-grow">
               <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-1">
-                  <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
+                  <a href="{{ route('profile.show', [tweet.idUser]) }}" class="">
+                    <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
+                  </a>
                   <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
                   <span class="text-gray-500">·</span>
                   <!-- <span class="text-gray-500 text-sm">{{ isRetweet ? 'Il y a un instant' : tweet.datePublication }}</span> -->
@@ -174,18 +194,40 @@
     </div>
   </main>
 
-  {{-- SIDEBAR DROITE (Inchangée) --}}
+  {{-- SIDEBAR DROITE  --}}
   <aside class="w-1/4 p-4 sticky top-0 h-screen">
-    <div class="bg-gray-900 rounded-2xl p-4">
+
+    {{-- BARRE DE RECHERCHE --}}
+  <div class="relative mb-4">
+    <form action="{{ route('search.index') }}" method="GET">
+      <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <span class="text-gray-500">🔍</span>
+      </div>
+      <input
+        type="text"
+        name="q"
+        placeholder="Chercher sur NovaTech"
+        class="block w-full bg-gray-900 border-none rounded-full py-2 pl-10 pr-3 text-sm placeholder-gray-500 focus:ring-2 focus:ring-blue-500 text-white outline-none"
+      >
+    </form>
+  </div>
+
+    <div class="bg-gray-900 rounded-2xl p-4 mb-4">
       <h2 class="text-xl font-bold mb-4">Ce qu'il se passe</h2>
       <div class="space-y-4 text-sm text-gray-400">
-        <p class="text-gray-500 text-sm">Bientôt : Gestion de followers, following, et vision des tweets et retweets de ses follows uniquement...</p>
         <p class="text-gray-500 text-sm">Bientôt : Authentication 2FA...</p>
         <p class="text-gray-500 text-sm">Bientôt : Gestion de blockage des users...</p>
         <p class="text-gray-500 text-sm">Bientôt : Gestion de Hashtag...</p>
         <p class="text-gray-500 text-sm">Bientôt : Intégration Grok IA pour les tendances...</p>
       </div>
     </div>
+
+    {{-- Suggestions Qui suivre --}}
+  <div class="bg-gray-900 rounded-2xl p-4">
+    <h2 class="text-xl font-bold mb-4">Suggestions</h2>
+    {{-- Ici vous pourriez boucler sur des utilisateurs aléatoires --}}
+    <p class="text-xs text-gray-500 italic">Bientôt : Algorithme de recommandation</p>
+  </div>
   </aside>
 </div>
 </body>

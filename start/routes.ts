@@ -1,12 +1,7 @@
 import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
-import ForgotPasswordController from '#controllers/forgot_passwords_controller'
-import TimelineController from '#controllers/timelines_controller'
-import TweetsController from '#controllers/tweets_controller'
-import LikesController from '#controllers/likes_controller'
-import RetweetsController from '#controllers/retweets_controller'
-import CommentsController from '#controllers/comments_controller'
+import SearchesController from '#controllers/searches_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -26,36 +21,42 @@ router
   }).use(middleware.guest())
 
   router.group(() => {
-    router.get('/password/reset', [ForgotPasswordController, 'showStep1']).as('password.reset.step1')
-    router.post('/password/reset', [ForgotPasswordController, 'processStep1'])
-    router.get('/password/reset/verify', [ForgotPasswordController, 'showStep2']).as('password.reset.step2')
-    router.post('/password/reset/verify', [ForgotPasswordController, 'processStep2'])
-    router.get('/password/reset/new', [ForgotPasswordController, 'showStep3']).as('password.reset.step3')
-    router.post('/password/reset/new', [ForgotPasswordController, 'processStep3'])
+    router.get('/password/reset', [controllers.ForgotPasswords, 'showStep1']).as('password.reset.step1')
+    router.post('/password/reset', [controllers.ForgotPasswords, 'processStep1'])
+    router.get('/password/reset/verify', [controllers.ForgotPasswords, 'showStep2']).as('password.reset.step2')
+    router.post('/password/reset/verify', [controllers.ForgotPasswords, 'processStep2'])
+    router.get('/password/reset/new', [controllers.ForgotPasswords, 'showStep3']).as('password.reset.step3')
+    router.post('/password/reset/new', [controllers.ForgotPasswords, 'processStep3'])
   }).use(middleware.guest())
 
 router
   .group(() => {
     // router.get('accueil', [controllers.NewAccount, 'accueil'])
-    router.get('home', [TimelineController, 'index'])
+    router.get('home', [controllers.Timelines, 'index'])
 
-    router.post('/tweets', [TweetsController, 'store'])
-    router.get('/tweets/:id/edit', [TweetsController, 'edit'])
-    router.put('/tweets/:id', [TweetsController, 'update'])
-    router.delete('/tweets/:id', [TweetsController, 'destroy'])
+    router.post('/tweets', [controllers.Tweets, 'store'])
+    router.get('/tweets/:id/edit', [controllers.Tweets, 'edit'])
+    router.put('/tweets/:id', [controllers.Tweets, 'update'])
+    router.delete('/tweets/:id', [controllers.Tweets, 'destroy'])
 
+    router.get('/tweets/:id/comments', [controllers.Comments, 'comments'])
+    router.post('/tweets/:id/comments', [controllers.Comments, 'store'])
+    router.get('/comments/:id/edit', [controllers.Comments, 'edit'])
+    router.put('/comments/:id', [controllers.Comments, 'update'])
+    router.delete('/comments/:id', [controllers.Comments, 'destroy'])
 
-    router.get('/tweets/:id/comments', [CommentsController, 'comments'])
-    router.post('/tweets/:id/comments', [CommentsController, 'store'])
-    router.get('/comments/:id/edit', [CommentsController, 'edit'])
-    router.put('/comments/:id', [CommentsController, 'update'])
-    router.delete('/comments/:id', [CommentsController, 'destroy'])
+    router.post('/tweets/:id/like', [controllers.Likes, 'toggle'])
 
-    router.post('/tweets/:id/like', [LikesController, 'toggle'])
+    router.get('/tweets/:id', [controllers.Retweets, 'show']).as('tweets.show')
+    router.post('/tweets/:id', [controllers.Retweets, 'index'])
+    router.post('/tweets/:id/retweet', [controllers.Retweets, 'toggle'])
 
-    router.get('/tweets/:id', [RetweetsController, 'show']).as('tweets.show')
-    router.post('/tweets/:id', [RetweetsController, 'index'])
-    router.post('/tweets/:id/retweet', [RetweetsController, 'toggle'])
+    router.post('/users/:id/follow', [controllers.Follows, 'store']).as('users.follow')
 
+    router.get('/profile/edit', [controllers.Profile, 'edit']).as('profile.edit')
+    router.get('/profile/:id?', [controllers.Profile, 'show']).as('profile.show')
+    router.put('/profile/edit', [controllers.Profile, 'update']).as('profile.update')
+
+    router.get('/search', [SearchesController, 'index']).as('search.index')
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())

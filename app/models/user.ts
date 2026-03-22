@@ -39,6 +39,9 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @column()
   declare adress: string | null
 
+  @column({ columnName: 'avatar_url' })
+  declare avatarUrl: string | null
+
   @column({ serializeAs: null })
   declare password: string
 
@@ -61,7 +64,7 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
 
-  @hasMany(() => Tweet)
+  @hasMany(() => Tweet, { foreignKey: 'idUser' })
   declare tweets: HasMany<typeof Tweet>
 
   @hasMany(() => Like, { foreignKey: 'idUser' })

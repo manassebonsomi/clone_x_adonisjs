@@ -16,12 +16,12 @@ export type ScannedRoutes = {
     'session.show_step_2': { paramsTuple?: []; params?: {} }
     'session.process_step_2': { paramsTuple?: []; params?: {} }
     'password.reset.step1': { paramsTuple?: []; params?: {} }
-    'forgot_password.process_step_1': { paramsTuple?: []; params?: {} }
+    'forgot_passwords.process_step_1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
-    'forgot_password.process_step_2': { paramsTuple?: []; params?: {} }
+    'forgot_passwords.process_step_2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
-    'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
-    'timeline.index': { paramsTuple?: []; params?: {} }
+    'forgot_passwords.process_step_3': { paramsTuple?: []; params?: {} }
+    'timelines.index': { paramsTuple?: []; params?: {} }
     'tweets.store': { paramsTuple?: []; params?: {} }
     'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -35,6 +35,11 @@ export type ScannedRoutes = {
     'tweets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.follow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'profile.edit': { paramsTuple?: []; params?: {} }
+    'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
+    'profile.update': { paramsTuple?: []; params?: {} }
+    'search.index': { paramsTuple?: []; params?: {} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -47,11 +52,14 @@ export type ScannedRoutes = {
     'password.reset.step1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
-    'timeline.index': { paramsTuple?: []; params?: {} }
+    'timelines.index': { paramsTuple?: []; params?: {} }
     'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.comments': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'profile.edit': { paramsTuple?: []; params?: {} }
+    'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
+    'search.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -63,11 +71,14 @@ export type ScannedRoutes = {
     'password.reset.step1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
-    'timeline.index': { paramsTuple?: []; params?: {} }
+    'timelines.index': { paramsTuple?: []; params?: {} }
     'tweets.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.comments': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'profile.edit': { paramsTuple?: []; params?: {} }
+    'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
+    'search.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'new_account.process_step_1': { paramsTuple?: []; params?: {} }
@@ -75,19 +86,21 @@ export type ScannedRoutes = {
     'new_account.process_step_3': { paramsTuple?: []; params?: {} }
     'session.process_step_1': { paramsTuple?: []; params?: {} }
     'session.process_step_2': { paramsTuple?: []; params?: {} }
-    'forgot_password.process_step_1': { paramsTuple?: []; params?: {} }
-    'forgot_password.process_step_2': { paramsTuple?: []; params?: {} }
-    'forgot_password.process_step_3': { paramsTuple?: []; params?: {} }
+    'forgot_passwords.process_step_1': { paramsTuple?: []; params?: {} }
+    'forgot_passwords.process_step_2': { paramsTuple?: []; params?: {} }
+    'forgot_passwords.process_step_3': { paramsTuple?: []; params?: {} }
     'tweets.store': { paramsTuple?: []; params?: {} }
     'comments.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'likes.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.follow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   PUT: {
     'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'profile.update': { paramsTuple?: []; params?: {} }
   }
   DELETE: {
     'tweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

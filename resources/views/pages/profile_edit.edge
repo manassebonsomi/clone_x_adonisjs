@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modifier le profil</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-black text-white">
+  <div class="max-w-2xl mx-auto border-l border-r border-gray-800 min-h-screen">
+
+    <header class="p-4 border-b border-gray-800 flex items-center justify-between sticky top-0 bg-black/80 backdrop-blur-md z-10">
+      <div class="flex items-center space-x-6">
+        <a href="{{ route('profile.show', [user.id]) }}" class="hover:bg-gray-900 p-2 rounded-full">⬅️</a>
+        <h1 class="text-xl font-bold">Modifier le profil</h1>
+      </div>
+    </header>
+
+
+    <form action="{{ route('profile.update') }}?_method=PUT" method="POST" enctype="multipart/form-data" class="p-6 space-y-6">
+      {{ csrfField() }}
+
+
+      {{-- Section Avatar --}}
+  <div class="flex items-center space-x-6 pb-6 border-b border-gray-800">
+    {{-- Prévisualisation de l avatar actuel ou initiale --}}
+    @if(user.avatarUrl)
+      <img src="/uploads/avatars/{{ user.avatarUrl }}" alt="Avatar" class="w-24 h-24 rounded-full object-cover border-4 border-gray-800">
+    @else
+      <div class="w-24 h-24 bg-blue-500 rounded-full border-4 border-gray-800 flex items-center justify-center text-4xl font-bold">
+        {{ user.name.charAt(0).toUpperCase() }}
+      </div>
+    @end
+
+    {{-- Champ File --}}
+    <div>
+      <label class="block text-gray-500 text-sm mb-1">Photo de profil</label>
+      <input type="file" name="avatar" accept="image/png, image/jpeg, image/webp"
+             class="block w-full text-sm text-gray-500
+                    file:mr-4 file:py-2 file:px-4
+                    file:rounded-full file:border-0
+                    file:text-sm file:font-bold
+                    file:bg-gray-800 file:text-white
+                    hover:file:bg-gray-700 transition cursor-pointer">
+    </div>
+  </div>
+
+      {{-- Nom complet --}}
+      <div>
+        <label class="block text-gray-500 text-sm mb-1">Nom complet</label>
+        <input type="text" name="name" value="{{ old('name') || user.name }}"
+               class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
+      </div>
+
+      {{-- Pseudo --}}
+      <div>
+        <label class="block text-gray-500 text-sm mb-1">Nom d'utilisateur (@)</label>
+        <input type="text" name="pseudo" value="{{ old('pseudo') || user.pseudo }}"
+               class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
+      </div>
+
+      <div>
+        <label class="block text-gray-500 text-sm mb-1">Email (@)</label>
+        <input type="email" name="email" value="{{ old('email') || user.email }}"
+               class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
+      </div>
+
+      {{-- Bio --}}
+      <div>
+        <label class="block text-gray-500 text-sm mb-1">Bio</label>
+        <textarea name="bio" rows="3"
+                  class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">{{ old('bio') || user.bio || '' }}</textarea>
+      </div>
+
+      {{-- Adresse --}}
+      <div>
+        <label class="block text-gray-500 text-sm mb-1">Localisation</label>
+        <input type="text" name="adress" value="{{ old('adress') || user.adress || '' }}"
+               class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
+      </div>
+
+      <hr class="border-gray-800">
+
+      {{-- Section Sécurité --}}
+      <h3 class="text-blue-500 font-bold uppercase text-xs tracking-widest">Changer le mot de passe</h3>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-gray-500 text-sm mb-1">Nouveau mot de passe</label>
+          <input type="password" name="password"
+                 class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
+        </div>
+        <div>
+          <label class="block text-gray-500 text-sm mb-1">Confirmation</label>
+          <input type="password" name="password_confirmation"
+                 class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
+        </div>
+      </div>
+            @if(flashMessages.has('error'))
+            <p class="text-red-500 text-sm mt-1">
+              {{ flashMessages.get('error') }}
+            </p>
+            @endif
+            @if(flashMessages.has('success'))
+            <p class="text-green-500 text-sm mt-1">
+              {{ flashMessages.get('success') }}
+            </p>
+            @endif
+
+      <div class="pt-6">
+        <button type="submit" class="w-full bg-white text-black font-bold py-3 rounded-full hover:bg-gray-200 transition">
+          Enregistrer les modifications
+        </button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

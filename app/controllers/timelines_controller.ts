@@ -61,8 +61,8 @@ export default class TimelineController {
       }
     })
 
-    console.log("=========================")
-    console.log(feed)
+    // console.log("=========================")
+    // console.log(feed)
 
     return view.render('pages/timeline', { feed, user })
   }

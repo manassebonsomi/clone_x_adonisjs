@@ -5,10 +5,13 @@
 
 export const controllers = {
   Comments: () => import('#controllers/comments_controller'),
+  Follows: () => import('#controllers/follows_controller'),
   ForgotPasswords: () => import('#controllers/forgot_passwords_controller'),
   Likes: () => import('#controllers/likes_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
+  Profile: () => import('#controllers/profile_controller'),
   Retweets: () => import('#controllers/retweets_controller'),
+  Searches: () => import('#controllers/searches_controller'),
   Session: () => import('#controllers/session_controller'),
   Timelines: () => import('#controllers/timelines_controller'),
   Tweets: () => import('#controllers/tweets_controller'),
