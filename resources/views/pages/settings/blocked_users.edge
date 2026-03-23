@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comptes bloqués - NovaTech</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-black text-white">
+  <div class="max-w-2xl mx-auto border-l border-r border-gray-800 min-h-screen">
+
+    {{-- En-tête --}}
+    <header class="p-4 border-b border-gray-800 flex items-center space-x-6 sticky top-0 bg-black/80 backdrop-blur-md z-10">
+      <a href="{{ route('profile.show', [auth.user.id]) }}" class="hover:bg-gray-900 p-2 rounded-full transition">
+        ⬅️
+      </a>
+      <div>
+        <h1 class="text-xl font-bold">Comptes bloqués</h1>
+        <p class="text-xs text-gray-500">@ {{ auth.user.name }}</p>
+      </div>
+    </header>
+
+    {{-- Liste des utilisateurs bloqués --}}
+    <div class="divide-y divide-gray-800">
+      @each(blockedUser in blockedUsers)
+        <div class="p-4 flex items-center justify-between hover:bg-gray-900/50 transition">
+
+          {{-- Infos de l utilisateur --}}
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 flex-shrink-0">
+              @if(blockedUser.avatarUrl)
+                <img src="/uploads/avatars/{{ blockedUser.avatarUrl }}" class="w-12 h-12 rounded-full object-cover border border-gray-800">
+              @else
+                <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center font-bold text-gray-400">
+                  {{ blockedUser.name.charAt(0).toUpperCase() }}
+                </div>
+              @end
+            </div>
+
+            <div>
+              <p class="font-bold">{{ blockedUser.name }}</p>
+              <p class="text-gray-500 text-sm">@ {{ blockedUser.pseudo }}</p>
+            </div>
+          </div>
+
+          {{-- Bouton de déblocage --}}
+          <form action="{{ route('users.block', [blockedUser.id]) }}" method="POST">
+            {{ csrfField() }}
+            <button type="submit" class="bg-transparent border border-gray-500 text-white px-4 py-1.5 rounded-full font-bold text-sm hover:bg-gray-800 hover:text-red-500 hover:border-red-500 transition">
+              Débloquer
+            </button>
+          </form>
+
+        </div>
+      @else
+        {{-- État vide --}}
+        <div class="p-10 text-center text-gray-500 mt-10">
+          <div class="text-4xl mb-4">🛡️</div>
+          <h2 class="text-xl font-bold text-white mb-2">Vous n'avez bloqué personne</h2>
+          <p class="text-sm">Lorsque vous bloquez des comptes, ils n'apparaîtront plus dans votre fil d'actualité et ne pourront plus interagir avec vous.</p>
+        </div>
+      @end
+    </div>
+
+  </div>
+</body>
+</html>

@@ -3,7 +3,8 @@ import type { HttpContext } from '@adonisjs/core/http'
 import vine from '@vinejs/vine'
 import hash from '@adonisjs/core/services/hash'
 import mail from '@adonisjs/mail/services/main'
-import { Console } from 'console'
+import { DateTime } from 'luxon'
+
 
 export default class SessionController {
 
@@ -59,7 +60,7 @@ export default class SessionController {
     return view.render('pages/auth/login/login_step_2', { identifiant })
   }
 
-  async processStep2({ request, session, response, auth }: HttpContext) {
+  async processStep2({ request, session, response }: HttpContext) {
     // Sécurité au cas où l'utilisateur accède directement à la route post
     if (!session.has('login_identifiant')) {
       return response.redirect('/login/s1')
@@ -106,9 +107,14 @@ export default class SessionController {
             .subject('Votre code de sécurité NovaTech')
             .html(`
               <h1>Salut ${utilisateur.name}</h1>
+              <p>Ce code expire dans 10 minutes</p>
               <p>Voici votre code OTP pour la confirmation de votre connexion au compte : ${otpCode}</p>
               `)
         })
+
+        utilisateur.twoFactorCode = otpCode
+        utilisateur.twoFactorExpiresAt = DateTime.now().plus({ minutes: 10 })
+        await utilisateur.save()
 
       // Authentification et nettoyage de session
       /*
@@ -156,24 +162,40 @@ export default class SessionController {
     }
 
     const info = session.get('login')
-    const code = session.get('login_code')
-
-
-    if (code !== payload.code) {
-      session.flash('errors.code', 'Le code de vérification est incorrect.')
-      return response.redirect().back()
-    }
+    // const code = session.get('login_code')
 
     const utilisateur = await User.query()
         .where('email', info)
         .firstOrFail()
 
-    // Nettoyage
-    session.forget('login')
-    session.forget('login_code')
 
-    await auth.use('web').login(utilisateur)
-    return response.redirect('/home')
+    /* if (code !== payload.code) {
+      session.flash('errors.code', 'Le code de vérification est incorrect.')
+      return response.redirect().back()
+    } */
+
+    // Vérification de la validité du code
+    const isCodeValid = utilisateur.twoFactorCode === payload.code
+    const isNotExpired = utilisateur.twoFactorExpiresAt && utilisateur.twoFactorExpiresAt > DateTime.now()
+
+    if (isCodeValid && isNotExpired) {
+      // Nettoyage du code et connexion
+      utilisateur.twoFactorCode = null
+      utilisateur.twoFactorExpiresAt = null
+      await utilisateur.save()
+
+        // Nettoyage
+      session.forget('login')
+      session.forget('login_code')
+
+      await auth.use('web').login(utilisateur)
+      return response.redirect('/home')
+    }
+
+    session.flash('errors.code', 'Le code de vérification est incorrect.')
+    return response.redirect().back()
+
+
   }
 
   async logout({ auth, response }: HttpContext) {

@@ -7,6 +7,19 @@
 import { BaseModel, column } from '@adonisjs/lucid/orm'
 import { DateTime } from 'luxon'
 
+export class BlockSchema extends BaseModel {
+  static $columns = ['id', 'idBlocker', 'idBlocked', 'createdAt'] as const
+  $columns = BlockSchema.$columns
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare idBlocker: number | null
+  @column()
+  declare idBlocked: number | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+}
+
 export class CommentaireSchema extends BaseModel {
   static $columns = ['id', 'contenu', 'dateCommentaire', 'idUser', 'idTweet'] as const
   $columns = CommentaireSchema.$columns
@@ -77,7 +90,7 @@ export class MessageSchema extends BaseModel {
 }
 
 export class RetweetSchema extends BaseModel {
-  static $columns = ['id', 'idUser', 'idTweet', 'dateRetweet'] as const
+  static $columns = ['id', 'idUser', 'idTweet', 'dateRetweet', 'contenu'] as const
   $columns = RetweetSchema.$columns
   @column({ isPrimary: true })
   declare id: number
@@ -87,6 +100,8 @@ export class RetweetSchema extends BaseModel {
   declare idTweet: number | null
   @column.dateTime()
   declare dateRetweet: DateTime | null
+  @column()
+  declare contenu: string | null
 }
 
 export class TweetSchema extends BaseModel {
@@ -103,7 +118,7 @@ export class TweetSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['id', 'fullName', 'pseudo', 'email', 'phone', 'bio', 'address', 'password', 'isVerified', 'tokenVerification', 'tokenVerificationExpiresAt', 'createdAt', 'updatedAt'] as const
+  static $columns = ['id', 'fullName', 'pseudo', 'email', 'phone', 'bio', 'adress', 'password', 'isVerified', 'tokenVerification', 'tokenVerificationExpiresAt', 'createdAt', 'updatedAt', 'avatarUrl', 'twoFactorCode', 'twoFactorExpiresAt'] as const
   $columns = UserSchema.$columns
   @column({ isPrimary: true })
   declare id: number
@@ -118,7 +133,7 @@ export class UserSchema extends BaseModel {
   @column()
   declare bio: string | null
   @column()
-  declare address: string | null
+  declare adress: string | null
   @column({ serializeAs: null })
   declare password: string | null
   @column()
@@ -131,4 +146,10 @@ export class UserSchema extends BaseModel {
   declare createdAt: DateTime
   @column.dateTime({ autoCreate: true, autoUpdate: true })
   declare updatedAt: DateTime | null
+  @column()
+  declare avatarUrl: string | null
+  @column()
+  declare twoFactorCode: string | null
+  @column.dateTime()
+  declare twoFactorExpiresAt: DateTime | null
 }

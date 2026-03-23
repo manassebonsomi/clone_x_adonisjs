@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  Blocks: () => import('#controllers/blocks_controller'),
   Comments: () => import('#controllers/comments_controller'),
   Follows: () => import('#controllers/follows_controller'),
   ForgotPasswords: () => import('#controllers/forgot_passwords_controller'),

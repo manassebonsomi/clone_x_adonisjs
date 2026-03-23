@@ -123,14 +123,31 @@
             Modifier le profil
           </a>
         @else
+          @if(isBlockedByMe)
+          <form action="{{ route('users.block', [userProfile.id]) }}" method="POST">
+            {{ csrfField() }}
+            <button type="submit" class="ml-2 text-red-500 px-6 py-2 rounded-full font-bold bg-white text-black">
+              {{ isBlockedByMe ? 'Débloquer' : 'Bloquer' }}
+            </button>
+          </form>
+          @else
           <form action="{{ route('users.follow', [userProfile.id]) }}" method="POST">
             {{ csrfField() }}
             <button type="submit" class="px-6 py-2 rounded-full font-bold {{ isFollowing ? 'border border-gray-600' : 'bg-white text-black' }}">
               {{ isFollowing ? 'Abonné' : 'Suivre' }}
             </button>
           </form>
+
+          <form action="{{ route('users.block', [userProfile.id]) }}" method="POST">
+            {{ csrfField() }}
+            <button type="submit" class="ml-2 text-red-500 px-6 py-2 rounded-full font-bold bg-white text-black">
+              {{ isBlockedByMe ? 'Débloquer' : 'Bloquer' }}
+            </button>
+          </form>
+          @end
         @end
       </div>
+
 
       {{-- Infos Personnelles --}}
       <div class="px-4 mt-8">
@@ -171,76 +188,87 @@
         <div class="flex-grow text-center p-4 text-gray-500 hover:bg-gray-900 cursor-pointer">Médias</div>
       </div>
 
-    <div class="divide-y divide-gray-800">
-      @each(item in feed)
-        @let(tweet = item.tweet)
-        @let(isRetweet = item.type === 'retweet')
+      @if(isBlockedByMe)
+        <div class="p-10 text-center bg-gray-900 mt-4 rounded-xl">
+          <p class="text-gray-400">Vous avez bloqué cet utilisateur. Vous ne pouvez plus voir ses tweets.</p>
+        </div>
+      <!-- @elseif(isBlockedByHim)
+        <div class="p-10 text-center bg-gray-900 mt-4 rounded-xl">
+          <p class="text-gray-400">Vous êtes bloqué. Vous ne pouvez pas suivre ce compte ni voir ses tweets.</p>
+        </div> -->
+      @else
+      <div class="divide-y divide-gray-800">
+        @each(item in feed)
+          @let(tweet = item.tweet)
+          @let(isRetweet = item.type === 'retweet')
 
-        <div class="p-4 hover:bg-gray-900/50 transition">
+          <div class="p-4 hover:bg-gray-900/50 transition">
 
-          {{-- En-tête si c est un retweet sur le profil --}}
-          @if(isRetweet)
-            <div class="flex items-center space-x-2 text-gray-500 text-xs font-bold mb-2 ml-10">
-              <span>🔄</span>
-              <span>{{ isOwner ? 'Vous avez retweeté' : userProfile.name + ' a retweeté' }}</span>
-            </div>
-            @if(item.quote_content)
-              <p class="text-white mb-3 ml-12 text-lg">{{ item.quote_content }}</p>
-            @end
-          @end
-
-          <div class="flex space-x-3 {{ isRetweet ? 'ml-10 p-3 border border-gray-800 rounded-2xl bg-black' : '' }}">
-            {{-- Avatar de l auteur original --}}
-            <div class="w-10 h-10 flex-shrink-0">
-              @if(tweet.user.avatarUrl)
-                <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}" class="w-10 h-10 rounded-full object-cover">
-              @else
-                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-                  {{ tweet.user.name.charAt(0).toUpperCase() }}
-                </div>
+            {{-- En-tête si c est un retweet sur le profil --}}
+            @if(isRetweet)
+              <div class="flex items-center space-x-2 text-gray-500 text-xs font-bold mb-2 ml-10">
+                <span>🔄</span>
+                <span>{{ isOwner ? 'Vous avez retweeté' : userProfile.name + ' a retweeté' }}</span>
+              </div>
+              @if(item.quote_content)
+                <p class="text-white mb-3 ml-12 text-lg">{{ item.quote_content }}</p>
               @end
-            </div>
+            @end
 
-            <div class="flex-grow">
-              <div class="flex items-center space-x-1">
-                <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
-                <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
-                <span class="text-gray-500">·</span>
-                <span class="text-gray-500 text-sm">{{ tweet.datePublication || 'Récemment' }}</span>
+            <div class="flex space-x-3 {{ isRetweet ? 'ml-10 p-3 border border-gray-800 rounded-2xl bg-black' : '' }}">
+              {{-- Avatar de l auteur original --}}
+              <div class="w-10 h-10 flex-shrink-0">
+                @if(tweet.user.avatarUrl)
+                  <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}" class="w-10 h-10 rounded-full object-cover">
+                @else
+                  <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
+                    {{ tweet.user.name.charAt(0).toUpperCase() }}
+                  </div>
+                @end
               </div>
 
-              <p class="mt-1 text-white leading-5">
-                {{ tweet.contenu }}
-              </p>
+              <div class="flex-grow">
+                <div class="flex items-center space-x-1">
+                  <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
+                  <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
+                  <span class="text-gray-500">·</span>
+                  <span class="text-gray-500 text-sm">{{ tweet.datePublication || 'Récemment' }}</span>
+                </div>
 
-              {{-- Actions (Likes, RT, etc.) --}}
-              <div class="flex justify-between mt-3 max-w-md text-gray-500">
-                <div class="flex items-center space-x-2">
-                  <span>💬</span> <span class="text-sm">{{ tweet.$extras.commentaires_count }}</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <span>🔄</span> <span class="text-sm">{{ tweet.$extras.retweets_count }}</span>
-                </div>
-                <div class="flex items-center space-x-2">
-                  <span>❤️</span> <span class="text-sm">{{ tweet.$extras.likes_count }}</span>
+                <p class="mt-1 text-white leading-5">
+                  {{ tweet.contenu }}
+                </p>
+
+                {{-- Actions (Likes, RT, etc.) --}}
+                <div class="flex justify-between mt-3 max-w-md text-gray-500">
+                  <div class="flex items-center space-x-2">
+                    <span>💬</span> <span class="text-sm">{{ tweet.$extras.commentaires_count }}</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span>🔄</span> <span class="text-sm">{{ tweet.$extras.retweets_count }}</span>
+                  </div>
+                  <div class="flex items-center space-x-2">
+                    <span>❤️</span> <span class="text-sm">{{ tweet.$extras.likes_count }}</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      @else
-        <div class="p-10 text-center text-gray-500">
-          {{ isOwner ? "Vous n'avez encore rien posté." : userProfile.name + " n'a pas encore de posts." }}
-        </div>
+        @else
+          <div class="p-10 text-center text-gray-500">
+            {{ isOwner ? "Vous n'avez encore rien posté." : userProfile.name + " n'a pas encore de posts." }}
+          </div>
+        @end
+      </div>
+
       @end
-    </div>
+
     </main>
     <aside class="w-1/4 p-4 sticky top-0 h-screen">
       <div class="bg-gray-900 rounded-2xl p-4">
         <h2 class="text-xl font-bold mb-4">Ce qu'il se passe</h2>
         <div class="space-y-4 text-sm text-gray-400">
-          <p class="text-gray-500 text-sm">Bientôt : Authentication 2FA...</p>
-          <p class="text-gray-500 text-sm">Bientôt : Gestion de blockage des users...</p>
+          <p class="text-gray-500 text-sm">Bientôt : Gestion de Medias dans un tweet...</p>
           <p class="text-gray-500 text-sm">Bientôt : Gestion de Hashtag...</p>
           <p class="text-gray-500 text-sm">Bientôt : Intégration Grok IA pour les tendances...</p>
         </div>

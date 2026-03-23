@@ -105,4 +105,11 @@ export default class User extends compose(BaseModel, AuthFinder) {
     pivotRelatedForeignKey: 'id_follower',
   })
   declare abonnes: ManyToMany<typeof User>
+
+  @manyToMany(() => User, {
+    pivotTable: 'blocks',
+    pivotForeignKey: 'id_blocker',
+    pivotRelatedForeignKey: 'id_blocked',
+  })
+  declare blockedUsers: ManyToMany<typeof User>
 }

@@ -139,7 +139,12 @@ export default class NewAccountController {
     // Récupération de l'utilisateur en BDD
     const utilisateur = await User.findBy('email', email)
 
-    if (!utilisateur || utilisateur.token_verification !== payload.code) {
+    if (
+      !utilisateur ||
+      utilisateur.token_verification !== payload.code ||
+      !utilisateur.tokenVerificationExpiresAt ||
+      utilisateur.tokenVerificationExpiresAt < DateTime.now()
+    ) {
       session.flash('errors.code', 'Le code de vérification est incorrect.')
       return response.redirect().back()
     }

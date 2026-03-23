@@ -42,6 +42,8 @@ export type ScannedRoutes = {
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'profile.update': { paramsTuple?: []; params?: {} }
     'search.index': { paramsTuple?: []; params?: {} }
+    'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'blocks.index': { paramsTuple?: []; params?: {} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -63,6 +65,7 @@ export type ScannedRoutes = {
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'search.index': { paramsTuple?: []; params?: {} }
+    'blocks.index': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -83,6 +86,7 @@ export type ScannedRoutes = {
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'search.index': { paramsTuple?: []; params?: {} }
+    'blocks.index': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'new_account.process_step_1': { paramsTuple?: []; params?: {} }
@@ -100,6 +104,7 @@ export type ScannedRoutes = {
     'retweets.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.follow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   PUT: {

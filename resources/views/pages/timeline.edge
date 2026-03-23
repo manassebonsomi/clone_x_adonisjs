@@ -24,6 +24,10 @@
       <a href="{{ route('profile.show', [auth.user.id]) }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
         <span>👤 Profil</span>
       </a>
+      <a href="/settings/blocks" class="flex items-center justify-between p-4 bg-gray-900 hover:bg-gray-800 rounded-xl transition">
+        <span class="font-bold text-white">Gérer les comptes bloqués</span>
+        <span class="text-gray-500">➡️</span>
+      </a>
       <div class="mb-4">
         <div class="flex items-center justify-between p-3 hover:bg-gray-900 rounded-full cursor-pointer transition">
           <div class="flex items-center space-x-3">
@@ -215,8 +219,7 @@
     <div class="bg-gray-900 rounded-2xl p-4 mb-4">
       <h2 class="text-xl font-bold mb-4">Ce qu'il se passe</h2>
       <div class="space-y-4 text-sm text-gray-400">
-        <p class="text-gray-500 text-sm">Bientôt : Authentication 2FA...</p>
-        <p class="text-gray-500 text-sm">Bientôt : Gestion de blockage des users...</p>
+        <p class="text-gray-500 text-sm">Bientôt : Gestion de Medias dans un tweet...</p>
         <p class="text-gray-500 text-sm">Bientôt : Gestion de Hashtag...</p>
         <p class="text-gray-500 text-sm">Bientôt : Intégration Grok IA pour les tendances...</p>
       </div>

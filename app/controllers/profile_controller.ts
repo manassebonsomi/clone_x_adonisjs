@@ -23,8 +23,8 @@ export default class ProfileController {
       .withCount('abonnements') // Les gens qu'il suit (Following)
       .withCount('abonnes')     // Les gens qui le suivent (Followers)
       .firstOrFail()
-
     // Récupération de l'activité (Tweets originaux + Retweets de cet utilisateur)
+    /*
     const result = await db.rawQuery(`
       SELECT
         id as activity_id,
@@ -50,6 +50,49 @@ export default class ProfileController {
 
       ORDER BY activity_at DESC
     `, { id: userId })
+    */
+    const currentUserId = auth.user!.id
+    const targetUserId = userId // L'ID du profil visité
+
+    const result = await db.rawQuery(`
+      SELECT
+        activity_id, tweet_id, actor_id, activity_at, type, quote_content
+      FROM (
+        SELECT
+          id as activity_id,
+          id as tweet_id,
+          id_user as actor_id,
+          date_publication as activity_at,
+          'original' as type,
+          NULL as quote_content
+        FROM tweets
+        WHERE id_user = :targetId
+
+        UNION ALL
+
+        SELECT
+          id as activity_id,
+          id_tweet as tweet_id,
+          id_user as actor_id,
+          date_retweet as activity_at,
+          'retweet' as type,
+          contenu as quote_content
+        FROM retweets
+        WHERE id_user = :targetId
+      ) as activities
+
+      -- FILTRE DE SÉCURITÉ : Ne rien renvoyer si un blocage existe
+      WHERE NOT EXISTS (
+        SELECT 1 FROM blocks
+        WHERE (id_blocker = :me AND id_blocked = :targetId)
+           OR (id_blocker = :targetId AND id_blocked = :me)
+      )
+
+      ORDER BY activity_at DESC
+    `, {
+      targetId: targetUserId,
+      me: currentUserId
+    })
 
     // Hydratation des objets Tweet pour la vue
     // const rows = result.rows || []
@@ -81,10 +124,24 @@ export default class ProfileController {
       isFollowing = !!followCheck
     }
 
+      let isBlockedByMe = false
+
+      if (auth.user && auth.user.id !== userProfile.id) {
+        const blockCheck = await auth.user
+          .related('blockedUsers')
+          .query()
+          .where('id_blocked', userProfile.id)
+          .first()
+
+        isBlockedByMe = !!blockCheck
+      }
+
+
     return view.render('pages/profile', {
       userProfile,
       feed,
       isFollowing,
+      isBlockedByMe,
       isOwner: auth.user?.id === userProfile.id
     })
   }

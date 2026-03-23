@@ -16,6 +16,14 @@ export default class TimelineController {
       LIMIT 50
     `) */
 
+    const blockedIds = await db.from('blocks')
+    .where('id_blocker', auth.user!.id)
+    .orWhere('id_blocked', auth.user!.id)
+    .select('id_blocker', 'id_blocked')
+
+  // Extraire tous les IDs concernés pour les exclure
+    const excludeIds = blockedIds.flatMap(b => [b.id_blocker, b.id_blocked])
+
     const result = await db.rawQuery(`
       SELECT
         t.id as tweet_id,
@@ -26,6 +34,7 @@ export default class TimelineController {
         NULL as quote_content
       FROM tweets t
       INNER JOIN users u ON u.id = t.id_user
+      WHERE NOT (t.id_user = ANY(?))
       UNION ALL
       SELECT
         r.id_tweet as tweet_id,
@@ -36,9 +45,10 @@ export default class TimelineController {
         r.contenu as quote_content
       FROM retweets r
       INNER JOIN users u ON u.id = r.id_user
+      WHERE NOT (r.id_user = ANY(?))
       ORDER BY activity_at DESC
       LIMIT 50
-    `)
+    `, [excludeIds, excludeIds])
 
     const activities = result.rows || []
     const tweetIds = activities.map((a: any) => a.tweet_id)
