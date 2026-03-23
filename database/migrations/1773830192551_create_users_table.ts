@@ -18,6 +18,8 @@ export default class extends BaseSchema {
       // table.boolean('is_active').defaultTo(true)
       table.string('token_verification').nullable()
       table.timestamp('token_verification_expires_at').nullable()
+      table.string('two_factor_code').nullable()
+      table.dateTime('two_factor_expires_at').nullable()
       table.timestamp('created_at').notNullable().defaultTo(this.now())
       table.timestamp('updated_at').nullable().defaultTo(this.now())
     })

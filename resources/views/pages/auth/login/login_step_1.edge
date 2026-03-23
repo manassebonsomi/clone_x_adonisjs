@@ -42,7 +42,7 @@
                 {{csrfField()}}
                 <div class="conteneurConnexion flex-column">
                     <div class="flex-column save">
-                        <input type="email" name="email" id="loginInfo" value="{{ values?.email ?? '' }}" placeholder="Numéro téléphone ou adresse email" required>
+                        <input type="email" name="email" id="loginInfo" value="{{ old('email') || '' }}" placeholder="Numéro téléphone ou adresse email" required>
                         @if(flashMessages.has('error.email'))
                         <div class="" style="color: red;">
                           {{ flashMessages.get('error.email') }}

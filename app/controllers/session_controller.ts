@@ -2,6 +2,8 @@ import User from '#models/user'
 import type { HttpContext } from '@adonisjs/core/http'
 import vine from '@vinejs/vine'
 import hash from '@adonisjs/core/services/hash'
+import mail from '@adonisjs/mail/services/main'
+import { Console } from 'console'
 
 export default class SessionController {
 
@@ -31,7 +33,7 @@ export default class SessionController {
       .where('email', payload.email)
       .first()
 
-    // Si aucun compte ne correspond, on renvoie une erreur
+    // Si aucun compte ne correspond
     if (!utilisateur) {
       session.flash('errors.identifiant', "Désolé, nous n'avons pas pu trouver votre compte.")
       return response.redirect().back()
@@ -54,7 +56,7 @@ export default class SessionController {
     }
 
     const identifiant = session.get('login_identifiant')
-    return view.render('pages/auth/login//login_step_2', { identifiant })
+    return view.render('pages/auth/login/login_step_2', { identifiant })
   }
 
   async processStep2({ request, session, response, auth }: HttpContext) {
@@ -94,18 +96,84 @@ export default class SessionController {
         return response.redirect().back()
       }
 
+      const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
+
+      // 4. Envoi du mail via Mailtrap
+        await mail.send((message) => {
+          message
+            .to(utilisateur.email)
+            .from('noreply@novatech.com')
+            .subject('Votre code de sécurité NovaTech')
+            .html(`
+              <h1>Salut ${utilisateur.name}</h1>
+              <p>Voici votre code OTP pour la confirmation de votre connexion au compte : ${otpCode}</p>
+              `)
+        })
+
       // Authentification et nettoyage de session
+      /*
       await auth.use('web').login(utilisateur)
       session.forget('login_identifiant')
 
       // Redirection vers la Timeline
       // session.flash('success', 'Bon retour sur X !')
       return response.redirect('/home')
+      */
+      session.put('login', utilisateur.email)
+      session.put('login_code', otpCode)
+      return response.redirect('/login/s3')
 
     } catch (error) {
       session.flash('error', 'Une erreur inattendue est survenue.')
       return response.redirect().back()
     }
+  }
+
+  async showStep3({ view, session, response }: HttpContext) {
+    if (!session.has('login')) {
+      return response.redirect('/login/s1')
+    }
+
+    const email = session.get('login')
+
+    return view.render('pages/auth/login/login_step_3', { email })
+  }
+
+  async processStep3({ request, session, response, auth }: HttpContext) {
+    const step3Schema = vine.compile(
+      vine.object({
+        code: vine.string().fixedLength(6)
+      })
+    )
+
+    let payload: { code: string; }
+
+    try {
+      payload = await request.validateUsing(step3Schema)
+    } catch (error) {
+      session.flash('errors.code', 'Le code de vérification est incorrect.')
+      return response.redirect().back()
+    }
+
+    const info = session.get('login')
+    const code = session.get('login_code')
+
+
+    if (code !== payload.code) {
+      session.flash('errors.code', 'Le code de vérification est incorrect.')
+      return response.redirect().back()
+    }
+
+    const utilisateur = await User.query()
+        .where('email', info)
+        .firstOrFail()
+
+    // Nettoyage
+    session.forget('login')
+    session.forget('login_code')
+
+    await auth.use('web').login(utilisateur)
+    return response.redirect('/home')
   }
 
   async logout({ auth, response }: HttpContext) {

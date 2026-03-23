@@ -18,6 +18,8 @@ router
     router.post('login/e1', [controllers.Session, 'processStep1'])
     router.get('login/s2', [controllers.Session, 'showStep2'])
     router.post('login/e2', [controllers.Session, 'processStep2'])
+    router.get('login/s3', [controllers.Session, 'showStep3'])
+    router.post('login/e3', [controllers.Session, 'processStep3'])
   }).use(middleware.guest())
 
   router.group(() => {

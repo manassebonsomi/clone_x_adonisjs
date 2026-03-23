@@ -54,6 +54,12 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @column.dateTime({ columnName: 'token_verification_expires_at' })
   declare tokenVerificationExpiresAt: DateTime | null
 
+  @column()
+  declare twoFactorCode: string | null
+
+  @column.dateTime()
+  declare twoFactorExpiresAt: DateTime | null
+
   /*
   @column.dateTime({ autoCreate: true, columnName: 'date_creation' })
   declare dateCreation: DateTime */
