@@ -83,15 +83,27 @@
             {{ tweet.contenu }}
           </p>
 
+          {{-- AFFICHAGE DES IMAGES DU TWEET ORIGINAL --}}
+          @if(tweet.medias && tweet.medias.length > 0)
+            <div class="mt-3 grid gap-2 {{ tweet.medias.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+              @each(media in tweet.medias)
+                <div class="rounded-2xl overflow-hidden border border-gray-800">
+                  <img
+                    src="/{{ media.urlMedia }}"
+                    alt="Média original"
+                    class="w-full h-auto object-cover max-h-80"
+                  >
+                </div>
+              @end
+            </div>
+          @end
+
           <div class="flex justify-between mt-3 max-w-md text-gray-500">
             <button class="hover:text-blue-400 flex items-center space-x-2">
               <a href="/tweets/{{ tweet.$attributes.id }}/comments" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
                 <span>💬</span>
               </a>
               <span>{{ tweet.$extras.commentaires_count }}</span>
-            </button>
-            <button class="hover:text-green-400 flex items-center space-x-2">
-              <span>🔄</span> <span>{{ tweet.$extras.retweets_count }}</span>
             </button>
 
             @let(hasRetweeted = tweet.retweeters && tweet.retweeters.length > 0)

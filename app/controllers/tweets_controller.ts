@@ -1,6 +1,10 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Tweet from '#models/tweet'
 import vine from '@vinejs/vine'
+import stringHelpers from '@adonisjs/core/helpers/string'
+import Media from '#models/media'
+import app from '@adonisjs/core/services/app'
+import fs from 'node:fs/promises'
 
 export default class TweetsController {
 
@@ -20,10 +24,45 @@ export default class TweetsController {
       return response.redirect().back()
       }
     //  Création du tweet lié à l'utilisateur connecté
+    /*
     await Tweet.create({
       contenu: payload.contenu,
       idUser: auth.user!.id,
     })
+      */
+
+    const tweet = new Tweet()
+    tweet.contenu = payload.contenu
+    tweet.idUser = auth.user!.id
+    await tweet.save()
+
+    // 2. Récupération des fichiers (tableau 'medias[]')
+    const images = request.files('medias', {
+      extnames: ['jpg', 'png', 'jpeg', 'gif', 'webp'],
+      size: '5mb',
+    })
+
+    // Boucle et enregistrement s'il y a des images
+    if (images.length > 0) {
+      for (let image of images) {
+        if (image.isValid) {
+          // Génération d'un nom unique pour éviter les conflits
+          const fileName = `${stringHelpers.generateRandom(32)}.${image.extname}`
+
+          // Déplacement physique du fichier
+          await image.move(app.makePath('public/uploads/tweets'), {
+            name: fileName,
+          })
+
+          // Création de l'entrée en base de données
+          const media = new Media()
+          media.typeMedia = 'image'
+          media.urlMedia = `uploads/tweets/${fileName}`
+          media.idTweet = tweet.id
+          await media.save()
+        }
+      }
+    }
 
     // Retour à la timeline avec un message de succès
     session.flash('success', 'Votre tweet a été publié !')
@@ -71,16 +110,41 @@ export default class TweetsController {
   }
 
   async destroy({ params, response, auth, session }: HttpContext) {
-    const tweet = await Tweet.findOrFail(params.id)
+    const tweet = await Tweet.query()
+    .where('id', params.id)
+    .preload('medias')
+    .firstOrFail()
 
-    // Vérification stricte de sécurité
-    if (tweet.idUser !== auth.user!.id) {
-      return response.unauthorized('Vous ne pouvez pas supprimer ce tweet.')
+  // Vérification de sécurité
+  if (tweet.idUser !== auth.user!.id) {
+    return response.unauthorized('Vous ne pouvez pas supprimer ce tweet.')
+  }
+
+  try {
+    //  Suppression physique des fichiers sur le serveur
+    if (tweet.medias && tweet.medias.length > 0) {
+      for (const media of tweet.medias) {
+        // On construit le chemin absolu vers le fichier dans le dossier public
+        const filePath = app.makePath('public', media.urlMedia)
+
+        try {
+          // On vérifie si le fichier existe avant de tenter de le supprimer
+          await fs.access(filePath)
+          await fs.unlink(filePath)
+        } catch (e) {
+          console.error(`Impossible de supprimer le fichier: ${filePath}`, e)
+        }
+      }
     }
 
+    // Suppression du tweet
     await tweet.delete()
 
     session.flash('success', 'Tweet supprimé définitivement.')
-    return response.redirect().back()
+  } catch (error) {
+    session.flash('error', 'Une erreur est survenue lors de la suppression.')
+  }
+
+  return response.redirect().back()
   }
 }

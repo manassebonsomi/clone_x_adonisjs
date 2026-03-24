@@ -42,6 +42,7 @@ export default class RetweetsController {
     const tweet = await Tweet.query()
     .where('id', params.id)
     // Informations du tweet principal
+    .preload('medias')
     .preload('user')
     .preload('utilisateursLikes', (query) => {
       query.where('users.id', user.id)
@@ -59,7 +60,7 @@ export default class RetweetsController {
     return view.render('pages/retweets/show', { tweet })
   }
 
-  async toggle({ params, view, auth, request, session, response }: HttpContext) {
+  async toggle({ params, auth, request, session, response }: HttpContext) {
     const tweet = await Tweet.findOrFail(params.id)
     const user = auth.user!
 
@@ -90,5 +91,25 @@ export default class RetweetsController {
   return response.redirect().back()
 
     // return view.render('pages/retweets/show', { tweet })
+  }
+
+  public async destroy({ params, auth, response, session }: HttpContext) {
+    const user = auth.user!
+
+    // On cherche le retweet et on vérifie que l'utilisateur en est bien l'auteur
+    const retweet = await Retweet.query()
+      .where('id', params.id)
+      .where('id_user', user.id)
+      .first()
+
+    if (!retweet) {
+      session.flash('error', "Impossible de supprimer ce retweet ou vous n'en êtes pas l'auteur.")
+      return response.redirect().back()
+    }
+
+    await retweet.delete()
+
+    session.flash('success', 'Votre retweet a été supprimé avec succès.')
+    return response.redirect('/home')
   }
 }

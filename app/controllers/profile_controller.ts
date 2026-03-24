@@ -23,40 +23,14 @@ export default class ProfileController {
       .withCount('abonnements') // Les gens qu'il suit (Following)
       .withCount('abonnes')     // Les gens qui le suivent (Followers)
       .firstOrFail()
+
     // Récupération de l'activité (Tweets originaux + Retweets de cet utilisateur)
-    /*
-    const result = await db.rawQuery(`
-      SELECT
-        id as activity_id,
-        id as tweet_id,
-        id_user as actor_id,
-        date_publication as activity_at,
-        'original' as type,
-        NULL as quote_content
-      FROM tweets
-      WHERE id_user = :id
-
-      UNION ALL
-
-      SELECT
-        id as activity_id,
-        id_tweet as tweet_id,
-        id_user as actor_id,
-        date_retweet as activity_at,
-        'retweet' as type,
-        contenu as quote_content
-      FROM retweets
-      WHERE id_user = :id
-
-      ORDER BY activity_at DESC
-    `, { id: userId })
-    */
     const currentUserId = auth.user!.id
     const targetUserId = userId // L'ID du profil visité
 
     const result = await db.rawQuery(`
       SELECT
-        activity_id, tweet_id, actor_id, activity_at, type, quote_content
+        activity_id, tweet_id, actor_id, activity_at, type, quote_content, media_urls
       FROM (
         SELECT
           id as activity_id,
@@ -64,7 +38,8 @@ export default class ProfileController {
           id_user as actor_id,
           date_publication as activity_at,
           'original' as type,
-          NULL as quote_content
+          NULL as quote_content,
+          (SELECT string_agg(m.url_media, ',') FROM media m WHERE id_tweet = tweets.id) as media_urls
         FROM tweets
         WHERE id_user = :targetId
 
@@ -76,12 +51,13 @@ export default class ProfileController {
           id_user as actor_id,
           date_retweet as activity_at,
           'retweet' as type,
-          contenu as quote_content
+          contenu as quote_content,
+          (SELECT string_agg(m.url_media, ',') FROM media m WHERE id_tweet = retweets.id_tweet) as media_urls
         FROM retweets
         WHERE id_user = :targetId
       ) as activities
 
-      -- FILTRE DE SÉCURITÉ : Ne rien renvoyer si un blocage existe
+      -- FILTRE DE SÉCURITÉ
       WHERE NOT EXISTS (
         SELECT 1 FROM blocks
         WHERE (id_blocker = :me AND id_blocked = :targetId)
@@ -101,9 +77,11 @@ export default class ProfileController {
       const tweet = await Tweet.query()
         .where('id', row.tweet_id)
         .preload('user')
+        .preload('utilisateursLikes', (q) => q.where('users.id', userId))
+        .preload('utilisateursRetweets', (q) => q.where('id_user', userId))
         .withCount('commentaires')
-        .withCount('retweets')
-        .withCount('likes')
+        .withCount('utilisateursRetweets', (q) => q.as('retweets_count'))
+        .withCount('utilisateursLikes', (q) => q.as('likes_count'))
         .first()
 
       return {

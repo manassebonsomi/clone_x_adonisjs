@@ -67,7 +67,7 @@
     </header>
 
     <div class="p-4 border-b border-gray-800">
-      <form action="/tweets" method="POST">
+      <form action="/tweets" method="POST" enctype="multipart/form-data">
         {{ csrfField() }}
         <div class="flex space-x-4">
           <div class="flex-grow">
@@ -76,7 +76,20 @@
               placeholder="Quoi de neuf ?"
               class="w-full bg-transparent border-none text-xl outline-none resize-none placeholder-gray-600"
               rows="2"
-            >{{ old('contenu') || '' }}</textarea>
+            >
+            {{ old('contenu') || '' }}
+          </textarea>
+          {{-- ZONE DE PRÉVISUALISATION --}}
+        <div id="preview-container" class="grid grid-cols-2 gap-2 mt-2"></div>
+
+          <div class="flex justify-between items-center mt-3">
+            <label class="cursor-pointer text-blue-500 hover:text-blue-400 transition">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                <input type="file" id="medias-input" name="medias[]" accept="image/*" multiple class="hidden">
+            </label>
+        </div>
             <div class="flex justify-end mt-2 pt-2 border-t border-gray-900">
               <button type="submit" class="bg-blue-500 text-white px-5 py-2 rounded-full font-bold hover:bg-blue-600 transition">
                 Poster
@@ -105,7 +118,7 @@
 
         <div class="p-4 hover:bg-gray-900/50 transition">
 
-          {{-- Si c'est un retweet, on affiche l'en-tête --}}
+          {{-- Si c est un retweet, on affiche l en-tête --}}
           @if(isRetweet)
             <div class="flex items-center space-x-2 text-gray-500 text-xs font-bold mb-2 ml-10">
               <span>🔄</span>
@@ -113,6 +126,27 @@
               <span>·</span>
               <span class="font-normal">{{ item.activity_at }}</span>
             </div>
+            {{-- OPTIONS DE GESTION DU RETWEET (Si l'utilisateur est l'auteur) --}}
+          @if(auth.user && auth.user.id === item.actor_id)
+            <div class="flex justify-end items-center space-x-4 mb-2">
+              <span class="text-xs text-gray-500 font-medium bg-gray-800 px-2 py-1 rounded">
+                Ceci est votre retweet
+              </span>
+
+              {{-- Bouton Supprimer le Retweet --}}
+              <form
+                action="/retweets/{{ item.activity_id }}?_method=DELETE"
+                method="POST"
+                onsubmit="return confirm('Voulez-vous vraiment supprimer votre retweet ?');"
+              >
+                {{ csrfField() }}
+                <button type="submit" class="text-gray-500 hover:text-red-500 transition text-sm flex items-center space-x-1">
+                  <span>🗑️</span>
+                  <span>Supprimer le retweet</span>
+                </button>
+              </form>
+            </div>
+          @end
             @if(item.quote_content)
               <p class="text-white mb-3 ml-12 text-lg">{{ item.quote_content }}</p>
             @end
@@ -126,7 +160,7 @@
                        alt="Avatar de {{ tweet.user.name }}"
                        class="w-10 h-10 rounded-full object-cover">
                 @else
-                  {{-- Fallback sur l'initiale si pas d'avatar --}}
+                  {{-- Fallback sur l initiale si pas d avatar --}}
                   <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
                     {{ tweet.user.name.charAt(0).toUpperCase() }}
                   </div>
@@ -160,6 +194,22 @@
               <p class="mt-1 text-white leading-5">
                 {{ tweet.contenu }}
               </p>
+
+              {{-- AFFICHAGE DES IMAGES --}}
+          @if(item.media_urls)
+            @let(images = item.media_urls.split(','))
+            <div class="mt-3 grid gap-2 {{ images.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+              @each(url in images)
+                <div class="rounded-2xl overflow-hidden border border-gray-800">
+                  <img
+                    src="/{{ url }}"
+                    alt="Média"
+                    class="w-full h-auto object-cover max-h-96 hover:opacity-90 transition cursor-pointer"
+                  >
+                </div>
+              @end
+            </div>
+          @end
 
               {{-- ACTIONS --}}
               <div class="flex justify-between mt-3 max-w-md text-gray-500">
@@ -219,7 +269,6 @@
     <div class="bg-gray-900 rounded-2xl p-4 mb-4">
       <h2 class="text-xl font-bold mb-4">Ce qu'il se passe</h2>
       <div class="space-y-4 text-sm text-gray-400">
-        <p class="text-gray-500 text-sm">Bientôt : Gestion de Medias dans un tweet...</p>
         <p class="text-gray-500 text-sm">Bientôt : Gestion de Hashtag...</p>
         <p class="text-gray-500 text-sm">Bientôt : Intégration Grok IA pour les tendances...</p>
       </div>
@@ -233,5 +282,6 @@
   </div>
   </aside>
 </div>
+<script src="{{ asset('js/time.js') }}"></script>
 </body>
 </html>

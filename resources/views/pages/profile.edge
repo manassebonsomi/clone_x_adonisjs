@@ -210,6 +210,27 @@
                 <span>🔄</span>
                 <span>{{ isOwner ? 'Vous avez retweeté' : userProfile.name + ' a retweeté' }}</span>
               </div>
+              {{-- OPTIONS DE GESTION DU RETWEET (Si l'utilisateur est l'auteur) --}}
+                @if(auth.user && auth.user.id === item.actor_id)
+                  <div class="flex justify-end items-center space-x-4 mb-2">
+                    <span class="text-xs text-gray-500 font-medium bg-gray-800 px-2 py-1 rounded">
+                      Ceci est votre retweet
+                    </span>
+
+                    {{-- Bouton Supprimer le Retweet --}}
+                    <form
+                      action="/retweets/{{ item.activity_id }}?_method=DELETE"
+                      method="POST"
+                      onsubmit="return confirm('Voulez-vous vraiment supprimer votre retweet ?');"
+                    >
+                      {{ csrfField() }}
+                      <button type="submit" class="text-gray-500 hover:text-red-500 transition text-sm flex items-center space-x-1">
+                        <span>🗑️</span>
+                        <span>Supprimer le retweet</span>
+                      </button>
+                    </form>
+                  </div>
+                @end
               @if(item.quote_content)
                 <p class="text-white mb-3 ml-12 text-lg">{{ item.quote_content }}</p>
               @end
@@ -234,23 +255,65 @@
                   <span class="text-gray-500">·</span>
                   <span class="text-gray-500 text-sm">{{ tweet.datePublication || 'Récemment' }}</span>
                 </div>
+                @if(!isRetweet && auth.user && auth.user.id === tweet.idUser)
+                  <div class="flex space-x-2 text-xs">
+                    <a href="/tweets/{{ tweet.id }}/edit" class="text-gray-500 hover:text-blue-500">✏️ Modifier</a>
+                    <form action="/tweets/{{ tweet.id }}?_method=DELETE" method="POST" onsubmit="return confirm('Supprimer ce tweet ?');">
+                      {{ csrfField() }}
+                      <button type="submit" class="hover:text-red-500">🗑️ Supprimer</button>
+                    </form>
+                  </div>
+                @end
 
                 <p class="mt-1 text-white leading-5">
                   {{ tweet.contenu }}
                 </p>
 
+                {{-- AFFICHAGE DES IMAGES (NOUVEAU) --}}
+                @if(item.media_urls)
+                  @let(images = item.media_urls.split(','))
+                  <div class="mt-3 grid gap-2 {{ images.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+                    @each(url in images)
+                      <div class="rounded-2xl overflow-hidden border border-gray-800 bg-gray-900">
+                        <img
+                          src="/{{ url }}"
+                          alt="Média"
+                          class="w-full h-auto object-cover max-h-80 hover:opacity-90 transition"
+                        >
+                      </div>
+                    @end
+                  </div>
+                @end
+
+
                 {{-- Actions (Likes, RT, etc.) --}}
                 <div class="flex justify-between mt-3 max-w-md text-gray-500">
-                  <div class="flex items-center space-x-2">
-                    <span>💬</span> <span class="text-sm">{{ tweet.$extras.commentaires_count }}</span>
-                  </div>
-                  <div class="flex items-center space-x-2">
-                    <span>🔄</span> <span class="text-sm">{{ tweet.$extras.retweets_count }}</span>
-                  </div>
-                  <div class="flex items-center space-x-2">
-                    <span>❤️</span> <span class="text-sm">{{ tweet.$extras.likes_count }}</span>
-                  </div>
-                </div>
+                {{-- Commentaires --}}
+                <a href="/tweets/{{ tweet.id }}/comments" class="hover:text-blue-400 flex items-center space-x-2">
+                  <span>💬</span>
+                  <span class="text-sm">{{ tweet.$extras.commentaires_count || 0 }}</span>
+                </a>
+
+                {{-- Retweets (Toggle) --}}
+                @let(hasRT = tweet.utilisateursRetweets && tweet.utilisateursRetweets.length > 0)
+                <form action="/tweets/{{ tweet.id }}" method="POST">
+                  {{ csrfField() }}
+                  <button type="submit" class="flex items-center space-x-2 group {{ hasRT ? 'text-green-500' : 'hover:text-green-500' }}">
+                    <span>🔄</span>
+                    <span class="text-sm">{{ tweet.$extras.retweets_count || 0 }}</span>
+                  </button>
+                </form>
+
+                {{-- Likes (Toggle) --}}
+                @let(hasLiked = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
+                <form action="/tweets/{{ tweet.id }}/like" method="POST">
+                  {{ csrfField() }}
+                  <button type="submit" class="flex items-center space-x-2 {{ hasLiked ? 'text-red-500' : 'hover:text-red-400' }}">
+                    <span>{{ hasLiked ? '❤️' : '♡' }}</span>
+                    <span class="text-sm">{{ tweet.$extras.likes_count || 0 }}</span>
+                  </button>
+                </form>
+              </div>
               </div>
             </div>
           </div>
@@ -268,7 +331,6 @@
       <div class="bg-gray-900 rounded-2xl p-4">
         <h2 class="text-xl font-bold mb-4">Ce qu'il se passe</h2>
         <div class="space-y-4 text-sm text-gray-400">
-          <p class="text-gray-500 text-sm">Bientôt : Gestion de Medias dans un tweet...</p>
           <p class="text-gray-500 text-sm">Bientôt : Gestion de Hashtag...</p>
           <p class="text-gray-500 text-sm">Bientôt : Intégration Grok IA pour les tendances...</p>
         </div>

@@ -37,6 +37,7 @@ export type ScannedRoutes = {
     'tweets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'retweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.follow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
@@ -115,6 +116,7 @@ export type ScannedRoutes = {
   DELETE: {
     'tweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'retweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
   }
 }
 declare module '@adonisjs/core/types/http' {

@@ -6,16 +6,6 @@ export default class TimelineController {
   async index({ view, auth }: HttpContext) {
     const user = auth.user!
 
-    /* const result = await db.rawQuery(`
-      SELECT id as tweet_id, id_user as actor_id, date_publication as activity_at, 'original' as type, NULL as quote_content
-      FROM tweets
-      UNION ALL
-      SELECT id_tweet as tweet_id, id_user as actor_id, date_retweet as activity_at, 'retweet' as type, contenu as quote_content
-      FROM retweets
-      ORDER BY activity_at DESC
-      LIMIT 50
-    `) */
-
     const blockedIds = await db.from('blocks')
     .where('id_blocker', auth.user!.id)
     .orWhere('id_blocked', auth.user!.id)
@@ -24,31 +14,49 @@ export default class TimelineController {
   // Extraire tous les IDs concernés pour les exclure
     const excludeIds = blockedIds.flatMap(b => [b.id_blocker, b.id_blocked])
 
-    const result = await db.rawQuery(`
+    const result = await db.rawQuery(
+      `
       SELECT
+        t.id as activity_id,
         t.id as tweet_id,
         t.id_user as actor_id,
         u.full_name as actor_name,
         t.date_publication as activity_at,
         'original' as type,
-        NULL as quote_content
+        NULL as quote_content,
+        (
+          SELECT string_agg(m.url_media, ',')
+          FROM media m
+          WHERE m.id_tweet = t.id
+        ) as media_urls
       FROM tweets t
       INNER JOIN users u ON u.id = t.id_user
       WHERE NOT (t.id_user = ANY(?))
+
       UNION ALL
+
       SELECT
+        r.id as activity_id,
         r.id_tweet as tweet_id,
         r.id_user as actor_id,
         u.full_name as actor_name,
         r.date_retweet as activity_at,
         'retweet' as type,
-        r.contenu as quote_content
+        r.contenu as quote_content,
+        (
+          SELECT string_agg(m.url_media, ',')
+          FROM media m
+          WHERE m.id_tweet = r.id_tweet
+        ) as media_urls
       FROM retweets r
       INNER JOIN users u ON u.id = r.id_user
       WHERE NOT (r.id_user = ANY(?))
+
       ORDER BY activity_at DESC
       LIMIT 50
-    `, [excludeIds, excludeIds])
+      `,
+      [excludeIds, excludeIds]
+    )
 
     const activities = result.rows || []
     const tweetIds = activities.map((a: any) => a.tweet_id)

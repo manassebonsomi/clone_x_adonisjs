@@ -53,6 +53,7 @@ router
     router.get('/tweets/:id', [controllers.Retweets, 'show']).as('tweets.show')
     router.post('/tweets/:id', [controllers.Retweets, 'index'])
     router.post('/tweets/:id/retweet', [controllers.Retweets, 'toggle'])
+    router.delete('/retweets/:id', [controllers.Retweets, 'destroy'])
 
     router.post('/users/:id/follow', [controllers.Follows, 'store']).as('users.follow')
 
