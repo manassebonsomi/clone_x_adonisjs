@@ -57,7 +57,6 @@ export default class ProfileController {
         WHERE id_user = :targetId
       ) as activities
 
-      -- FILTRE DE SÉCURITÉ
       WHERE NOT EXISTS (
         SELECT 1 FROM blocks
         WHERE (id_blocker = :me AND id_blocked = :targetId)

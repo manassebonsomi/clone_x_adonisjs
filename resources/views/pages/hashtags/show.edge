@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hashtag #{{ tagName }} - NovaTech</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+</head>
+<body class="bg-black text-white">
+  <div class="flex flex-row min-h-screen max-w-7xl mx-auto">
+
+    {{-- SIDEBAR GAUCHE (Navigation) --}}
+    <aside class="w-1/4 border-r border-gray-800 p-4 sticky top-0 h-screen">
+      <div class="mb-8 px-4">
+        <svg viewBox="0 0 24 24" class="h-8 w-8 fill-white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.964H5.078z"></path></svg>
+      </div>
+      <nav class="space-y-2">
+        <a href="/home" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
+          <span>🏠 Accueil</span>
+        </a>
+        <a href="/profile/{{ auth.user.id }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
+          <span>👤 Profil</span>
+        </a>
+      </nav>
+    </aside>
+
+    {{-- CONTENU PRINCIPAL --}}
+    <main class="flex-grow border-l border-r border-gray-800 max-w-2xl">
+
+      {{-- Header avec le tag --}}
+      <div class="p-4 border-b border-gray-800 flex items-center space-x-4 sticky top-0 bg-black/80 backdrop-blur-md z-10">
+        <a href="/home" class="hover:bg-gray-900 p-2 rounded-full text-xl">⬅️</a>
+        <div>
+          <h1 class="text-xl font-bold">#{{ tagName }}</h1>
+          <p class="text-gray-500 text-sm">{{ tweets.length }} posts associés</p>
+        </div>
+      </div>
+
+      {{-- Flux des tweets --}}
+      <div class="divide-y divide-gray-800">
+        @each(tweet in tweets)
+          <div class="p-4 hover:bg-gray-900/50 transition">
+            <div class="flex space-x-3">
+
+              {{-- Avatar --}}
+              <div class="w-10 h-10 flex-shrink-0">
+                @if(tweet.user.avatarUrl)
+                  <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}" class="w-10 h-10 rounded-full object-cover">
+                @else
+                  <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white uppercase">
+                    {{ tweet.user.name.charAt(0) }}
+                  </div>
+                @end
+              </div>
+
+              <div class="flex-grow">
+                <div class="flex items-center space-x-1">
+                  <a href="/profile/{{ tweet.user.id }}" class="font-bold hover:underline">{{ tweet.user.name }}</a>
+                  <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
+                  <span class="text-gray-500">·</span>
+                  <span class="text-gray-500 text-sm">{{ tweet.datePublication }}</span>
+                </div>
+
+                {{-- Contenu du tweet avec hashtags cliquables --}}
+                <p class="mt-1 text-white leading-5">
+                  {{{
+                    tweet.contenu.replace(
+                      /#(\w+)/g,
+                      '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+                    )
+                  }}}
+                </p>
+
+                {{-- Affichage des images si présentes --}}
+                @if(tweet.medias && tweet.medias.length > 0)
+                  <div class="mt-3 grid gap-2 {{ tweet.medias.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+                    @each(media in tweet.medias)
+                      <div class="rounded-2xl overflow-hidden border border-gray-800">
+                        <img src="/{{ media.urlMedia }}" class="w-full h-auto object-cover max-h-80">
+                      </div>
+                    @end
+                  </div>
+                @end
+
+                {{-- Actions --}}
+                <div class="flex justify-between mt-3 max-w-md text-gray-500">
+                  {{-- Commentaires --}}
+                  <a href="/tweets/{{ tweet.id }}/comments" class="hover:text-blue-400 flex items-center space-x-2">
+                    <span>💬</span>
+                    <span class="text-sm">{{ tweet.$extras.commentaires_count || 0 }}</span>
+                  </a>
+
+                  {{-- Retweets (Toggle) --}}
+                  @let(hasRT = tweet.utilisateursRetweets && tweet.utilisateursRetweets.length > 0)
+                  <form action="/tweets/{{ tweet.id }}" method="POST">
+                    {{ csrfField() }}
+                    <button type="submit" class="flex items-center space-x-2 group {{ hasRT ? 'text-green-500' : 'hover:text-green-500' }}">
+                      <span>🔄</span>
+                      <span class="text-sm">{{ tweet.$extras.retweets_count || 0 }}</span>
+                    </button>
+                  </form>
+
+                  {{-- Likes (Toggle) --}}
+                  @let(hasLiked = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
+                  <form action="/tweets/{{ tweet.id }}/like" method="POST">
+                    {{ csrfField() }}
+                    <button type="submit" class="flex items-center space-x-2 {{ hasLiked ? 'text-red-500' : 'hover:text-red-400' }}">
+                      <span>{{ hasLiked ? '❤️' : '♡' }}</span>
+                      <span class="text-sm">{{ tweet.$extras.likes_count || 0 }}</span>
+                    </button>
+                  </form>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        @else
+          <div class="p-10 text-center text-gray-500">
+            <p class="text-lg">Aucun tweet n'utilise encore ce hashtag.</p>
+            <a href="/home" class="text-blue-500 hover:underline mt-2 inline-block">Retourner à l'accueil</a>
+          </div>
+        @end
+      </div>
+    </main>
+
+    {{-- SIDEBAR DROITE (Tendances) --}}
+    <aside class="w-1/4 p-4 sticky top-0 h-screen">
+      <div class="bg-gray-900 rounded-2xl p-4">
+        <h2 class="text-xl font-bold mb-4">À découvrir</h2>
+        <p class="text-gray-500 text-sm">Explorez d'autres hashtags pour voir ce qu'il se passe sur NovaTech.</p>
+      </div>
+    </aside>
+
+  </div>
+</body>
+</html>

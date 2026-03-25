@@ -6,6 +6,7 @@ import Like from '#models/like'
 import Retweet from '#models/retweet'
 import Media from '#models/media'
 import Commentaire from '#models/commentaire'
+import Hashtag from '#models/hashtag'
 
 export default class Tweet extends BaseModel {
   // public static table = 'tweets'
@@ -59,4 +60,11 @@ export default class Tweet extends BaseModel {
     pivotColumns: ['date_retweet', 'contenu']
   })
   declare utilisateursRetweets: ManyToMany<typeof User>
+
+  @manyToMany(() => Hashtag, {
+    pivotTable: 'tweet_hashtags',
+    pivotForeignKey: 'tweet_id',
+    pivotRelatedForeignKey: 'hashtag_id',
+  })
+  declare hashtags: ManyToMany<typeof Hashtag>
 }

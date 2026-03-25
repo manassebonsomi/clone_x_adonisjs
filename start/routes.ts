@@ -3,6 +3,7 @@ import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 import SearchesController from '#controllers/searches_controller'
 import BlocksController from '#controllers/blocks_controller'
+import HashtagsController from '#controllers/hashtags_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -65,6 +66,8 @@ router
 
     router.post('/users/:id/block', [BlocksController, 'store']).as('users.block')
     router.get('/settings/blocks', [BlocksController, 'index']).as('blocks.index')
+
+    router.get('/tags/:name', [HashtagsController, 'show']).as('hashtags.show')
 
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())

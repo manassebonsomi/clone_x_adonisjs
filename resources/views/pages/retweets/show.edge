@@ -80,7 +80,12 @@
           </div>
 
           <p class="mt-1 text-white leading-5">
-            {{ tweet.contenu }}
+            {{{
+              tweet.contenu.replace(
+                /#(\w+)/g,
+                '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+              )
+            }}}
           </p>
 
           {{-- AFFICHAGE DES IMAGES DU TWEET ORIGINAL --}}

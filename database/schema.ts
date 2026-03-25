@@ -46,6 +46,17 @@ export class FollowSchema extends BaseModel {
   declare dateFollow: DateTime | null
 }
 
+export class HashtagSchema extends BaseModel {
+  static $columns = ['id', 'name', 'createdAt'] as const
+  $columns = HashtagSchema.$columns
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare name: string
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+}
+
 export class LikeSchema extends BaseModel {
   static $columns = ['id', 'idUser', 'idTweet', 'dateLike'] as const
   $columns = LikeSchema.$columns
@@ -102,6 +113,17 @@ export class RetweetSchema extends BaseModel {
   declare dateRetweet: DateTime | null
   @column()
   declare contenu: string | null
+}
+
+export class TweetHashtagSchema extends BaseModel {
+  static $columns = ['id', 'tweetId', 'hashtagId'] as const
+  $columns = TweetHashtagSchema.$columns
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare tweetId: number | null
+  @column()
+  declare hashtagId: number | null
 }
 
 export class TweetSchema extends BaseModel {

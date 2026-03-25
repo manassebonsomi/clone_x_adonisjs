@@ -3,6 +3,7 @@ import Tweet from '#models/tweet'
 import vine from '@vinejs/vine'
 import stringHelpers from '@adonisjs/core/helpers/string'
 import Media from '#models/media'
+import Hashtag from '#models/hashtag'
 import app from '@adonisjs/core/services/app'
 import fs from 'node:fs/promises'
 
@@ -36,7 +37,25 @@ export default class TweetsController {
     tweet.idUser = auth.user!.id
     await tweet.save()
 
-    // 2. Récupération des fichiers (tableau 'medias[]')
+    // --- LOGIQUE DES HASHTAGS ---
+  // Regex pour trouver les mots commençant par #
+  const tags = payload.contenu.match(/#(\w+)/g)
+
+    if (tags) {
+      const hashtagIds = []
+      for (let tag of tags) {
+        const name = tag.substring(1).toLowerCase() // on retire le # et on passe en minuscule
+
+        // On récupère le hashtag s'il existe, sinon on le crée
+        const hashtag = await Hashtag.firstOrCreate({ name }, { name })
+        hashtagIds.push(hashtag.id)
+      }
+
+      // On lie le tweet aux hashtags via la table pivot (méthode attach de Lucid)
+      await tweet.related('hashtags').attach(hashtagIds)
+    }
+
+    // Récupération des fichiers (tableau 'medias[]')
     const images = request.files('medias', {
       extnames: ['jpg', 'png', 'jpeg', 'gif', 'webp'],
       size: '5mb',

@@ -148,7 +148,15 @@
             </div>
           @end
             @if(item.quote_content)
-              <p class="text-white mb-3 ml-12 text-lg">{{ item.quote_content }}</p>
+              <p class="text-white mb-3 ml-12 text-lg">
+                <!-- {{ item.quote_content }} -->
+                {{{
+                  item.quote_content.replace(
+                    /#(\w+)/g,
+                    '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+                  )
+                }}}
+              </p>
             @end
           @end
 
@@ -192,7 +200,13 @@
               </div>
 
               <p class="mt-1 text-white leading-5">
-                {{ tweet.contenu }}
+                <!-- {{ tweet.contenu }} -->
+                {{{
+                  tweet.contenu.replace(
+                    /#(\w+)/g,
+                    '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+                  )
+                }}}
               </p>
 
               {{-- AFFICHAGE DES IMAGES --}}

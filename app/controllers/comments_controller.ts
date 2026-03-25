@@ -12,6 +12,7 @@ export default class CommentsController {
     const tweet = await Tweet.query()
     .where('id', params.id)
     // Informations du tweet principal
+    .preload('medias')
     .preload('user')
     .preload('utilisateursLikes', (query) => {
       query.where('users.id', user.id)
@@ -19,6 +20,11 @@ export default class CommentsController {
     .preload('utilisateursRetweets', (query) => {
       query.where('id_user', user.id)
     })
+    /*
+    .preload('medias', (query) => {
+      query.where('id_tweet', params.id)
+    })
+    */
 
       // CHARGEMENT DES COMMENTAIRES (RÉPONSES)
       .preload('commentaires', (query) => {

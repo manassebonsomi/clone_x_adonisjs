@@ -48,8 +48,28 @@
           </div>
 
           <p class="mt-1 text-white leading-5">
-            {{ tweet.contenu }}
+            {{{
+              tweet.contenu.replace(
+                /#(\w+)/g,
+                '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+              )
+            }}}
           </p>
+
+          {{-- AFFICHAGE DES IMAGES DU TWEET ORIGINAL --}}
+          @if(tweet.medias && tweet.medias.length > 0)
+            <div class="mt-3 grid gap-2 {{ tweet.medias.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+              @each(media in tweet.medias)
+                <div class="rounded-2xl overflow-hidden border border-gray-800">
+                  <img
+                    src="/{{ media.urlMedia }}"
+                    alt="Média original"
+                    class="w-full h-auto object-cover max-h-80"
+                  >
+                </div>
+              @end
+            </div>
+          @end
 
           <div class="flex justify-between mt-3 max-w-md text-gray-500">
             <button class="hover:text-blue-400 flex items-center space-x-2">

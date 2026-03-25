@@ -45,6 +45,7 @@ export type ScannedRoutes = {
     'search.index': { paramsTuple?: []; params?: {} }
     'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'blocks.index': { paramsTuple?: []; params?: {} }
+    'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }
   GET: {
@@ -67,6 +68,7 @@ export type ScannedRoutes = {
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'search.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
+    'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -88,6 +90,7 @@ export type ScannedRoutes = {
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'search.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
+    'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
   }
   POST: {
     'new_account.process_step_1': { paramsTuple?: []; params?: {} }
