@@ -6,6 +6,7 @@
 export const controllers = {
   Blocks: () => import('#controllers/blocks_controller'),
   Comments: () => import('#controllers/comments_controller'),
+  FollowRequests: () => import('#controllers/follow_requests_controller'),
   Follows: () => import('#controllers/follows_controller'),
   ForgotPasswords: () => import('#controllers/forgot_passwords_controller'),
   Hashtags: () => import('#controllers/hashtags_controller'),

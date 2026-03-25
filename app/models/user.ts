@@ -9,6 +9,7 @@ import Message from '#models/message'
 import { withAuthFinder } from '@adonisjs/auth/mixins/lucid'
 import hash from '@adonisjs/core/services/hash'
 import { compose } from '@adonisjs/core/helpers'
+import FollowRequest from '#models/follow_request'
 
 const AuthFinder = withAuthFinder(() => hash.use('scrypt'), {
   uids: ['email'],
@@ -37,7 +38,7 @@ export default class User extends compose(BaseModel, AuthFinder) {
   declare bio: string | null
 
   @column()
-  declare adress: string | null
+  declare address: string | null
 
   @column({ columnName: 'avatar_url' })
   declare avatarUrl: string | null
@@ -59,6 +60,9 @@ export default class User extends compose(BaseModel, AuthFinder) {
 
   @column.dateTime()
   declare twoFactorExpiresAt: DateTime | null
+
+  @column()
+  declare isPrivate: boolean
 
   /*
   @column.dateTime({ autoCreate: true, columnName: 'date_creation' })
@@ -112,4 +116,14 @@ export default class User extends compose(BaseModel, AuthFinder) {
     pivotRelatedForeignKey: 'id_blocked',
   })
   declare blockedUsers: ManyToMany<typeof User>
+
+  @hasMany(() => FollowRequest, {
+    foreignKey: 'followingId',
+  })
+  declare receivedFollowRequests: HasMany<typeof FollowRequest>
+
+  @hasMany(() => FollowRequest, {
+    foreignKey: 'followerId',
+  })
+  declare sentFollowRequests: HasMany<typeof FollowRequest>
 }

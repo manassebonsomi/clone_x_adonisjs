@@ -35,6 +35,23 @@ export class CommentaireSchema extends BaseModel {
   declare idTweet: number | null
 }
 
+export class FollowRequestSchema extends BaseModel {
+  static $columns = ['id', 'followerId', 'followingId', 'status', 'createdAt', 'updatedAt'] as const
+  $columns = FollowRequestSchema.$columns
+  @column({ isPrimary: true })
+  declare id: number
+  @column()
+  declare followerId: number | null
+  @column()
+  declare followingId: number | null
+  @column()
+  declare status: string | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime | null
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
+}
+
 export class FollowSchema extends BaseModel {
   static $columns = ['idFollower', 'idFollowing', 'dateFollow'] as const
   $columns = FollowSchema.$columns

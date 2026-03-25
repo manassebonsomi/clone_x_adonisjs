@@ -4,7 +4,7 @@ import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 import User from '#models/user'
 
 export default class Follow extends BaseModel {
-  // public static table = 'follows'
+  public static table = 'follows'
 
   @column({ columnName: 'id_follower' })
   declare idFollower: number

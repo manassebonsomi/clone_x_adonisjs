@@ -1,22 +1,40 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import User from '#models/user'
+import Tweet from '#models/tweet' // Assure-toi d'avoir ce modèle
 
 export default class SearchesController {
   async index({ request, view }: HttpContext) {
     const query = request.input('q')
-    let results: User[] = []
+
+    let userResults: User[] = []
+    let tweetResults: Tweet[] = []
 
     if (query && query.length > 0) {
-      results = await User.query()
+      // 1. Recherche des utilisateurs
+      userResults = await User.query()
         .where((builder) => {
           builder
             .where('full_name', 'like', `%${query}%`)
-            .where('is_verified', "true")
             .orWhere('pseudo', 'like', `%${query}%`)
         })
-        .limit(10)
+        .limit(5) // On limite pour laisser de la place aux tweets
+
+      // 2. Recherche des tweets
+      tweetResults = await Tweet.query()
+        .where('contenu', 'like', `%${query}%`)
+        .preload('user')
+        .preload('medias')
+        .withCount('commentaires')
+        .withCount('likes')
+        .withCount('retweets')
+        .orderBy('date_publication', 'desc')
+        .limit(20)
     }
 
-    return view.render('pages/search_results', { results, query })
+    return view.render('pages/search_results', {
+      userResults,
+      tweetResults,
+      query
+    })
   }
 }

@@ -60,42 +60,104 @@
         <h1 class="text-xl font-bold">Résultats pour "{{ query || '' }}"</h1>
       </div>
 
+      @if(userResults.length > 0)
+        <div class="p-4 border-b border-gray-800 bg-gray-900/20">
+          <h2 class="text-sm font-bold text-gray-500 uppercase tracking-widest">Utilisateurs</h2>
+        </div>
+        <div class="divide-y divide-gray-800">
+          @each(user in userResults)
+            <div class="p-4 hover:bg-gray-900/50 transition flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 flex-shrink-0">
+                  @if(user.avatarUrl)
+                    <img src="/uploads/avatars/{{ user.avatarUrl }}" class="w-12 h-12 rounded-full object-cover">
+                  @else
+                    <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center font-bold">
+                      {{ user.name.charAt(0).toUpperCase() }}
+                    </div>
+                  @end
+                </div>
+                <div>
+                  <a href="{{ route('profile.show', [user.id]) }}" class="font-bold hover:underline">{{ user.name }}</a>
+                  <p class="text-gray-500 text-sm">@ {{ user.pseudo }}</p>
+                </div>
+              </div>
+              <a href="{{ route('profile.show', [user.id]) }}" class="bg-white text-black px-4 py-1 rounded-full font-bold text-sm">Voir</a>
+            </div>
+          @end
+        </div>
+      @end
+
+      {{-- SECTION TWEETS --}}
+      <div class="p-4 border-b border-gray-800 bg-gray-900/20 mt-4">
+        <h2 class="text-sm font-bold text-gray-500 uppercase tracking-widest">Posts</h2>
+      </div>
+
       <div class="divide-y divide-gray-800">
-        @each(user in results)
-          <div class="p-4 hover:bg-gray-900/50 transition flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-              {{-- Avatar --}}
-              <div class="w-12 h-12 flex-shrink-0">
-                @if(user.avatarUrl)
-                  <img src="/uploads/avatars/{{ user.avatarUrl }}" class="w-12 h-12 rounded-full object-cover">
-                @else
-                  <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center font-bold">
-                    {{ user.name.charAt(0).toUpperCase() }}
+        @each(tweet in tweetResults)
+          <div class="p-4 hover:bg-gray-900/50 transition flex space-x-3">
+            {{-- Avatar auteur --}}
+            <div class="w-10 h-10 flex-shrink-0">
+              @if(tweet.user.avatarUrl)
+                <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}" class="w-10 h-10 rounded-full object-cover">
+              @else
+                <div class="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center font-bold text-xs">
+                  {{ tweet.user.name.charAt(0).toUpperCase() }}
+                </div>
+              @end
+            </div>
+
+            <div class="flex-grow">
+              <div class="flex items-center space-x-1">
+                <span class="font-bold">{{ tweet.user.name }}</span>
+                <span class="text-gray-500 text-sm">@ {{ tweet.user.pseudo }}</span>
+                <span class="text-gray-500 text-sm">·</span>
+                <span class="text-gray-500 text-sm">{{ tweet.$attributes.datePublication }}</span>
+              </div>
+              <p class="mt-1 text-white whitespace-pre-wrap">
+                {{{
+                  tweet.contenu.replace(
+                    /#(\w+)/g,
+                    '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+                  )
+                }}}
+              </p>
+
+              @if(tweet.medias && tweet.medias.length > 0)
+              <div class="mt-3 grid gap-2 {{ tweet.medias.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+                @each(media in tweet.medias)
+                  <div class="rounded-2xl overflow-hidden border border-gray-800">
+                    <img
+                      src="/{{ media.urlMedia }}"
+                      alt="Média original"
+                      class="w-full h-auto object-cover max-h-80"
+                    >
                   </div>
                 @end
               </div>
+            @end
 
-              <div>
-                <p class="font-bold hover:underline cursor-pointer">
-                  <a href="{{ route('profile.show', [user.id]) }}">{{ user.name }}</a>
-                </p>
-                <p class="text-gray-500 text-sm">@ {{ user.pseudo }}</p>
-                @if(user.bio)
-                  <p class="text-sm mt-1 line-clamp-1">{{ user.bio }}</p>
-                @end
+              {{-- Interactions --}}
+              <div class="flex justify-between mt-3 max-w-xs text-gray-500 text-sm">
+                <div class="flex items-center space-x-2 hover:text-blue-500 cursor-pointer">
+                  <span>💬</span> <span>{{ tweet.$extras.commentaires_count || 0 }}</span>
+                </div>
+                <div class="flex items-center space-x-2 hover:text-green-500 cursor-pointer">
+                  <span>🔄</span> <span>{{ tweet.$extras.retweets_count || 0 }}</span>
+                </div>
+                <div class="flex items-center space-x-2 hover:text-red-500 cursor-pointer">
+                  <span>❤️</span> <span>{{ tweet.$extras.likes_count || 0 }}</span>
+                </div>
               </div>
             </div>
-
-            <a href="{{ route('profile.show', [user.id]) }}" class="bg-white text-black px-4 py-1 rounded-full font-bold text-sm hover:bg-gray-200">
-              Voir
-            </a>
           </div>
         @else
           <div class="p-10 text-center text-gray-500">
-            <p>Aucun utilisateur trouvé pour "{{ query }}".</p>
+            <p>Aucun post trouvé pour "{{ query }}".</p>
           </div>
         @end
       </div>
+
     </main>
 
     {{-- Sidebar droite --}}

@@ -39,10 +39,16 @@ export type ScannedRoutes = {
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.destroy': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.follow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.followers': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.following': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'profile.update': { paramsTuple?: []; params?: {} }
+    'profile.togglePrivacy': { paramsTuple?: []; params?: {} }
     'search.index': { paramsTuple?: []; params?: {} }
+    'follow_requests.index': { paramsTuple?: []; params?: {} }
+    'follow_requests.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'follow_requests.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
@@ -64,9 +70,12 @@ export type ScannedRoutes = {
     'comments.comments': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.followers': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.following': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'search.index': { paramsTuple?: []; params?: {} }
+    'follow_requests.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
   }
@@ -86,9 +95,12 @@ export type ScannedRoutes = {
     'comments.comments': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'comments.edit': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'tweets.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.followers': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'users.following': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'search.index': { paramsTuple?: []; params?: {} }
+    'follow_requests.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
   }
@@ -108,6 +120,9 @@ export type ScannedRoutes = {
     'retweets.index': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'retweets.toggle': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.follow': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'profile.togglePrivacy': { paramsTuple?: []; params?: {} }
+    'follow_requests.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'follow_requests.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
   }

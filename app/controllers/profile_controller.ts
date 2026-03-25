@@ -7,10 +7,9 @@ import { inject } from '@adonisjs/core'
 import Tweet from '#models/tweet'
 import db from '@adonisjs/lucid/services/db'
 
-@inject() // Injecter le service dans le constructeur
+@inject()
 export default class ProfileController {
   async show({ params, view, auth, response }: HttpContext) {
-    // Récupérer l'utilisateur (soit par ID, soit le profil connecté)
     const userId = params.id || auth.user!.id
 
     if (Number.isNaN(userId)) {
@@ -20,107 +19,101 @@ export default class ProfileController {
     const userProfile = await User.query()
       .where('id', userId)
       .withCount('tweets')
-      .withCount('abonnements') // Les gens qu'il suit (Following)
-      .withCount('abonnes')     // Les gens qui le suivent (Followers)
+      .withCount('abonnements')
+      .withCount('abonnes')
       .firstOrFail()
 
-    // Récupération de l'activité (Tweets originaux + Retweets de cet utilisateur)
     const currentUserId = auth.user!.id
-    const targetUserId = userId // L'ID du profil visité
+    const targetUserId = userId
+    const isOwner = currentUserId === userProfile.id
 
-    const result = await db.rawQuery(`
-      SELECT
-        activity_id, tweet_id, actor_id, activity_at, type, quote_content, media_urls
-      FROM (
-        SELECT
-          id as activity_id,
-          id as tweet_id,
-          id_user as actor_id,
-          date_publication as activity_at,
-          'original' as type,
-          NULL as quote_content,
-          (SELECT string_agg(m.url_media, ',') FROM media m WHERE id_tweet = tweets.id) as media_urls
-        FROM tweets
-        WHERE id_user = :targetId
-
-        UNION ALL
-
-        SELECT
-          id as activity_id,
-          id_tweet as tweet_id,
-          id_user as actor_id,
-          date_retweet as activity_at,
-          'retweet' as type,
-          contenu as quote_content,
-          (SELECT string_agg(m.url_media, ',') FROM media m WHERE id_tweet = retweets.id_tweet) as media_urls
-        FROM retweets
-        WHERE id_user = :targetId
-      ) as activities
-
-      WHERE NOT EXISTS (
-        SELECT 1 FROM blocks
-        WHERE (id_blocker = :me AND id_blocked = :targetId)
-           OR (id_blocker = :targetId AND id_blocked = :me)
-      )
-
-      ORDER BY activity_at DESC
-    `, {
-      targetId: targetUserId,
-      me: currentUserId
-    })
-
-    // Hydratation des objets Tweet pour la vue
-    // const rows = result.rows || []
-    const rows = Array.isArray(result.rows) ? result.rows : []
-    const feed = await Promise.all(rows.map(async (row: any) => {
-      const tweet = await Tweet.query()
-        .where('id', row.tweet_id)
-        .preload('user')
-        .preload('utilisateursLikes', (q) => q.where('users.id', userId))
-        .preload('utilisateursRetweets', (q) => q.where('id_user', userId))
-        .withCount('commentaires')
-        .withCount('utilisateursRetweets', (q) => q.as('retweets_count'))
-        .withCount('utilisateursLikes', (q) => q.as('likes_count'))
-        .first()
-
-      return {
-        ...row,
-        tweet,
-        actor_name: userProfile.name // L'acteur ici est forcément le proprio du profil
-      }
-    }))
-
-    // Vérifier si l'utilisateur connecté suit ce profil (pour le bouton Follow/Unfollow)
+    // 1. Vérification des relations (Follow et Block)
     let isFollowing = false
-    if (auth.user && auth.user.id !== userProfile.id) {
-      const followCheck = await auth.user
-        .related('abonnements')
-        .query()
-        .where('id_following', userProfile.id)
-        .first()
+    let isBlockedByMe = false
+    let isPendingRequest = false
+
+    if (!isOwner) {
+      const followCheck = await auth.user!.related('abonnements')
+        .query().where('id_following', userProfile.id).first()
       isFollowing = !!followCheck
+
+      const blockCheck = await auth.user!.related('blockedUsers')
+        .query().where('id_blocked', userProfile.id).first()
+      isBlockedByMe = !!blockCheck
+
+      // Vérifier si une demande est en attente
+      if (userProfile.isPrivate && !isFollowing) {
+        const reqCheck = await db.from('follow_requests')
+          .where('follower_id', currentUserId)
+          .where('following_id', userProfile.id)
+          .first()
+        isPendingRequest = !!reqCheck
+      }
     }
 
-      let isBlockedByMe = false
+    // 2. Définir si on peut voir le contenu
+    const canSeeContent = isOwner || !userProfile.isPrivate || isFollowing
 
-      if (auth.user && auth.user.id !== userProfile.id) {
-        const blockCheck = await auth.user
-          .related('blockedUsers')
-          .query()
-          .where('id_blocked', userProfile.id)
+    let feed: any[] = []
+
+    // 3. Exécuter la requête SQL UNIQUEMENT si autorisé et non bloqué
+    if (canSeeContent && !isBlockedByMe) {
+      const result = await db.rawQuery(`
+        SELECT
+          activity_id, tweet_id, actor_id, activity_at, type, quote_content, media_urls
+        FROM (
+          SELECT
+            id as activity_id, id as tweet_id, id_user as actor_id, date_publication as activity_at, 'original' as type, NULL as quote_content,
+            (SELECT string_agg(m.url_media, ',') FROM media m WHERE id_tweet = tweets.id) as media_urls
+          FROM tweets WHERE id_user = :targetId
+          UNION ALL
+          SELECT
+            id as activity_id, id_tweet as tweet_id, id_user as actor_id, date_retweet as activity_at, 'retweet' as type, contenu as quote_content,
+            (SELECT string_agg(m.url_media, ',') FROM media m WHERE id_tweet = retweets.id_tweet) as media_urls
+          FROM retweets WHERE id_user = :targetId
+        ) as activities
+        WHERE NOT EXISTS (
+          SELECT 1 FROM blocks
+          WHERE (id_blocker = :me AND id_blocked = :targetId) OR (id_blocker = :targetId AND id_blocked = :me)
+        )
+        ORDER BY activity_at DESC
+      `, { targetId: targetUserId, me: currentUserId })
+
+      const rows = Array.isArray(result.rows) ? result.rows : []
+      feed = await Promise.all(rows.map(async (row: any) => {
+        const tweet = await Tweet.query()
+          .where('id', row.tweet_id)
+          .preload('user')
+          .preload('utilisateursLikes', (q) => q.where('users.id', currentUserId))
+          .preload('utilisateursRetweets', (q) => q.where('id_user', currentUserId))
+          .withCount('commentaires')
+          .withCount('utilisateursRetweets', (q) => q.as('retweets_count'))
+          .withCount('utilisateursLikes', (q) => q.as('likes_count'))
           .first()
 
-        isBlockedByMe = !!blockCheck
-      }
-
+        return { ...row, tweet, actor_name: userProfile.name }
+      }))
+    }
 
     return view.render('pages/profile', {
       userProfile,
       feed,
       isFollowing,
       isBlockedByMe,
-      isOwner: auth.user?.id === userProfile.id
+      isOwner,
+      canSeeContent,
+      isPendingRequest
     })
+  }
+
+  async togglePrivacy({ auth, response, session }: HttpContext) {
+    const user = auth.user!
+    user.isPrivate = !user.isPrivate
+    await user.save()
+
+    const status = user.isPrivate ? 'privé' : 'public'
+    session.flash('success', `Votre compte est désormais ${status}.`)
+    return response.redirect().back()
   }
 
   async edit({ view, auth }: HttpContext) {
@@ -139,7 +132,7 @@ export default class ProfileController {
         pseudo: vine.string().trim().minLength(3).maxLength(20),
         email: vine.string().email().trim(),
         bio: vine.string().trim().maxLength(160).optional(),
-        adress: vine.string().trim().optional(),
+        address: vine.string().trim().optional(),
         password: vine.string().minLength(8).confirmed().optional(),
         avatar: vine.file({
           size: '2mb',
@@ -148,7 +141,7 @@ export default class ProfileController {
       })
     )
 
-    let payload: { name: string; pseudo: string; email: string; bio?: string; adress?: string; password?: string; avatar?: MultipartFile }
+    let payload: { name: string; pseudo: string; email: string; bio?: string; address?: string; password?: string; avatar?: MultipartFile }
 
     try {
         payload = await request.validateUsing(updateProfileValidator)
@@ -171,7 +164,7 @@ export default class ProfileController {
     user.pseudo = payload.pseudo
     user.email = payload.email
     user.bio = payload.bio || null
-    user.adress = payload.adress || null
+    user.address = payload.address || null
 
     // Gestion du mot de passe (uniquement s'il est rempli)
     if (payload.password) {

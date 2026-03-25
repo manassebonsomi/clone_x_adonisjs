@@ -4,6 +4,7 @@ import router from '@adonisjs/core/services/router'
 import SearchesController from '#controllers/searches_controller'
 import BlocksController from '#controllers/blocks_controller'
 import HashtagsController from '#controllers/hashtags_controller'
+import FollowRequestsController from '#controllers/follow_requests_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -57,12 +58,19 @@ router
     router.delete('/retweets/:id', [controllers.Retweets, 'destroy'])
 
     router.post('/users/:id/follow', [controllers.Follows, 'store']).as('users.follow')
+    router.get('/users/:id/followers', [controllers.Follows, 'followers']).as('users.followers')
+    router.get('/users/:id/following', [controllers.Follows, 'following']).as('users.following')
 
     router.get('/profile/edit', [controllers.Profile, 'edit']).as('profile.edit')
     router.get('/profile/:id?', [controllers.Profile, 'show']).as('profile.show')
     router.put('/profile/edit', [controllers.Profile, 'update']).as('profile.update')
+    router.post('/profile/privacy', [controllers.Profile, 'togglePrivacy']).as('profile.togglePrivacy')
 
     router.get('/search', [SearchesController, 'index']).as('search.index')
+
+    router.get('/follow-requests', [FollowRequestsController, 'index']).as('follow_requests.index')
+    router.post('/follow-requests/:id/accept', [FollowRequestsController, 'accept']).as('follow_requests.accept')
+    router.post('/follow-requests/:id/reject', [FollowRequestsController, 'reject']).as('follow_requests.reject')
 
     router.post('/users/:id/block', [BlocksController, 'store']).as('users.block')
     router.get('/settings/blocks', [BlocksController, 'index']).as('blocks.index')

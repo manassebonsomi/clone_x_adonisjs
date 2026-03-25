@@ -9,6 +9,7 @@
 <body class="bg-black text-white">
   <div class="flex flex-row min-h-screen max-w-7xl mx-auto">
 
+    {{-- Sidebar Gauche --}}
     <aside class="w-1/4 border-r border-gray-800 p-4 sticky top-0 h-screen">
       <div class="mb-8 px-4">
          <svg viewBox="0 0 24 24" class="h-8 w-8 fill-white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.964H5.078z"></path></svg>
@@ -20,45 +21,28 @@
         <a href="#" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
           <span>🔍 Explorer</span>
         </a>
-        <a href="{{ route('profile.show', [auth.user.id]) }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
+        <a href="{{ route('profile.show', { id: auth.user.id }) }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
           <span>👤 Profil</span>
         </a>
+        <a href="{{ route('follow_requests.index') }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
+          <span>Démande</span>
+        </a>
+
         <div class="mb-4">
           <div class="flex items-center justify-between p-3 hover:bg-gray-900 rounded-full cursor-pointer transition">
             <div class="flex items-center space-x-3">
-              <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-                <!-- {{ auth.user.name.charAt(0).toUpperCase() }} -->
-
-                @if(isOwner)
-                @if(auth.user.avatarUrl)
-              <img src="/uploads/avatars/{{ auth.user.avatarUrl }}"
-                  alt="Avatar de {{ auth.user.name }}"
-                  class="w-10 h-10 rounded-full object-cover">
+              <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white overflow-hidden">
+                @let(displayUser = isOwner ? auth.user : userProfile)
+                @if(displayUser.avatarUrl)
+                  <img src="/uploads/avatars/{{ displayUser.avatarUrl }}" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
                 @else
-                {{-- Fallback sur l initiale si pas d avatar --}}
-                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-                  {{ auth.user.name.charAt(0).toUpperCase() }}
-                </div>
+                  {{ displayUser.name.substring(0, 1).toUpperCase() }}
                 @end
-              @end
-
-              @if(!isOwner)
-                @if(userProfile.avatarUrl)
-              <img src="/uploads/avatars/{{ userProfile.avatarUrl }}"
-                  alt="Avatar de {{ userProfile.name }}"
-                  class="w-10 h-10 rounded-full object-cover">
-                @else
-                {{-- Fallback sur l initiale si pas d avatar --}}
-                <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-                  {{ userProfile.name.charAt(0).toUpperCase() }}
-                </div>
-                @end
-              @end
               </div>
 
               <div class="hidden lg:block">
                 <p class="font-bold text-sm text-white">{{ auth.user.name }}</p>
-                <p class="text-gray-500 text-sm">@ {{ auth.user.pseudo }}</p>
+                <p class="text-gray-500 text-sm">{{ '@' + auth.user.pseudo }}</p>
               </div>
             </div>
           </div>
@@ -72,8 +56,8 @@
       </nav>
     </aside>
 
+    {{-- Colonne Centrale --}}
     <main class="flex-grow border-l border-r border-gray-800 max-w-2xl">
-      {{-- Header --}}
       <div class="p-4 border-b border-gray-800 flex items-center space-x-4">
         <a href="/home" class="hover:bg-gray-900 p-2 rounded-full text-xl">⬅️</a>
         <div>
@@ -82,135 +66,140 @@
         </div>
       </div>
 
-      {{-- Bannière & Photo --}}
       <div class="h-48 bg-gray-800 relative">
         <div class="absolute -bottom-16 left-4">
-          <div class="w-32 h-32 bg-blue-500 rounded-full border-4 border-black flex items-center justify-center text-4xl font-bold">
-            <!-- {{ userProfile.name.charAt(0).toUpperCase() }} -->
+          <div class="w-32 h-32 bg-blue-500 rounded-full border-4 border-black flex items-center justify-center text-4xl font-bold text-white overflow-hidden">
             @if(isOwner)
               @if(auth.user.avatarUrl)
-            <img src="/uploads/avatars/{{ auth.user.avatarUrl }}"
-                alt="Avatar de {{ auth.user.name }}"
-                class="w-32 h-32 rounded-full object-cover">
+                <img src="/uploads/avatars/{{ auth.user.avatarUrl }}" class="w-32 h-32 rounded-full object-cover">
               @else
-              {{-- Fallback sur l initiale si pas d avatar --}}
-              <div class="w-32 h-32 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-                {{ auth.user.name.charAt(0).toUpperCase() }}
-              </div>
+                {{ auth.user.name.substring(0, 1).toUpperCase() }}
               @end
-            @end
-
-            @if(!isOwner)
+            @else
               @if(userProfile.avatarUrl)
-            <img src="/uploads/avatars/{{ userProfile.avatarUrl }}"
-                alt="Avatar de {{ userProfile.name }}"
-                class="w-32 h-32 rounded-full object-cover">
+                <img src="/uploads/avatars/{{ userProfile.avatarUrl }}" class="w-32 h-32 rounded-full object-cover">
               @else
-              {{-- Fallback sur l initiale si pas d avatar --}}
-              <div class="w-32 h-32 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-                {{ userProfile.name.charAt(0).toUpperCase() }}
-              </div>
+                {{ userProfile.name.substring(0, 1).toUpperCase() }}
               @end
             @end
           </div>
         </div>
       </div>
 
-      {{-- Actions Profil --}}
       <div class="flex justify-end p-4">
         @if(isOwner)
-          <a href="/profile/edit" class="border border-gray-600 px-4 py-2 rounded-full font-bold hover:bg-gray-900 transition">
+          {{-- Bouton Toggle Confidentialité --}}
+          <form action="{{ route('profile.togglePrivacy') }}" method="POST">
+            {{ csrfField() }}
+            <button type="submit"
+              class="flex items-center space-x-2 border {{ auth.user.isPrivate ? 'border-yellow-600 text-yellow-500' : 'border-gray-600 text-gray-400' }} px-4 py-2 rounded-full font-bold hover:bg-gray-900 transition">
+              <span>{{ auth.user.isPrivate ? '🔒 Privé' : '🔓 Public' }}</span>
+            </button>
+          </form>
+          <a href="/profile/edit" class="border border-gray-600 ml-2 px-4 py-2 rounded-full font-bold hover:bg-gray-900 transition">
             Modifier le profil
           </a>
         @else
           @if(isBlockedByMe)
-          <form action="{{ route('users.block', [userProfile.id]) }}" method="POST">
-            {{ csrfField() }}
-            <button type="submit" class="ml-2 text-red-500 px-6 py-2 rounded-full font-bold bg-white text-black">
-              {{ isBlockedByMe ? 'Débloquer' : 'Bloquer' }}
-            </button>
-          </form>
+            <form action="{{ route('users.block', { id: userProfile.id }) }}" method="POST">
+              {{ csrfField() }}
+              <button type="submit" class="ml-2 text-red-500 px-6 py-2 rounded-full font-bold bg-white text-black">
+                Débloquer
+              </button>
+            </form>
           @else
-          <form action="{{ route('users.follow', [userProfile.id]) }}" method="POST">
-            {{ csrfField() }}
-            <button type="submit" class="px-6 py-2 rounded-full font-bold {{ isFollowing ? 'border border-gray-600' : 'bg-white text-black' }}">
-              {{ isFollowing ? 'Abonné' : 'Suivre' }}
-            </button>
-          </form>
+            <form action="{{ route('users.follow', { id: userProfile.id }) }}" method="POST" class="inline-block">
+              {{ csrfField() }}
+              @if(isFollowing)
+                <button type="submit" class="px-6 py-2 rounded-full font-bold border border-gray-600 hover:bg-red-900/20 hover:text-red-500 hover:border-red-500 transition group">
+                  <span class="group-hover:hidden">Se désabonner</span>
+                  <span class="hidden group-hover:inline">Abonné</span>
+                </button>
+              @elseif(isPendingRequest)
+                <button type="submit" class="px-6 py-2 rounded-full font-bold border border-gray-600 text-gray-400">
+                  Demande envoyée
+                </button>
+              @else
+                <button type="submit" class="px-6 py-2 rounded-full font-bold bg-white text-black hover:bg-gray-200 transition">
+                  Suivre
+                </button>
+              @end
+            </form>
 
-          <form action="{{ route('users.block', [userProfile.id]) }}" method="POST">
-            {{ csrfField() }}
-            <button type="submit" class="ml-2 text-red-500 px-6 py-2 rounded-full font-bold bg-white text-black">
-              {{ isBlockedByMe ? 'Débloquer' : 'Bloquer' }}
-            </button>
-          </form>
+            <form action="{{ route('users.block', { id: userProfile.id }) }}" method="POST" class="inline-block">
+              {{ csrfField() }}
+              <button type="submit" class="ml-2 text-white border border-gray-800 hover:bg-red-900/20 px-4 py-2 rounded-full font-bold transition">
+                Bloquer
+              </button>
+            </form>
           @end
         @end
       </div>
 
-
-      {{-- Infos Personnelles --}}
       <div class="px-4 mt-8">
         <h2 class="text-xl font-black">{{ userProfile.name }}</h2>
-        <p class="text-gray-500">@ {{ userProfile.pseudo }}</p>
+        <p class="text-gray-500">{{ '@' + userProfile.pseudo }}</p>
 
         @if(userProfile.bio)
           <p class="mt-3 text-gray-200">{{ userProfile.bio }}</p>
         @end
 
         <div class="flex flex-wrap gap-x-4 gap-y-2 mt-3 text-gray-500 text-sm">
-          @if(userProfile.adress)
-            <span>📍 {{ userProfile.adress }}</span>
+          @if(userProfile.address)
+            <span>📍 {{ userProfile.address }}</span>
           @end
-          <span>📅 Rejoint en {{ userProfile.createdAt.toFormat('LLLL yyyy') }}</span>
+          <span>📅 Rejoint en {{ userProfile.createdAt.toFormat('MMMM yyyy') }}</span>
           @if(isOwner)
              <span>📧 {{ userProfile.email }}</span>
           @end
         </div>
 
-        {{-- Statistiques --}}
-        <div class="flex space-x-6 mt-4 pb-6 border-b border-gray-800">
-          <a href="#" class="hover:underline">
-            <span class="font-bold text-white">{{ userProfile.$extras.abonnements_count || 0 }}</span>
-            <span class="text-gray-500"> abonnements</span>
-          </a>
-          <a href="#" class="hover:underline">
-            <span class="font-bold text-white">{{ userProfile.$extras.abonnes_count || 0 }}</span>
-            <span class="text-gray-500"> abonnés</span>
-          </a>
+        @if(!userProfile.isPrivate || isOwner || isFollowing)
+          <div class="flex space-x-6 mt-4 pb-6 border-b border-gray-800">
+            <a href="{{ route('users.following', { id: userProfile.id }) }}" class="hover:underline">
+              <span class="font-bold text-white">{{ userProfile.$extras.abonnements_count || 0 }}</span>
+              <span class="text-gray-500"> abonnements</span>
+            </a>
+            <a href="{{ route('users.followers', { id: userProfile.id }) }}" class="hover:underline">
+              <span class="font-bold text-white">{{ userProfile.$extras.abonnes_count || 0 }}</span>
+              <span class="text-gray-500"> abonnés</span>
+            </a>
+          </div>
+        @else
+          <div class="mt-4 pb-6 border-b border-gray-800">🔒</span> Les listes d'abonnés sont privées.
+        @end
+      </div>
+      @if(flashMessages.has('success'))
+        <div class="mx-4 mt-4 p-3 bg-green-900/30 border border-green-500 text-green-500 rounded-xl text-sm">
+          {{ flashMessages.get('success') }}
         </div>
-      </div>
+      @end
 
-      {{-- Onglets --}}
-      <div class="flex border-b border-gray-800">
-        <div class="flex-grow text-center p-4 border-b-4 border-blue-500 font-bold cursor-pointer">Posts</div>
-        <div class="flex-grow text-center p-4 text-gray-500 hover:bg-gray-900 cursor-pointer">Réponses</div>
-        <div class="flex-grow text-center p-4 text-gray-500 hover:bg-gray-900 cursor-pointer">Médias</div>
-      </div>
-
+      {{-- Feed des Tweets --}}
       @if(isBlockedByMe)
-        <div class="p-10 text-center bg-gray-900 mt-4 rounded-xl">
-          <p class="text-gray-400">Vous avez bloqué cet utilisateur. Vous ne pouvez plus voir ses tweets.</p>
+        <div class="p-10 text-center bg-gray-900 mt-4 rounded-xl mx-4">
+          <p class="text-gray-400">Vous avez bloqué cet utilisateur.</p>
         </div>
-      <!-- @elseif(isBlockedByHim)
-        <div class="p-10 text-center bg-gray-900 mt-4 rounded-xl">
-          <p class="text-gray-400">Vous êtes bloqué. Vous ne pouvez pas suivre ce compte ni voir ses tweets.</p>
-        </div> -->
+      @elseif(userProfile.isPrivate && !isFollowing && !isOwner)
+        <div class="flex flex-col items-center justify-center p-12 mt-4 mx-4 bg-gray-900/30 rounded-2xl border border-gray-800">
+          <span class="text-6xl mb-4">🔒</span>
+          <h2 class="text-2xl font-black text-white">Ces posts sont protégés</h2>
+        </div>
       @else
-      <div class="divide-y divide-gray-800">
-        @each(item in feed)
-          @let(tweet = item.tweet)
-          @let(isRetweet = item.type === 'retweet')
+        <div class="divide-y divide-gray-800">
+          @each(item in feed)
+            @let(tweet = item.tweet)
+            @let(isRetweet = item.type === 'retweet')
 
-          <div class="p-4 hover:bg-gray-900/50 transition">
-
-            {{-- En-tête si c est un retweet sur le profil --}}
-            @if(isRetweet)
-              <div class="flex items-center space-x-2 text-gray-500 text-xs font-bold mb-2 ml-10">
-                <span>🔄</span>
-                <span>{{ isOwner ? 'Vous avez retweeté' : userProfile.name + ' a retweeté' }}</span>
-              </div>
-              {{-- OPTIONS DE GESTION DU RETWEET (Si l'utilisateur est l'auteur) --}}
+            <div class="p-4 hover:bg-gray-900/50 transition">
+              @if(isRetweet)
+                <div class="flex items-center space-x-2 text-gray-500 text-xs font-bold mb-2 ml-10">
+                  <span>🔄</span>
+                  <span>{{ isOwner ? 'Vous avez retweeté' : userProfile.name + ' a retweeté' }}</span>
+                  <span>·</span>
+                  <span class="font-normal">{{ item.activity_at }}</span>
+                </div>
+                {{-- OPTIONS DE GESTION DU RETWEET (Si l utilisateur est l auteur) --}}
                 @if(auth.user && auth.user.id === item.actor_id)
                   <div class="flex justify-end items-center space-x-4 mb-2">
                     <span class="text-xs text-gray-500 font-medium bg-gray-800 px-2 py-1 rounded">
@@ -231,7 +220,7 @@
                     </form>
                   </div>
                 @end
-              @if(item.quote_content)
+                @if(item.quote_content)
                 <p class="text-white mb-3 ml-12 text-lg">
                   <!-- {{ item.quote_content }} -->
                   {{{
@@ -242,113 +231,112 @@
                   }}}
                 </p>
               @end
-            @end
+              @end
 
-            <div class="flex space-x-3 {{ isRetweet ? 'ml-10 p-3 border border-gray-800 rounded-2xl bg-black' : '' }}">
-              {{-- Avatar de l auteur original --}}
-              <div class="w-10 h-10 flex-shrink-0">
-                @if(tweet.user.avatarUrl)
-                  <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}" class="w-10 h-10 rounded-full object-cover">
-                @else
-                  <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-                    {{ tweet.user.name.charAt(0).toUpperCase() }}
-                  </div>
-                @end
-              </div>
-
-              <div class="flex-grow">
-                <div class="flex items-center space-x-1">
-                  <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
-                  <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
-                  <span class="text-gray-500">·</span>
-                  <span class="text-gray-500 text-sm">{{ tweet.datePublication || 'Récemment' }}</span>
+              <div class="flex space-x-3 {{ isRetweet ? 'ml-10 p-3 border border-gray-800 rounded-2xl bg-black' : '' }}">
+                <div class="w-10 h-10 flex-shrink-0">
+                  @if(tweet.user.avatarUrl)
+                    <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}" class="w-10 h-10 rounded-full object-cover">
+                  @else
+                    <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
+                      {{ tweet.user.name.substring(0, 1).toUpperCase() }}
+                    </div>
+                  @end
                 </div>
-                @if(!isRetweet && auth.user && auth.user.id === tweet.idUser)
-                  <div class="flex space-x-2 text-xs">
-                    <a href="/tweets/{{ tweet.id }}/edit" class="text-gray-500 hover:text-blue-500">✏️ Modifier</a>
-                    <form action="/tweets/{{ tweet.id }}?_method=DELETE" method="POST" onsubmit="return confirm('Supprimer ce tweet ?');">
-                      {{ csrfField() }}
-                      <button type="submit" class="hover:text-red-500">🗑️ Supprimer</button>
-                    </form>
-                  </div>
-                @end
 
-                <p class="mt-1 text-white leading-5">
-                  {{{
-                    tweet.contenu.replace(
-                      /#(\w+)/g,
-                      '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
-                    )
-                  }}}
-                </p>
-
-                {{-- AFFICHAGE DES IMAGES (NOUVEAU) --}}
-                @if(item.media_urls)
-                  @let(images = item.media_urls.split(','))
-                  <div class="mt-3 grid gap-2 {{ images.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
-                    @each(url in images)
-                      <div class="rounded-2xl overflow-hidden border border-gray-800 bg-gray-900">
-                        <img
-                          src="/{{ url }}"
-                          alt="Média"
-                          class="w-full h-auto object-cover max-h-80 hover:opacity-90 transition"
-                        >
+                <div class="flex-grow">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-1">
+                      <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
+                      <span class="text-gray-500 text-sm">{{ '@' + tweet.user.pseudo }}</span>
+                      <span class="text-gray-500">·</span>
+                      <span class="text-gray-500 text-sm">{{ tweet.datePublication || 'Récemment' }}</span>
+                    </div>
+                    @if(!isRetweet && auth.user && auth.user.id === tweet.userId)
+                      <div class="flex space-x-2 text-xs">
+                        <a href="/tweets/{{ tweet.id }}/edit" class="text-gray-500 hover:text-blue-500">✏️</a>
+                        <form action="{{ route('tweets.destroy', { id: tweet.id }) }}?_method=DELETE" method="POST">
+                          {{ csrfField() }}
+                          <button type="submit" class="hover:text-red-500">🗑️</button>
+                        </form>
                       </div>
                     @end
                   </div>
-                @end
 
+                  <p class="mt-1 text-white leading-5">
+                    {{{
+                      tweet.contenu.replace(
+                        /#(\w+)/g,
+                        '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+                      )
+                    }}}
+                  </p>
 
-                {{-- Actions (Likes, RT, etc.) --}}
-              <div class="flex justify-between mt-3 max-w-md text-gray-500">
-                {{-- Commentaires --}}
-                <a href="/tweets/{{ tweet.id }}/comments" class="hover:text-blue-400 flex items-center space-x-2">
-                  <span>💬</span>
-                  <span class="text-sm">{{ tweet.$extras.commentaires_count || 0 }}</span>
-                </a>
+                  {{-- AFFICHAGE DES IMAGES (NOUVEAU) --}}
+                  @if(item.media_urls)
+                    @let(images = item.media_urls.split(','))
+                    <div class="mt-3 grid gap-2 {{ images.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+                      @each(url in images)
+                        <div class="rounded-2xl overflow-hidden border border-gray-800 bg-gray-900">
+                          <img
+                            src="/{{ url }}"
+                            alt="Média"
+                            class="w-full h-auto object-cover max-h-80 hover:opacity-90 transition"
+                          >
+                        </div>
+                      @end
+                    </div>
+                  @end
 
-                {{-- Retweets (Toggle) --}}
-                @let(hasRT = tweet.utilisateursRetweets && tweet.utilisateursRetweets.length > 0)
-                <form action="/tweets/{{ tweet.id }}" method="POST">
-                  {{ csrfField() }}
-                  <button type="submit" class="flex items-center space-x-2 group {{ hasRT ? 'text-green-500' : 'hover:text-green-500' }}">
-                    <span>🔄</span>
-                    <span class="text-sm">{{ tweet.$extras.retweets_count || 0 }}</span>
-                  </button>
-                </form>
+                  <div class="flex justify-between mt-3 max-w-md text-gray-500">
+                    {{-- Commentaires --}}
+                    <a href="/tweets/{{ tweet.id }}/comments" class="hover:text-blue-400 flex items-center space-x-2">
+                      <span>💬</span>
+                      <span class="text-sm">{{ tweet.$extras.commentaires_count || 0 }}</span>
+                    </a>
 
-                {{-- Likes (Toggle) --}}
-                @let(hasLiked = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
-                <form action="/tweets/{{ tweet.id }}/like" method="POST">
-                  {{ csrfField() }}
-                  <button type="submit" class="flex items-center space-x-2 {{ hasLiked ? 'text-red-500' : 'hover:text-red-400' }}">
-                    <span>{{ hasLiked ? '❤️' : '♡' }}</span>
-                    <span class="text-sm">{{ tweet.$extras.likes_count || 0 }}</span>
-                  </button>
-                </form>
-              </div>
+                    {{-- Retweets (Toggle) --}}
+                    @let(hasRT = tweet.utilisateursRetweets && tweet.utilisateursRetweets.length > 0)
+                    <form action="/tweets/{{ tweet.id }}" method="POST">
+                      {{ csrfField() }}
+                      <button type="submit" class="flex items-center space-x-2 group {{ hasRT ? 'text-green-500' : 'hover:text-green-500' }}">
+                        <span>🔄</span>
+                        <span class="text-sm">{{ tweet.$extras.retweets_count || 0 }}</span>
+                      </button>
+                    </form>
+
+                    {{-- Likes (Toggle) --}}
+                    @let(hasLiked = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
+                    <form action="/tweets/{{ tweet.id }}/like" method="POST">
+                      {{ csrfField() }}
+                      <button type="submit" class="flex items-center space-x-2 {{ hasLiked ? 'text-red-500' : 'hover:text-red-400' }}">
+                        <span>{{ hasLiked ? '❤️' : '♡' }}</span>
+                        <span class="text-sm">{{ tweet.$extras.likes_count || 0 }}</span>
+                      </button>
+                    </form>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        @else
-          <div class="p-10 text-center text-gray-500">
-            {{ isOwner ? "Vous n'avez encore rien posté." : userProfile.name + " n'a pas encore de posts." }}
-          </div>
-        @end
-      </div>
-
+          @else
+            <div class="p-10 text-center text-gray-500">
+              {{ isOwner ? "Vous n'avez encore rien posté." : userProfile.name + " n'a pas encore de posts." }}
+            </div>
+          @end
+        </div>
       @end
-
     </main>
+
+    {{-- Sidebar Droite --}}
     <aside class="w-1/4 p-4 sticky top-0 h-screen">
       <div class="bg-gray-900 rounded-2xl p-4">
-        <h2 class="text-xl font-bold mb-4">Ce qu'il se passe</h2>
-        <div class="space-y-4 text-sm text-gray-400">
-          <p class="text-gray-500 text-sm">Bientôt : Gestion de Hashtag...</p>
-          <p class="text-gray-500 text-sm">Bientôt : Intégration Grok IA pour les tendances...</p>
+        <h2 class="text-xl font-bold mb-4">Tendances pour vous</h2>
+        <div class="space-y-4 text-sm text-gray-500">
+          <p>#NovaTech en approche...</p>
         </div>
       </div>
     </aside>
+
   </div>
 </body>
 </html>
