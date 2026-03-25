@@ -1,154 +1,149 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Retweet</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
-</head>
-<body class="bg-gray-900">
-<div class="flex justify-center min-h-screen bg-black text-white pt-10">
-  <div class="w-full max-w-2xl border border-gray-800 rounded-2xl p-6 bg-black">
+@component("layouts/app", {title: "Retweet"})
+@slot('main')
 
-    <div class="flex items-center mb-6">
-      <a href="/home" class="mr-4 text-gray-500 hover:text-white transition">
-        ← Retour
-      </a>
-      <h1 class="text-2xl font-bold">Tweet de {{ tweet.user.name }}</h1>
-    </div>
+<div class="w-full max-w-2xl border border-gray-800 rounded-2xl p-6 bg-black">
 
-    <form action="/tweets/{{ tweet.id }}/retweet" method="POST" class="mt-4 pt-4 border-t border-gray-800">
-      {{ csrfField() }}
+  <div class="flex items-center mb-6">
+    <a href="/home" class="mr-4 text-gray-500 hover:text-white transition">
+      ← Retour
+    </a>
+    <h1 class="text-2xl font-bold">Tweet de {{ tweet.user.name }}</h1>
+  </div>
 
-      <div class="flex space-x-4">
-        <div class="flex-grow">
-          <textarea
-            name="contenu"
-            class="w-full bg-transparent border-none text-xl outline-none resize-none focus:ring-0"
-            rows="2"
-            placeholder="Votre contenu du retweet"
-          ></textarea>
+  <form action="/tweets/{{ tweet.id }}/retweet" method="POST" class="mt-4 pt-4 border-t border-gray-800">
+    {{ csrfField() }}
 
-          <div class="flex justify-end mt-4 pt-4 border-t border-gray-800">
-            <button type="submit" class="bg-blue-500 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-600 transition">
-              Retweeter
-            </button>
-          </div>
+    <div class="flex space-x-4">
+      <div class="flex-grow">
+        <textarea
+          name="contenu"
+          class="w-full bg-transparent border-none text-xl outline-none resize-none focus:ring-0"
+          rows="2"
+          placeholder="Votre contenu du retweet"
+        ></textarea>
+
+        <div class="flex justify-end mt-4 pt-4 border-t border-gray-800">
+          <button type="submit" class="bg-blue-500 text-white px-6 py-2 rounded-full font-bold hover:bg-blue-600 transition">
+            Retweeter
+          </button>
         </div>
       </div>
-    </form>
+    </div>
+  </form>
 
-    @if(flashMessages.has('success'))
-            <p class="text-green-500 text-sm mt-1">
-              {{ flashMessages.get('success') }}
-            </p>
-    @endif
-    @if(flashMessages.has('error'))
-            <p class="text-red-500 text-sm mt-1">
-              {{ flashMessages.get('error') }}
-            </p>
-    @endif
+  @if(flashMessages.has('success'))
+          <p class="text-green-500 text-sm mt-1">
+            {{ flashMessages.get('success') }}
+          </p>
+  @endif
+  @if(flashMessages.has('error'))
+          <p class="text-red-500 text-sm mt-1">
+            {{ flashMessages.get('error') }}
+          </p>
+  @endif
 
-    <div class="p-4 hover:bg-gray-900/50 transition cursor-pointer">
+  <div class="p-4 hover:bg-gray-900/50 transition cursor-pointer">
 
-      @if(auth.user && auth.user.id === tweet.$attributes.idUser)
-        <div class="text-white flex space-x-4 justify-end">
-          <a href="/tweets/{{ tweet.$attributes.id }}/edit" class="text-gray-500 hover:text-blue-500">
-            ✏️ Modifier
-          </a>
+    @if(auth.user && auth.user.id === tweet.$attributes.idUser)
+      <div class="text-white flex space-x-4 justify-end">
+        <a href="/tweets/{{ tweet.$attributes.id }}/edit" class="text-gray-500 hover:text-blue-500">
+          ✏️ Modifier
+        </a>
 
-          <form action="/tweets/{{ tweet.$attributes.id }}?_method=DELETE" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer ce tweet ?');">
+        <form action="/tweets/{{ tweet.$attributes.id }}?_method=DELETE" method="POST" onsubmit="return confirm('Voulez-vous vraiment supprimer ce tweet ?');">
+          {{ csrfField() }}
+          <button type="submit" class="text-white-500 hover:text-red-500">
+            🗑️ Supprimer
+          </button>
+        </form>
+      </div>
+    @end
+
+    <div class="flex space-x-3">
+      <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
+        {{ tweet.user.name ? tweet.user.name.charAt(0).toUpperCase() : 'U' }}
+      </div>
+
+      <div class="flex-grow">
+        <div class="flex items-center space-x-1">
+          <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
+          <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
+          <span class="text-gray-500">·</span>
+          <span class="text-gray-500 text-sm">{{ tweet.$attributes.datePublication }}</span>
+        </div>
+
+        <p class="mt-1 text-white leading-5">
+          {{{
+            tweet.contenu.replace(
+              /#(\w+)/g,
+              '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
+            )
+          }}}
+        </p>
+
+        {{-- AFFICHAGE DES IMAGES DU TWEET ORIGINAL --}}
+        @if(tweet.medias && tweet.medias.length > 0)
+          <div class="mt-3 grid gap-2 {{ tweet.medias.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
+            @each(media in tweet.medias)
+              <div class="rounded-2xl overflow-hidden border border-gray-800">
+                <img
+                  src="/{{ media.urlMedia }}"
+                  alt="Média original"
+                  class="w-full h-auto object-cover max-h-80"
+                >
+              </div>
+            @end
+          </div>
+        @end
+
+        <div class="flex justify-between mt-3 max-w-md text-gray-500">
+          <button class="hover:text-blue-400 flex items-center space-x-2">
+            <a href="/tweets/{{ tweet.$attributes.id }}/comments" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
+              <span>💬</span>
+            </a>
+            <span>{{ tweet.$extras.commentaires_count }}</span>
+          </button>
+
+          @let(hasRetweeted = tweet.retweeters && tweet.retweeters.length > 0)
+          <form action="/tweets/{{ tweet.$attributes.id }}/retweet" method="POST">
             {{ csrfField() }}
-            <button type="submit" class="text-white-500 hover:text-red-500">
-              🗑️ Supprimer
+            <button type="submit"
+              class="flex items-center space-x-2 group transition {{ hasRetweeted ? 'text-green-500' : 'hover:text-green-500' }}">
+              <div class="p-2 rounded-full {{ hasRetweeted ? 'bg-green-500/10' : 'group-hover:bg-green-500/10' }}">
+                <span class="text-lg">🔄</span>
+              </div>
+              <span class="text-sm {{ hasRetweeted ? 'font-bold' : '' }}">
+                {{ tweet.$extras.utilisateursRetweets_count || 0 }}
+              </span>
             </button>
           </form>
-        </div>
-      @end
 
-      <div class="flex space-x-3">
-        <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-          {{ tweet.user.name ? tweet.user.name.charAt(0).toUpperCase() : 'U' }}
-        </div>
+          @let(aLike = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
 
-        <div class="flex-grow">
-          <div class="flex items-center space-x-1">
-            <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
-            <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
-            <span class="text-gray-500">·</span>
-            <span class="text-gray-500 text-sm">{{ tweet.$attributes.datePublication }}</span>
-          </div>
-
-          <p class="mt-1 text-white leading-5">
-            {{{
-              tweet.contenu.replace(
-                /#(\w+)/g,
-                '<a href="/tags/$1" class="text-blue-400 hover:underline font-medium">#$1</a>'
-              )
-            }}}
-          </p>
-
-          {{-- AFFICHAGE DES IMAGES DU TWEET ORIGINAL --}}
-          @if(tweet.medias && tweet.medias.length > 0)
-            <div class="mt-3 grid gap-2 {{ tweet.medias.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
-              @each(media in tweet.medias)
-                <div class="rounded-2xl overflow-hidden border border-gray-800">
-                  <img
-                    src="/{{ media.urlMedia }}"
-                    alt="Média original"
-                    class="w-full h-auto object-cover max-h-80"
-                  >
-                </div>
-              @end
-            </div>
-          @end
-
-          <div class="flex justify-between mt-3 max-w-md text-gray-500">
-            <button class="hover:text-blue-400 flex items-center space-x-2">
-              <a href="/tweets/{{ tweet.$attributes.id }}/comments" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
-                <span>💬</span>
-              </a>
-              <span>{{ tweet.$extras.commentaires_count }}</span>
-            </button>
-
-            @let(hasRetweeted = tweet.retweeters && tweet.retweeters.length > 0)
-            <form action="/tweets/{{ tweet.$attributes.id }}/retweet" method="POST">
+            <form action="/tweets/{{ tweet.$attributes.id }}/like" method="POST">
               {{ csrfField() }}
-              <button type="submit"
-                class="flex items-center space-x-2 group transition {{ hasRetweeted ? 'text-green-500' : 'hover:text-green-500' }}">
-                <div class="p-2 rounded-full {{ hasRetweeted ? 'bg-green-500/10' : 'group-hover:bg-green-500/10' }}">
-                  <span class="text-lg">🔄</span>
+              <button type="submit" class="flex items-center space-x-2 group transition {{ aLike ? 'text-red-500' : 'hover:text-red-400' }}">
+                <div class="p-2 rounded-full {{ aLike ? 'bg-red-900/20' : 'group-hover:bg-red-900/30' }}">
+                  @if(aLike)
+                    ❤️
+                  @else
+                    ♡
+                  @end
                 </div>
-                <span class="text-sm {{ hasRetweeted ? 'font-bold' : '' }}">
-                  {{ tweet.$extras.utilisateursRetweets_count || 0 }}
+                <span class="{{ aLike ? 'font-bold' : '' }}">
+                  {{ tweet.$extras.likes_count || 0 }}
                 </span>
               </button>
             </form>
 
-            @let(aLike = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
-
-              <form action="/tweets/{{ tweet.$attributes.id }}/like" method="POST">
-                {{ csrfField() }}
-                <button type="submit" class="flex items-center space-x-2 group transition {{ aLike ? 'text-red-500' : 'hover:text-red-400' }}">
-                  <div class="p-2 rounded-full {{ aLike ? 'bg-red-900/20' : 'group-hover:bg-red-900/30' }}">
-                    @if(aLike)
-                      ❤️
-                    @else
-                      ♡
-                    @end
-                  </div>
-                  <span class="{{ aLike ? 'font-bold' : '' }}">
-                    {{ tweet.$extras.likes_count || 0 }}
-                  </span>
-                </button>
-              </form>
-
-          </div>
         </div>
       </div>
     </div>
-
   </div>
+
 </div>
-</body>
-</html>
+
+@endslot
+@end
+
+

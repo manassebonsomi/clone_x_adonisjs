@@ -1,28 +1,6 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Demandes d'abonnement - NovaTech</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
-</head>
-<body class="bg-black text-white">
-  <div class="flex flex-row min-h-screen max-w-7xl mx-auto">
+@component("layouts/app", {title: "Demandes d'abonnement"})
+@slot('main')
 
-    {{-- Sidebar (Peut être extraite en composant plus tard) --}}
-    <aside class="w-1/4 border-r border-gray-800 p-4 sticky top-0 h-screen">
-      <nav class="space-y-4">
-        <a href="/home" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
-          <span>🏠 Accueil</span>
-        </a>
-        <a href="{{ route('profile.show', { id: auth.user.id }) }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
-          <span>👤 Mon Profil</span>
-        </a>
-      </nav>
-    </aside>
-
-    {{-- Section Centrale --}}
-    <main class="flex-grow border-l border-r border-gray-800 max-w-2xl">
       <div class="p-4 border-b border-gray-800 flex items-center space-x-4 sticky top-0 bg-black/80 backdrop-blur-md z-10">
         <a href="javascript:history.back()" class="hover:bg-gray-900 p-2 rounded-full text-xl">⬅️</a>
         <h1 class="text-xl font-bold">Demandes d'abonnement</h1>
@@ -89,16 +67,6 @@
           </div>
         @end
       </div>
-    </main>
 
-    {{-- Sidebar Droite --}}
-    <aside class="w-1/4 p-4 sticky top-0 h-screen">
-      <div class="bg-gray-900 rounded-2xl p-4">
-        <h2 class="text-lg font-bold">Suggestions</h2>
-        <p class="text-gray-500 text-sm mt-2 italic">Coming soon...</p>
-      </div>
-    </aside>
-
-  </div>
-</body>
-</html>
+@endslot
+@end

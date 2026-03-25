@@ -1,13 +1,5 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modifier le profil</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
-</head>
-<body class="bg-black text-white">
-  <div class="max-w-2xl mx-auto border-l border-r border-gray-800 min-h-screen">
+@component("layouts/app", {title: "Modifier le profil"})
+@slot('main')
 
     <header class="p-4 border-b border-gray-800 flex items-center justify-between sticky top-0 bg-black/80 backdrop-blur-md z-10">
       <div class="flex items-center space-x-6">
@@ -112,6 +104,7 @@
         </button>
       </div>
     </form>
-  </div>
-</body>
-</html>
+
+  @endslot
+  @end
+

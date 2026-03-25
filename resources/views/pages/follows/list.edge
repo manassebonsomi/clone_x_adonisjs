@@ -1,13 +1,8 @@
 @let(pageTitle = title)
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>{{ pageTitle }}</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
-</head>
-<body class="bg-black text-white">
-  <div class="max-w-2xl mx-auto border-l border-r border-gray-800 min-h-screen">
+
+@component("layouts/app", { title: `${ pageTitle }` })
+@slot('main')
+
     <div class="p-4 border-b border-gray-800 flex items-center space-x-4">
       <a href="javascript:history.back()" class="text-xl">⬅️</a>
       <h1 class="text-xl font-bold">{{ title }}</h1>
@@ -37,6 +32,6 @@
         <p class="p-10 text-center text-gray-500">Aucun utilisateur trouvé.</p>
       @end
     </div>
-  </div>
-</body>
-</html>
+
+    @endslot
+    @end
