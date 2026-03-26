@@ -18,4 +18,29 @@ export default class GroksController {
     const hashtags = await this.grokService.suggestHashtags(content)
     return response.json({ hashtags })
   }
+
+  // Analyser le profil
+  async analyze({ auth, response }: HttpContext) {
+    const user = auth.user!
+
+    const recentTweets = await Tweet.query()
+      .where('user_id', user.id)
+      .withCount('likes')
+      .withCount('commentaires')
+      .orderBy('date_publication', 'desc')
+      .limit(5)
+
+    if (recentTweets.length === 0) {
+      return response.json({ analysis: "Publiez quelques tweets pour que je puisse analyser votre style !" })
+    }
+
+    const tweetsData = recentTweets.map(t => ({
+      content: t.contenu,
+      stats: `${t.$extras.likes_count} likes, ${t.$extras.commentaires_count} comms`,
+      date: t.datePublication.toFormat('dd/MM')
+    }))
+
+    const analysis = await this.grokService.analyzeProfile(tweetsData)
+    return response.json({ analysis })
+  }
 }

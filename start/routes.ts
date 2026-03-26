@@ -84,4 +84,5 @@ router
 router.group(() => {
   router.post('/grok/generate', [GrokController, 'generate'])
   router.post('/grok/hashtags', [GrokController, 'hashtags'])
+  router.get('/grok/analyze', [GrokController, 'analyze'])
 }).prefix('ai').use(middleware.auth())

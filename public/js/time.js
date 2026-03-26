@@ -104,3 +104,28 @@
     }
   }
 
+
+  async function runProfileAnalysis() {
+    const contentDiv = document.getElementById('grokAnalysisContent');
+    const modal = document.getElementById('grokModal');
+
+    // Afficher la modale avec un loader
+    modal.classList.remove('hidden');
+    contentDiv.innerHTML = "Grok épluche vos données... 🔍";
+
+    try {
+      const response = await fetch('/ai/grok/analyze');
+      const data = await response.json();
+
+      // On affiche le résultat
+      contentDiv.innerHTML = data.analysis;
+    } catch (error) {
+      contentDiv.innerHTML = "Une erreur est survenue avec Grok. Réessayez ?";
+    }
+  }
+
+  function closeGrokModal() {
+    document.getElementById('grokModal').classList.add('hidden');
+  }
+
+

@@ -77,4 +77,19 @@ private async callAPI(systemPrompt: string, userPrompt: string) {
     return await this.callAPI(system, `Texte : ${content}`)
   }
 
+  // Analyser les tweets de l'utilisateur
+  async analyzeProfile(tweets: any[]) {
+    const system = `Tu es Grok, l'analyste stratégique de NovaTech.
+    Ton rôle est de fournir un "Audit de Performance" court et piquant.
+    Structure ta réponse avec :
+    1. Un titre style 'Diagnostic Flash'.
+    2. Une observation sur l'engagement basée sur les chiffres fournis.
+    3. Un conseil concret pour percer sur le réseau.`
+
+    const prompt = tweets.map((t, i) =>
+      `Post ${i+1}: "${t.content}" | Stats: ${t.stats} | Date: ${t.date}`
+    ).join('\n')
+
+    return await this.callAPI(system, `Analyse mes performances :\n${prompt}`)
+  }
 }
