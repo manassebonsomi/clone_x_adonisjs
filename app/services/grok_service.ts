@@ -77,10 +77,4 @@ private async callAPI(systemPrompt: string, userPrompt: string) {
     return await this.callAPI(system, `Texte : ${content}`)
   }
 
-  // Analyser les tweets de l'utilisateur
-  async analyzeProfile(tweets: string[]) {
-    const system = "Tu es un data analyst social. Analyse ces tweets récents et donne 2 phrases de conseil pour améliorer l'engagement de l'utilisateur."
-    const tweetsText = tweets.map((t, i) => `Tweet ${i + 1}: ${t}`).join('\n')
-    return await this.callAPI(system, `Voici mes derniers tweets :\n${tweetsText}`)
-  }
 }
