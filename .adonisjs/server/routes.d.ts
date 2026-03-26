@@ -53,6 +53,8 @@ export type ScannedRoutes = {
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
+    'groks.generate': { paramsTuple?: []; params?: {} }
+    'groks.hashtags': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'home': { paramsTuple?: []; params?: {} }
@@ -125,6 +127,8 @@ export type ScannedRoutes = {
     'follow_requests.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
+    'groks.generate': { paramsTuple?: []; params?: {} }
+    'groks.hashtags': { paramsTuple?: []; params?: {} }
   }
   PUT: {
     'tweets.update': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }

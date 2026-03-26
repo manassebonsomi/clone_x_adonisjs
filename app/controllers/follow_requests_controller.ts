@@ -1,7 +1,6 @@
 import { HttpContext } from '@adonisjs/core/http'
 import db from '@adonisjs/lucid/services/db'
 import FollowRequest from '#models/follow_request'
-import Follow from '#models/follow' // Ou votre modèle de relation de suivi
 import { DateTime } from 'luxon'
 
 export default class FollowRequestsController {
@@ -51,20 +50,6 @@ export default class FollowRequestsController {
     })
 
       await request.delete()
-
-    // Utiliser une transaction pour l'atomicité
-    // await db.transaction(async (trx) => {
-    //   // Créer la relation de suivi
-    //   const follow = new Follow()
-    //   follow.idFollower = request.followerId
-    //   follow.idFollowing = user.id
-    //   follow.useTransaction(trx)
-    //   await follow.save()
-
-    //   // Supprimer la demande de la file
-    //   request.useTransaction(trx)
-    //   await request.delete()
-    // })
 
     session.flash('success', 'Demande acceptée !')
     return response.redirect().back()

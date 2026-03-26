@@ -1,25 +1,28 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Tweet from '#models/tweet'
-import vine from '@vinejs/vine'
 import stringHelpers from '@adonisjs/core/helpers/string'
 import Media from '#models/media'
 import Hashtag from '#models/hashtag'
 import app from '@adonisjs/core/services/app'
 import fs from 'node:fs/promises'
+import { validation } from '#validators/contenuValidation'
 
 export default class TweetsController {
 
     async store({ request, response, auth, session }: HttpContext) {
+
     // Validation du contenu
-    const tweetSchema = vine.compile(
+    /*
+    const validation = vine.compile(
       vine.object({
         contenu: vine.string().trim().minLength(2).maxLength(280),
       })
     )
+    */
 
     let payload: { contenu: string; }
     try {
-       payload = await request.validateUsing(tweetSchema)
+       payload = await request.validateUsing(validation)
     } catch (error){
       session.flash('error.contenu', 'Contenu Invalide.')
       return response.redirect().back()
@@ -108,14 +111,17 @@ export default class TweetsController {
       return response.unauthorized('Vous ne pouvez pas modifier ce tweet.')
     }
 
+    /*
     const updateSchema = vine.compile(
       vine.object({
         contenu: vine.string().trim().minLength(1).maxLength(280),
       })
     )
+    */
+
     let payload: { contenu: string; }
     try {
-       payload = await request.validateUsing(updateSchema)
+       payload = await request.validateUsing(validation)
     } catch (error){
       session.flash('error.contenu', 'Contenu Invalide.')
         return response.redirect().back()
@@ -123,6 +129,24 @@ export default class TweetsController {
 
     tweet.contenu = payload.contenu
     await tweet.save()
+
+     // --- LOGIQUE DES HASHTAGS ---
+  // Regex pour trouver les mots commençant par #
+  const tags = payload.contenu.match(/#(\w+)/g)
+
+  if (tags) {
+    const hashtagIds = []
+    for (let tag of tags) {
+      const name = tag.substring(1).toLowerCase() // on retire le # et on passe en minuscule
+
+      // On récupère le hashtag s'il existe, sinon on le crée
+      const hashtag = await Hashtag.firstOrCreate({ name }, { name })
+      hashtagIds.push(hashtag.id)
+    }
+
+    // On lie le tweet aux hashtags via la table pivot (méthode attach de Lucid)
+    await tweet.related('hashtags').attach(hashtagIds)
+  }
 
     session.flash('success', 'Tweet modifié avec succès !')
     return response.redirect('/home')

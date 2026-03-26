@@ -1,7 +1,8 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Tweet from '#models/tweet'
 import Commentaire from '#models/commentaire'
-import vine from '@vinejs/vine'
+import { validation } from '#validators/contenuValidation'
+
 
 export default class CommentsController {
 
@@ -53,11 +54,12 @@ export default class CommentsController {
     const tweet = await Tweet.findOrFail(params.id)
 
   // Validation du contenu du commentaire
+  /*
   const validation = vine.compile(
     vine.object({
       contenu: vine.string().trim().minLength(1).maxLength(280)
     })
-  )
+  ) */
 
   let data: { contenu: string; }
   try {
@@ -100,15 +102,16 @@ export default class CommentsController {
       return response.unauthorized('Vous ne pouvez pas modifier ce commentaire.')
     }
 
-    const updateSchema = vine.compile(
+    /*
+    const validation = vine.compile(
       vine.object({
         contenu: vine.string().trim().minLength(1).maxLength(280),
       })
-    )
+    ) */
 
     let payload: { contenu: string; }
     try {
-       payload = await request.validateUsing(updateSchema)
+       payload = await request.validateUsing(validation)
     } catch (error){
       session.flash('error.contenu', 'Contenu Invalide.')
         return response.redirect().back()

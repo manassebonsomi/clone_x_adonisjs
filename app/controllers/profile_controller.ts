@@ -1,11 +1,11 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import type { MultipartFile } from '@adonisjs/core/bodyparser'
 import User from '#models/user'
-import vine from '@vinejs/vine'
 import UploadService from '#services/upload_service'
 import { inject } from '@adonisjs/core'
 import Tweet from '#models/tweet'
 import db from '@adonisjs/lucid/services/db'
+import { updateProfileValidator } from '#validators/profilValidator'
 
 @inject()
 export default class ProfileController {
@@ -27,7 +27,7 @@ export default class ProfileController {
     const targetUserId = userId
     const isOwner = currentUserId === userProfile.id
 
-    // 1. Vérification des relations (Follow et Block)
+    // Vérification des relations (Follow et Block)
     let isFollowing = false
     let isBlockedByMe = false
     let isPendingRequest = false
@@ -126,6 +126,7 @@ export default class ProfileController {
   async update({ request, auth, response, session }: HttpContext) {
     const user = auth.user!
 
+    /*
     const updateProfileValidator = vine.compile(
       vine.object({
         name: vine.string().trim().minLength(3).maxLength(50),
@@ -140,6 +141,7 @@ export default class ProfileController {
         }).optional(),
       })
     )
+    */
 
     let payload: { name: string; pseudo: string; email: string; bio?: string; address?: string; password?: string; avatar?: MultipartFile }
 

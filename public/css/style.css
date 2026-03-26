@@ -1,680 +1,564 @@
 *{
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-  font-family: sans-serif;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: sans-serif;
 }
+
 body{
-  justify-content: space-around;
+    background-color: #000;
+    z-index: 1;
 }
-/* --------------------- classe utilitaire --------------------*/
-.flex-column{
-  display: flex;
-  flex-direction: column;
+
+
+/* ---------- classe utilitaire -----------------*/
+
+.flex-col{
+    display: flex;
+    flex-direction: column;
 }
 .flex-row{
-  display: flex;
-  flex-direction: row;
+    display: flex;
+    flex-direction: row;
 }
-/* ---------------------------PAGE HOME----------------------- */
-/* Entete */
-.enteteX{
-  position: fixed;
-  z-index: 1000;
-  background-color: black;
-  width: 29%;
-  justify-content: center;
-  padding-right: 6em;
-  height: 70px;
+.ul-li, .listStyleNone{
+    list-style: none;
 }
-.iconX-header{
-  height: 50px;
-  width: 50px;
-  fill: #fff;
+/* les textes en couleur*/
+.txtwhite{
+    color: #fff;
+}
+.txtbleu{
+    color: dodgerblue;
+}
+.txtgray{
+   color: #aeadad; 
+}
+.txtblack{
+    color: black;
+}
+/* les textes decoration */
+.text-dec-none a, .none{
+    text-decoration: none;
+}
+/* Header réutilisabble dans toutes les pages */
+
+.header{
+    padding-top: 1em;
+}
+.header1{
+    width: 45%;
+    padding-left: 1em;
+}
+.header2{
+    width: 55%;
 }
 
-/* Conteneur principal */
+
+/* -------------------Index page----------- */
+
 .conteneurPrincipal{
-}
-/* Header home */
-.main-header{
-  background-color: black;
-  width: 40%;
-  height: auto;
-  align-items: end;
-  gap: 100px;
-}
-/* Première partie header */
-.conteneurDiv1Header{
-  gap: 50px;
-  width: 75%;
-  align-items: end;
-}
-.nav-compte{
-  width: 85%;
-  gap: 30px;
-}
-.sectionIcone{
-  margin-top: 5em;
-  gap: 20px;
-}
-.menu-icone{
-  align-items: center;
-  gap: 30px;
-}
-.menu-icone svg{
-  height: 40px;
-  width: 40px;
-  fill: white;
-}
-.menu-icone a{
-  font-size: 20px;
-  text-decoration: none;
-  color: #fff;
-}
-.menu-icone a :hover{
-  font-weight: bolder;
-}
-.more{
-  border-radius: 20px;
-  border: 5px solid #fff;
-}
-.poster{
-  width: 100%;
-  height: auto;
-}
-.poster-li{
-  border-radius: 40px;
-  background-color: #fff;
-  border: 7px solid transparent;
-  text-decoration: none;
-  justify-content: center;
-  padding: 1em;
-  width: 90%;
-}
-.poster-li a{
-  text-decoration: none;
-  font-weight: bolder;
-  color: black;
-}
-/* Deuxième partie header */
-.conteneurDiv2Header{
-  width: 75%;
-  gap: 25px;
-  align-items: center;
-}
-.monImage{
-  border-radius: 200px;
-  height: 80px;
-  width: 80px;
-}
-.monNom{
-  gap: 10px;
-  height: 50px;
-}
-.monNom p{
-  font-size: 17px;
-}
-.surnom{
-  font-weight: bolder;
-  color: #fff;
-}
-.bmm{
-  color: #aeadad;
-}
-.conteneurDiv2Header svg{
-  height: 40px;
-  width: 50px;
-  fill: #fff;
-}
-.hr{
-  border-radius: 20px;
-  height: 5px;
-  background-color: #aeadad;
-}
-/* Main home */
-.MainHome{
-  width: 100%;
-}
-/* section publication  */
-.sectionPublication{
-  width: 60%;
-  background-color: #000;
-}
-/* navigation */
-.mainNav{
-  width: auto;
-  font-size: 19px;
-  height: 70px;
-  justify-content: space-around;
-  font-weight: bolder;
-  align-items: center;
-}
-.mainNav div a {
-  color: #fff;
-}
-.pourVous {
-  padding-top: 2em;
-}
-.pourVous:hover {
-  width: 50%;
-  border-bottom: 5px solid #0070DD;
-  background-color: rgba(000 , 112, 192, 0.15);
-  padding-bottom: 0.5em;
-}
-.pourVous a{
-  text-align: center;
-}
-.mainNav a{
-  text-decoration: none;
-}
-/* Section1 */
-/* premier conteneur de la section */
-.section1MainHome{
-  margin-top: 1em;
-  background-color: #000;
-}
-.conteneurMainHome1{
-  justify-content: space-around;
-  height: 150px;
-}
-.conteneurHappening{
-  width: 75%;
-}
-.conteneurHappening div{
-  padding-right: 2em;
-}
-.conteneurHappeningWhat{
-  justify-content: space-around;
-  font-size: 20px;
-}
-.conteneurHappeningWhat input{
-  color: #aeadad;
-  border-radius: 5px;
-  border: 0px solid ;
-  padding: 1em;
-  font-size: 19px;
-  background-color: #000;
-}
-.conteneurHappeningDIV{
-  gap: 20px;
-  padding-left: 1em;
-}
-.state{
-  transform: rotate(90deg);
-}
-.Poster1{
-  width: 100%;
-  height: 10em;
-  justify-content: center;
-  align-items: end;
-
-}
-.Poster1-li{
-  border-radius: 40px;
-  background-color: #fff;
-  border: 7px solid transparent;
-  text-decoration: none;
-  justify-content: center;
-  padding: 0.2em;
-  width: 100%;
-}
-.Poster1-li a{
-  text-decoration: none;
-  font-weight: bolder;
-  color: black;
-}
-/* deuxième conteneur de la section */
-.conteneurMainHome2{
-  gap: 25px;
-}
-.conteneurTitle{
-  width: 100%;
-  height: 3em;
-  gap: 20px;
-  align-items: center;
-}
-.conteneurTitle span{
-  color: #aeadad;
-}
-.ConteneurCNN{
-  gap: 10px;
-  align-items: center;
-}
-.ConteneurCNN a{
-  text-decoration: none;
-  font-weight: bolder;
-  color: #fff;
-}
-.conteneurPublication{
-  gap: 20px;
-}
-.conteneurPublication p{
-  text-align: start;
-  color: #fff;
-}
-.imagePublié{
-  border-radius: 10%;
-  height: auto;
-  width: 80%;
-}
-.ConteneurIconePublication{
-  gap: 50px;
-  width: 100%;
-  height: 80px;
-  text-decoration: none;
-}
-.ConteneurIconePublication div{
-  align-items: center;
-  gap: 10px;
-}
-.ConteneurIconePublication div span{
-  color: #aeadad;
-  font-size: 15px;
-}
-.conteneurMainHomeIMG{
-  padding-top: 0.5em;
-  padding-left: 2em;
-
+    position: relative;
+    z-index: 2;
 }
 
-/* Section Notification */
-.Notification{
-  width: 45%;
-  align-items: start;
-  background-color: #000;
-}
-/* conteneur des notifications */
-.conteneurNotif{
-  padding-top: 6em;
-  width: 80%;
-  padding-left: 2em;
-  gap: 24px;
-}
-.conteneurNotif0{
-  padding-top: 1em;
-  width: 100%;
-  padding-left: 2em;
-  gap: 24px;
-  height: 90px;
-  background-color: #000;
-  z-index: 1000px;
-  position: fixed;
-}
-.conteneurRecherche{
-  align-items: center;
-  gap: 7px;
-  width: 25%;
-  border-radius: 200px;
-  overflow: hidden;
-  border: 2px solid #aeadad;
-  background-color: #000;
-}
-.conteneurRecherche input{
-  flex: 1;
-  padding: 0.8em;
-  border: none;
-  outline: none;
-  background-color: #000;
-  color: #fff;
-  font-size: 19px;
-}
-.Btnrecherche {
-  padding-left: 2em;
-  border: none;
-  outline: none;
-  background-color: #000;
-}
-/* Conteneur notif aimer */
-.conteneurAimer{
-  gap: 20px;
-  border: 2px solid #aeadad;
-  padding: 2em 0.8em;
-  border-radius: 20px;
-}
-.conteneurAimer h2{
-  color: #fff;
-}
-.conteneurDivAimer{
-  gap: 20px;
+/* header welcome */
+
+.index_header{
+    visibility: hidden;
 }
 
-.conteneurDiv3Aimer{
-  width: 100%;
-  gap: 25px;
-  align-items: center;
-}
-.conteneurDiv3Image{
-  align-items: center;
-  gap: 7px;
-}
-.monImageNotif{
-  border-radius: 200px;
-  height: 70px;
-  width: 70px;
-}
-.monNomNotif{
-  gap: 7px;
-}
-.posterNotif{
-  width: 100%;
-  align-items: end;
-}
-.posterNotif-li{
-  border-radius: 40px;
-  background-color: #fff;
-  border: 7px solid transparent;
-  text-decoration: none;
-  justify-content: center;
-  padding: 0.2em;
-  width: 50%;
-}
-.posterNotif-li a{
-  font-size: 13px;
-  text-decoration: none;
-  font-weight: bolder;
-  color: black;
-}
-.VoirPlus{
-  font-size: 19px;
-  text-decoration: none;
-  color: #0070DD;
-}
-/* conteneur notif ce qui se passe */
+/* main welcome */
 
-.conteneurCeQuiSePasse1{
-  height: 100px;
-  width: 400px;
-  justify-content: space-around;
+.index_main{
+    height: 100vh;
 }
-.conteneurCeQuiSePasse1 a{
-  text-decoration: none;
-  font-weight: bolder;
-  color: #fff;
-  font-size: 20px;
+/*  Insertion icone X partie gauche */
+.ConteneurIcone{
+    width: 50%;
+    justify-content: center;
+    align-items: center;
 }
-.conteneurCeQuiSePasse1{
-  color: #aeadad;
-  font-size: 20px;
+/* conteneur d'inscription */
+.conteneurInscription{
+    gap: 5%;
+    width: 50%;
+    justify-content: center;
 }
-.troispoints{
-  align-items: end;
-  width: 100%;
+.sectionInscriptionHeader{
+    text-align: justify;
+    width: 55%;
 }
-.troispoints img{
-  height: 40px;
-  width: 40px;
+.sectionInscriptionHeader h1{
+    font-size: 60px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
-/* footer côté conteneur des notifications */
-.footer_index{
-  background-color: #000;
+.sectionInscriptionMain{
+    gap: 30px;
+    width: 40%;
 }
+.conteneurBoutonInscription{
+    gap: 15px;
+}
+.conteneurBoutonInscription p{
+    text-align: justify;
+}
+.lienExterne{
+    font-size: 15px;
+    padding: 0.3em;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+    background-color: #fff;
+    border: 7px solid transparent;
+    border-radius: 30px;
+    width: 100%;
+}
+.lien_créer_compte{ 
+    font-weight: bolder; 
+    font-size: 15px;  
+    align-items: center;
+    background-color: dodgerblue;
+    padding: 0.5em ;
+    border: 7px solid transparent;
+    border-radius: 30px;
+    width: 100%;
+    text-align: center;
+}
+
+.OU{
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+.OU hr{
+    flex: 1;
+    border: none;
+    border-top: 2px solid #aeadad;
+}
+/* conteneur d'un compte déjà inscript */
+
+.sectionInscriptionFooter{
+    gap: 15px;
+    width: 40%;
+}
+.lien-connexion, .lien-connexionMDP {
+    font-weight: bolder;
+    font-size: 15px;
+    background-color: transparent;
+    border: 2px solid rgb(174, 211, 248);
+    padding: 0.8em ;
+    border-radius: 30px;
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+}
+
+/* Footer Welcome  */
+
+
+
 .index_footer_ul{
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  color:#aeadad ;
-  padding-bottom: 3em;
-  list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    color:#aeadad ;
+    padding-bottom: 3em;
 }
 .index_footer_ul li a{
-  color:#aeadad ;
-  text-decoration: none;
-}
-/* Messagéries */
-.messagerie{
-  width: 95%;
-  height: 130px;
-  align-items: end;
-  justify-content: space-between;
-
-}
-.iconeGrok{
-  border: 2px solid #aeadad;
-  border: 3px;
-  padding-right: 1em;
-}
-.messagerieGrok{
-  border: none;
-  outline: none;
-}
-.messagerie button svg{
-  fill: #fff;
-  background-color: #000;
-}
-.EcrireMessage{
-  width: 70%;
-  height: 60px;
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
-  overflow: hidden;
-  border: 2px solid #aeadad;
-}
-.EcrireMessage input{
-  flex: 1;
-  padding: 0.8em;
-  border: none;
-  width: 50%;
-  outline: none;
-  background-color: #000;
-  color: #fff;
-  font-size: 19px;
-  font-weight: bolder;
-}
-.btnIconeMessage {
-  gap: 10px;
-  padding-right: 2em;
-  background-color: #000;
-
-}
-.btnIconeMessage button{
-  border: none;
-  outline: none;
-  background-color: #000;
-}
-.btnIconeMessage button img{
-  height: 20px;
-  width: 20px;
+    color:#aeadad ;
 }
 
+/* Chargement */
+
+.active{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100%;
+    position: absolute;
+    z-index: 1000;
+}
+
+.chargement{
+    display: none;
+}
+
+.load{
+    width: 40px;
+    height: 40px;
+    border: 4px solid  dodgerblue;
+    border-top: 4px solid #878383;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg);}
+    100% { transform: rotate(360deg);}
+}
+/* -- ---------------Création compte----- -- */
+
+/* page flouter */
+.blur{
+    filter: blur(6px);
+    pointer-events: none;
+}
+
+/* classe répétitive dans créercompte, inserercode,motdepasseoubli,*/
+/* profil, reception, searchX, seconnecter1, seconnecter2 */
+
+.conteneurSecondaire{
+    justify-content: center;
+    align-items: center;
+    height: 100vh;  
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+.conteneurSecondaire.actif{
+    display: flex;
+}
+
+.SignUp{
+    background-color: rgb(38, 37, 36);
+    width: 40%;
+    height: 90%;
+    border-radius: 20px;
+    z-index: 1000;
+}
+/* signUp-main  */
+
+.signUp_main{
+    gap: 60px;
+    justify-content: center;
+    align-items: center;
+    padding-top: 2em;
+}
+.conteneurSignUp{
+    justify-content: center;
+    align-items: center;
+    width: 70%;
+}
+
+/* formulaire création compte */
+
+/* section identification nom et num  */
+.identité{
+    gap: 30px;
+}
+.save{
+    gap: 20px;
+}
+.save input, .mdp input{
+    color: #fff;
+    border-radius: 5px;
+    border: 2px solid #aeadad;
+    padding: 1em;
+    font-size: 19px;
+    background-color: #000;
+}
+#email{
+    display: none;
+}
+.conteneur-email-num{
+    justify-content: end;
+}
+.conteneur-email-num a{
+    text-decoration: none;
+    font-size: 17px;
+    color: dodgerblue;
+}
+.user-tel{
+    display: none;
+}
+/* section identification naissance  */
+.born{
+    gap: 20px;
+}
+.born div p{
+    color: #aeadad;
+    text-align: justify;
+}
+label{
+    display: none;
+}
+.date_born{
+    gap: 20px;
+}
+select{
+    color: #aeadad;
+    border: 2px solid #aeadad;
+    border-radius: 5px;
+    padding-bottom: 2em;
+    padding-left: 1em;
+}
+#Mois{
+    background-color: #000;
+    width: 60%;
+    height: 65px;
+}
+#Jour{
+    background-color: #000;
+    width: 20%;
+}
+#Année{
+    background-color: #000;
+    width: 35%;
+}
+.btn{ 
+    font-weight: bolder; 
+    font-size: 20px;  
+    margin-bottom: 1em;
+    align-items: center;
+    background-color:#aeadad;
+    padding: 0.5em ;
+    border: 7px solid transparent;
+    border-radius: 30px;
+    width: 100%;
+}
 
 
+/* --Choix de où envoyer le code (par email ou N°Tel) -- */
+
+.sectionlogin{
+    width: 100%;
+    gap: 10px;
+}
+.connexionlogin{
+    gap: 15px;
+    width: 100%;
+}
+.gap{
+    gap: 10px;
+}
+.changementMDP1{
+    justify-content: center;
+    align-items: center;
+    width: 70%;
+    gap: 50px;
+    margin-bottom: 1em;
+}
+.txtchangeMDP{
+    display: none;
+}
+
+/* --------Se connecter 1 */
 
 
+/* -- Se connecter-main -- */
 
+.connecter_main{
+    justify-content: center;
+    align-items: center;
+    width: 70%;
+    gap: 250px;
+    margin-bottom: 1em;
+}
+.sectionMDP{
+    width: 100%;
+    gap: 50px;
+}
+.conteneur-oublie-mdp{
+    justify-content: start;
+}
+.mdp{
+    width: 100%;
+    gap: 10px;
+}
+.connexionMDP{
+    gap: 30px;
+    width: 100%;
+}
+.btnConnectedMDP{
+    font-size: 15px;
+    font-weight: bolder;
+    padding: 0.7em;
+    align-items: center;
+    gap: 5px;
+    justify-content: center;
+    background-color: #fff;
+    border: 7px solid transparent;
+    border-radius: 30px;
+    width: 100%;
+}
 
+/* !-- Se connecter 2 -- */
 
+.conteneurConnexion{
+    gap: 70px;
+}
+.sectionConnexion{
+    text-align: center;
+    gap: 40px;
+}
+/* Profil */
 
+.imaPhotoProfil{
+    align-items: center;
+    justify-content: center;
+}
+.sectionloginPhoto{
+    width: 100%;
+    gap: 60px;
+}
+.connecter_main_photo{  
+justify-content: center;
+align-items: center;
+width: 70%;
+gap: 100px;
+margin-bottom: 1em;
+}
+/* Connexion avec MDP */
+/* Mot de passe oublié */
+/* Envois email */
+/* Reception code envoyé par email */
 
+.radio-container{
+    justify-content: space-between;
+    height: 60px;
+    align-items: center;
+}
+.text{
+    width: 50%;
+}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* Petit écran */
 
 @media screen and (max-width:767px){
-  /* Entete */
-  .enteteX{
-      position: fixed;
-      z-index: 1000;
-      background-color: black;
-      width: 100%;
-      justify-content: center;
-      padding-right: 0em;
-      height: 70px;
-  }
-  /* Conteneur principal */
-  .conteneurPrincipal{
-      display: flex;
-      flex-direction: column-reverse;
-  }
-  /* Header home */
-  .main-header{
-      background-color: black;
-      width: 100%;
-      padding: 1em;
-  }
-  /* Première partie header */
-  .conteneurDiv1Header{
-      width: 100%;
-      background-color: #0070DD;
-  }
-  .nav-compte{
-      width: 100%;
-  }
-  .sectionIcone{
-      display:flex ;
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 0em;
-      background-color: aqua;
-  }
-  .menu-icone{
-      background-color: bisque;
-  }
-  .menu-icone a{
-      display: none;
-  }
-  .poster{
-      display: none;
-  }
-  /* Deuxième partie header */
-  .conteneurDiv2Header{
-      display: none;
-  }
-  .MainHome{
-      width: 100%;
-      display: flex;
-      flex-direction: column-reverse;
-  }
+    .header{
+        padding-top: 0em;
+    }
 
-  /* Section Notification */
-  .Notification{
-      padding-top: 4em;
-      width: 100%;
-      align-items: start;
-      background-color: #000;
-  }
-  /* conteneur des notifications */
-  .conteneurNotif{
-      display: none;
-  }
-  .conteneurNotif0{
-      padding: 1em 2em;
-      width: 100%;
-      gap: 24px;
-      height: 90px;
-      background-color: #000;
-      z-index: 1000px;
-      position: fixed;
-  }
-  .conteneurRecherche{
-      align-items: center;
-      gap: 7px;
-      width: 100%;
-      border-radius: 200px;
-      overflow: hidden;
-      border: 2px solid #aeadad;
-      background-color: #000;
-  }
-  .messagerie{
-      display: none;
-  }
-  /* section publication */
-  .sectionPublication{
-      width: 100%;
-      background-color: #000;
-  }
-  .mainNav{
-      display: none;
-  }
-  /* Section1 */
-  /* premier conteneur de la section */
-  .section1MainHome{
-      margin-top: 10em;
-      background-color: #a91515;
-      width: 100%;
-  }
-  .monImage{
-      height: 70px;
-      width: 70px;
-  }
-  .conteneurMainHome1{
-      justify-content: space-around;
-      height: 150px;
-  }
-  .conteneurHappening{
-      width: 100%;
-  }
+    /* page index */
+    /* header welcome */
+    
+    .index_header{
+        display: none;
+    }
+    /*  Main Welcome  */
+    .index_main{
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+    /* Insertion icone X partie gauche  */
+    .ConteneurIcone{
+        padding-top: 1em;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .ConteneurIcone svg{
+        width: 50px;
+        height: 50px;
+    }
+    /* conteneur d'inscription  */
+    .conteneurInscription{
+        gap: 30px;
+        width: 100%;
+        justify-content: center;
+        align-items: center;
 
+    }
+    .conteneurInscription section{
+        width: 70%;*
+    }
+    .sectionInscriptionHeader h1{
+        font-size: 30px;
+    }
+    .sectionInscriptionMain{
+        gap: 20px;
+    }
+    .conteneurBoutonInscription{
+        gap: 15px;
+    }
+    .conteneurBoutonInscription p{
+        text-align: justify;
+    }
+    .lienExterne{
+        padding: 0em;
+        gap: 5px;
+    }
+    .lien_créer_compte{ 
+        padding: 0.3em ;
+    }
 
+    /* conteneur d'un compte déjà inscript */
+    
+    .sectionInscriptionFooter{
+        gap: 15px;
+        width: 40%;
+    }
+    
+    
+    footer{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 50vh;
 
-
-  /* Section1 */
-/* premier conteneur de la section */
-
-.conteneurMainHome1{
-  justify-content: space-around;
-  height: 150px;
-}
-.conteneurHappening{
-  width: 75%;
-}
-.conteneurHappening div{
-  padding-right: 2em;
-}
-.conteneurHappeningWhat{
-  justify-content: space-around;
-  font-size: 20px;
-}
-.conteneurHappeningWhat input{
-  color: #aeadad;
-  border-radius: 5px;
-  border: 0px solid ;
-  padding: 1em;
-  font-size: 19px;
-  background-color: #000;
-}
-.conteneurHappeningDIV{
-  gap: 20px;
-  padding-left: 1em;
-}
-.state{
-  transform: rotate(90deg);
-}
-.Poster1{
-  width: 100%;
-  height: 10em;
-  justify-content: center;
-  align-items: end;
-
-}
-.Poster1-li{
-  border-radius: 40px;
-  background-color: #fff;
-  border: 7px solid transparent;
-  text-decoration: none;
-  justify-content: center;
-  padding: 0.2em;
-  width: 100%;
-}
-.Poster1-li a{
-  text-decoration: none;
-  font-weight: bolder;
-  color: black;
-  }
+    }
+    .index_footer_ul{
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 3px;
+        color:#aeadad ;
+        padding-bottom: 0em;
+    }
+    /* -- ----------------seconde partie------ -- */
+    .conteneurSecondaire{
+        background-color: aqua;
+        justify-content: start;
+        align-items: start;
+        height: 100vh;
+    }
+    .SignUp{
+        background-color: black;
+        padding-top: 1em;
+        width: 100%;
+        border-radius: 0;
+        height: 100vh;
+    }
+    .conteneurSignUp{
+        width: 80%;
+    }
+    #Mois{
+        height: auto;
+    }
 }
 
+/* Tablette */
 
+@media screen  and (min-width:768px ) and (max-width:1024px){
+    /* -----------------Main Welcome------------------------ */
+    
+    /* conteneur d'inscription  */
+    .sectionInscriptionHeader{
+        width: 80%;
+    }
+    .sectionInscriptionHeader h1{
+        font-size: 45px;
+    }
+    .sectionInscriptionMain{
+        gap: 30px;
+        width: 70%;
+    }
+
+    .sectionInscriptionFooter{
+        width: 70%;
+    }
+    /* -- ----------------seconde partie------ --  */
+    .SignUp{
+        background-color: rgb(38, 37, 36);
+        width: 80%;
+        border-radius: 20px;
+        height: auto;
+    }
+}

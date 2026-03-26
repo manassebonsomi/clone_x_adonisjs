@@ -58,11 +58,6 @@
                         @endif
                     </div>
                 </div>
-                <!-- Utilisez email or phone? -->
-                <div class="conteneur-email flex-row">
-                    <p id="useEmail" class="switch">Utiliser un email</p>
-                    <p id="usePhone" class="switch" style="display:none;">Utiliser un numéro de téléphone</p>
-                </div>
             </section>
             <!-- second formulaire -->
             <section class="flex-column born">
@@ -91,18 +86,26 @@
                     <select id="regJour" name="Jour">
                         <option value="">Jour</option>
                         <optgroup class="optiongroupe">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
+                          <option value="">Jour</option>
+                          <option value="">
+                              <script>
+                                  for (let i = 1; i <= 31; i++){
+                                      document.write(`<option>${i}</option>`);
+                                  }
+                              </script>
+                          </option>
                         </optgroup>
                     </select>
                     <select id="regAnnee" name="annee">
                         <option value="">Année</option>
-                        <optgroup class="optiongroupe" >
-                            <option value="2000">2000</option>
-                            <option value="2001">2001</option>
-                            <option value="2002">2002</option>
-                        </optgroup>
+                          <option value="">
+                            <script>
+                                const currentYear = new Date().getFullYear();
+                                for (let y = currentYear; y >= 1900; y--){
+                                    document.write(`<option>${y}</option>`);
+                                }
+                            </script>
+                        </option>
                     </select>
                 </div>
             </section>

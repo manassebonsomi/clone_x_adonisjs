@@ -1,7 +1,7 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import Tweet from '#models/tweet'
-import vine from '@vinejs/vine'
 import Retweet from '#models/retweet'
+import { validation } from '#validators/contenuValidation'
 
 export default class RetweetsController {
   async index({ params, auth, response }: HttpContext) {
@@ -64,11 +64,13 @@ export default class RetweetsController {
     const tweet = await Tweet.findOrFail(params.id)
     const user = auth.user!
 
+    /*
     const validation = vine.compile(
       vine.object({
         contenu: vine.string().trim().minLength(1).maxLength(280)
       })
     )
+    */
 
     let data: { contenu: string; }
   try {

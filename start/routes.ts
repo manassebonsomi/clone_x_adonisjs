@@ -5,6 +5,7 @@ import SearchesController from '#controllers/searches_controller'
 import BlocksController from '#controllers/blocks_controller'
 import HashtagsController from '#controllers/hashtags_controller'
 import FollowRequestsController from '#controllers/follow_requests_controller'
+import GrokController from '#controllers/groks_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -79,3 +80,8 @@ router
 
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())
+
+router.group(() => {
+  router.post('/grok/generate', [GrokController, 'generate'])
+  router.post('/grok/hashtags', [GrokController, 'hashtags'])
+}).prefix('ai').use(middleware.auth())

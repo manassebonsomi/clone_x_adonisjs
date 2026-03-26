@@ -20,7 +20,7 @@ export default class FollowsController {
       .first()
 
     if (isFollowing) {
-      // Si déjà suivi -> Unfollow
+      // Si déjà suivi = Unfollow
       await currentUser.related('abonnements').detach([userToFollow.id])
       return response.redirect().back()
     }

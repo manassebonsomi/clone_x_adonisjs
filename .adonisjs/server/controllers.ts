@@ -9,6 +9,7 @@ export const controllers = {
   FollowRequests: () => import('#controllers/follow_requests_controller'),
   Follows: () => import('#controllers/follows_controller'),
   ForgotPasswords: () => import('#controllers/forgot_passwords_controller'),
+  Groks: () => import('#controllers/groks_controller'),
   Hashtags: () => import('#controllers/hashtags_controller'),
   Likes: () => import('#controllers/likes_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),

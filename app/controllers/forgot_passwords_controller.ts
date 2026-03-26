@@ -1,4 +1,3 @@
-// app/controllers/forgot_password_controller.ts
 import type { HttpContext } from '@adonisjs/core/http'
 import vine from '@vinejs/vine'
 import User from '#models/user'

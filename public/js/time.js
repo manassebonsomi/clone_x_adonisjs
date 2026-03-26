@@ -28,3 +28,79 @@
               });
             }
           });
+
+// ==============================================================
+// GROK IA
+// =====================
+
+  const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+  //const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+  const textarea = document.getElementById('tweetContent');
+  const statusDiv = document.getElementById('grokStatus');
+
+  // Helper pour gérer l'UI pendant l'appel
+  function toggleGrokLoading(isLoading) {
+    statusDiv.classList.toggle('hidden', !isLoading);
+    document.getElementById('btnGrokGen').disabled = isLoading;
+    document.getElementById('btnGrokHash').disabled = isLoading;
+    if (isLoading) textarea.classList.add('opacity-50');
+    else textarea.classList.remove('opacity-50');
+  }
+
+  async function askGrokToGenerate() {
+    const topic = prompt("Grok : Sur quel sujet dois-je écrire ?");
+    if (!topic) return;
+
+    toggleGrokLoading(true);
+
+    try {
+      const response = await fetch('/ai/grok/generate', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-csrf-token': csrfToken,
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify({ topic })
+      });
+
+      const data = await response.json();
+      textarea.value = data.text;
+    } catch (error) {
+      alert("Erreur : Grok est indisponible pour le moment.");
+    } finally {
+      toggleGrokLoading(false);
+    }
+  }
+
+  async function askGrokForHashtags() {
+    // const Hashtag = prompt("Grok : Quel Hashtag ?");
+    if (!textarea.value || textarea.value.trim().length < 5) {
+      alert("Écris d'abord un texte plus long pour que Grok puisse l'analyser !");
+      return;
+    }
+
+    toggleGrokLoading(true);
+
+    try {
+      const response = await fetch('/ai/grok/hashtags', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-csrf-token': csrfToken,
+          'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify({ content: textarea.value })
+      });
+
+      const data = await response.json();
+      // On ajoute les hashtags proprement à la ligne
+      textarea.value = textarea.value.trim() + '\n\n' + data.hashtags;
+    } catch (error) {
+      console.log(error)
+      alert("Erreur lors de la récupération des hashtags.");
+    } finally {
+      toggleGrokLoading(false);
+    }
+  }
+
