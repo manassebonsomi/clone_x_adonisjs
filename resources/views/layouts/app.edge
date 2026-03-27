@@ -13,21 +13,21 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
 </head>
 <body class="bg-gray-900">
-<!-- Ajout de md:justify-center pour centrer l'app sur les très grands écrans -->
 <div class="flex flex-row min-h-screen bg-black text-white md:justify-center">
 
-  <!-- SIDEBAR GAUCHE : Menu (Caché sur mobile) -->
+  <!-- SIDEBAR GAUCHE : -->
   <aside class="hidden lg:flex lg:w-64 flex-col sticky top-0 h-screen border-r border-gray-800 p-2">
    @include('partials/aside_l')
   </aside>
 
-   <!-- PARTIE CENTRALE : Flux -->
-   <!-- w-full sur mobile, pb-16 pour laisser la place au menu du bas sur mobile -->
-  <main class="w-full sm:w-[600px] border-r border-gray-800 pb-16 lg:pb-0">
+   <!-- PARTIE CENTRALE : -->
+  <main class="w-full border-r border-gray-800 pb-16 lg:pb-0" style="max-width: 890px;"">
+  <!-- <main class="w-full sm:w-[600px] border-r border-gray-800 pb-16 lg:pb-0"> -->
     {{{ await $slots.main() }}}
   </main>
 
-  <!-- SIDEBAR DROITE : Tendances (Uniquement sur très grands écrans) -->
+
+  <!-- SIDEBAR DROITE : -->
   <aside class="hidden xl:block w-80 p-4 sticky top-0 h-screen">
   @include('partials/aside_r')
   </aside>
