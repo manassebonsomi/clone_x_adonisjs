@@ -75,8 +75,9 @@ ENV GROQ_API_KEY=${GROQ_API_KEY}
 ENV GROQ_API_URL=${GROQ_API_URL}
 
 
-COPY --from=build /app/build ./
+COPY package*.json ./
 RUN npm ci --omit=dev
+COPY --from=build /app/build ./
 
 EXPOSE 3333
 CMD ["node", "bin/server.js"]
