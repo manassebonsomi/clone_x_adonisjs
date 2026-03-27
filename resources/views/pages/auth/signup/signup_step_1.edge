@@ -1,27 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <title>Création compte</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vérification du Code - Étape 2</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+  <style>
+    select[name="mois"],
+    select[name="Jour"],
+    select[name="annee"],
+    select[name="mois"] option,
+    select[name="Jour"] option,
+    select[name="annee"] option {
+      color: #000 !important;
+      background-color: #fff !important;
+    }
+  </style>
 </head>
-<body>
-    <!-- PAGE COMPTE -->
-     <!-- header -->
-    <header class="header_compte">
-        <nav class="flex-row nav-compte">
-            <ul class="flex-row icone-X-entete">
-                <li class="ul-li"><a href="/"><img class="icone-quitter" src="{{ asset('images/round_16171663.png') }}" alt="" ></a></li>
-            </ul>
-            <ul class="flex-row icX">
-                <li class="ul-li"><a href="/"><img class="iconX-header" src="{{ asset('images/icone de X.jpg') }}" alt=""></a></li>
-            </ul>
-        </nav>
-    </header>
-    <!-- Partie main compte -->
-    <main class="main-compte flex-column">
-        <div class="formulaire-compte flex-column">
+<body class="bg-gray-900">
+<div class="flex items-center justify-center min-h-screen">
+  <div class="w-full max-w-md p-8 bg-black border border-gray-800 rounded-2xl">
+    <h1 class="text-3xl font-bold text-white mb-2">Créer votre compte</h1>
+    <p class="text-gray-400 mb-8 text-sm">Étape 1 sur 3</p>
 
           @if(errors && errors.length)
             <div class="" style="color: red;">
@@ -33,93 +33,70 @@
               </ul>
             </div>
           @end
-            <!--  <form> -->
-            <!-- premier formulaire -->
-        <form action="/signup/e1" method="POST" id="registerForm" class="auth-form" autocomplete="on" novalidate>
-          {{csrfField()}}
-            <section class="first-formulaire flex-column">
-                <!-- insertion des données -->
-                <div class="conteneur-données flex-column">
-                    <h1>Créer votre compte</h1>
-                    <div class="flex-column save">
-                        <input id="regName"  name="fullname" value="{{ values?.fullname ?? '' }}" type="text" required placeholder="Nom et prénom">
-                        @if(errorMap?.fullname)
-                          <p class="" style="color: red;">{{ errorMap.fullname }}</p>
-                        @end
-                        <input id="regPhone" name="phone" value="{{ values?.phone ?? '' }}" type="tel" required placeholder="Téléphone">
-                        <input id="regEmail" name="email" value="{{ values?.email ?? '' }}"type="email" required placeholder="Adresse Email">
-                        @if(errorMap?.email)
-                          <p class="" style="color: red;">{{ errorMap.email }}</p>
-                        @end
-                        @if(flashMessages.has('errors.mail'))
-                          <div class="" style="color: red;">
-                            {{ flashMessages.get('errors.mail') }}
-                          </div>
-                        @endif
-                    </div>
-                </div>
-            </section>
-            <!-- second formulaire -->
-            <section class="flex-column born">
-                <h2>Date de naissance</h2>
-                <div><p>Cette information ne sera pas affichée publiquement. Confirmez votre âge,même si ce compte
-                    est pour une entreprise, un animal de compagnie ou autre chose.</p>
-                </div>
-                <div class="date_born flex-row">
-                    <select id="regMois" name="mois">
-                        <option value="">Mois</option>
-                        <optgroup class="optiongroupe">
-                            <option value="Janvier">Janvier</option>
-                            <option value="Février">Février</option>
-                            <option value="Mars">Mars</option>
-                            <option value="Avril">Avril</option>
-                            <option value="Mai">Mai</option>
-                            <option value="Juin">Juin</option>
-                            <option value="Juillet">Juillet</option>
-                            <option value="Aout">Aout</option>
-                            <option value="Septembre">Septembre</option>
-                            <option value="Octobre">Octobre</option>
-                            <option value="Novembre">Novembre</option>
-                            <option value="Décembre">Décembre</option>
-                        </optgroup>
-                    </select>
-                    <select id="regJour" name="Jour">
-                        <option value="">Jour</option>
-                        <optgroup class="optiongroupe">
-                          <option value="">Jour</option>
-                          <option value="">
-                              <script>
-                                  for (let i = 1; i <= 31; i++){
-                                      document.write(`<option>${i}</option>`);
-                                  }
-                              </script>
-                          </option>
-                        </optgroup>
-                    </select>
-                    <select id="regAnnee" name="annee">
-                        <option value="">Année</option>
-                          <option value="">
-                            <script>
-                                const currentYear = new Date().getFullYear();
-                                for (let y = currentYear; y >= 1900; y--){
-                                    document.write(`<option>${y}</option>`);
-                                }
-                            </script>
-                        </option>
-                    </select>
-                </div>
-            </section>
-            <div class="conteneur-suivant flex-row">
-                <button type="submit" id="next-step" class="auth-next">Suivant</button>
-            </div>
-         </form>
-                <!--  </form> -->
-        </div>
-    </main>
-    <!-- FOOTER COMPTE -->
 
-    <!-- <script src="{{ asset('js/register.js') }}"></script> -->
+    <form action="/signup/e1" method="POST" class="space-y-6">
+      {{ csrfField() }}
+
+      <div>
+        <label class="block text-sm text-gray-400">Nom complet</label>
+        <input type="text" name="fullname" value="{{ old('fullname') || '' }}" class="mt-1 w-full px-4 py-3 bg-transparent border {{ flashMessages.has('errors.nom') ? 'border-red-500' : 'border-gray-700' }} rounded-md text-white outline-none focus:border-blue-500">
+        @if(errorMap?.fullname)
+          <p class="" style="color: red;">{{ errorMap.fullname }}</p>
+        @end
+      </div>
+
+
+      <div>
+        <label class="block text-sm text-gray-400">Email</label>
+        <input type="email" name="email" value="{{ old('email') || '' }}" class="mt-1 w-full px-4 py-3 bg-transparent border {{ flashMessages.has('errors.email') ? 'border-red-500' : 'border-gray-700' }} rounded-md text-white outline-none focus:border-blue-500">
+        @if(errorMap?.email)
+        <p class="" style="color: red;">{{ errorMap.email }}</p>
+        @end
+      </div>
+      <div>
+
+        <label class="block text-sm text-gray-400 mb-2">Date de naissance</label>
+        <div class="flex space-x-2">
+          <select name="mois" class="w-1/3 px-2 py-2 bg-transparent border border-gray-700 rounded-md text-white focus:border-blue-500">
+            <option value="">Mois</option>
+            <option value="Janvier">Janvier</option>
+            <option value="Février">Février</option>
+            <option value="Mars">Mars</option>
+            <option value="Avril">Avril</option>
+            <option value="Mai">Mai</option>
+            <option value="Juin">Juin</option>
+            <option value="Juillet">Juillet</option>
+            <option value="Aout">Aout</option>
+            <option value="Septembre">Septembre</option>
+            <option value="Octobre">Octobre</option>
+            <option value="Novembre">Novembre</option>
+            <option value="Décembre">Décembre</option>
+          </select>
+          <select name="Jour" class="w-1/4 px-2 py-2 bg-transparent border border-gray-700 rounded-md text-white focus:border-blue-500">
+            <option value="">Jour</option>
+            @for(let i = 1; i <= 31; i++)
+              <option value="{{ i }}">{{ i }}</option>
+            @end
+          </select>
+          <select name="annee" class="w-1/3 px-2 py-2 bg-transparent border border-gray-700 rounded-md text-white focus:border-blue-500">
+            <option value="">Année</option>
+            @for(let i = 2024; i >= 1940; i--)
+              <option value="{{ i }}">{{ i }}</option>
+            @end
+          </select>
+        </div>
+        @if(errorMap?.date_naissance)
+          <p class="" style="color: red;">{{ errorMap.date_naissance }}</p>
+        @end
+      </div>
+      <button type="submit" class="w-full py-3 bg-white text-black font-bold rounded-full hover:bg-gray-200">Suivant</button>
+    </form>
+  </div>
+</div>
 </body>
 </html>
+
+
+
 
 

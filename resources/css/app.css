@@ -7,14 +7,13 @@
 
 body{
   background-color: #000;
+  z-index: 1;
 }
 
-/* -------------------------Classes utilitaires ---------------*/
-#username{
-  display: none;
-}
 
-.flex-column{
+/* ---------- classe utilitaire -----------------*/
+
+.flex-col{
   display: flex;
   flex-direction: column;
 }
@@ -22,7 +21,6 @@ body{
   display: flex;
   flex-direction: row;
 }
-/* le style none */
 .ul-li, .listStyleNone{
   list-style: none;
 }
@@ -39,171 +37,223 @@ body{
 .txtblack{
   color: black;
 }
-/* images des icones des reseaux ou autres */
-.img-compte{
-  height: 20px;
-  width: 27px;
-  padding-right:0.4em;
-}
 /* les textes decoration */
-.text-dec-none a{
+.text-dec-none a, .none{
   text-decoration: none;
 }
-/* LES ICONES D'ENTETES DES PAGES DE CONNEXION */
-.icone-quitter{
-  height: 50px;
-  width: 50px;
-  background-color: #fff;
-  border-radius: 25px;
-}
-.iconX-header{
-  height: 130px;
-  width: 130px;
-}
-/* ---------------------PAGE INDEX-------------------------- */
+/* Header réutilisabble dans toutes les pages */
 
-/* PARTIE MAIN */
+.header{
+  padding-top: 1em;
+}
+.header1{
+  width: 45%;
+  padding-left: 1em;
+}
+.header2{
+  width: 55%;
+}
+
+
+/* -------------------Index page----------- */
+
+.conteneurPrincipal{
+  position: relative;
+  z-index: 2;
+}
+
+/* header welcome */
+
+.index_header{
+  visibility: hidden;
+}
+
+/* main welcome */
+
 .index_main{
-  justify-content: space-between;
-  align-items: center;
-  padding-left: 10em;
-  padding-right: 20em;
-  background-color: #000;
   height: 100vh;
 }
-/* Insertion icone X partie gauche  */
-.iconeX{
-  height: 600px;
-  width: 600px;
-  border-radius: 20px;
+/*  Insertion icone X partie gauche */
+.ConteneurIcone{
+  width: 50%;
+  justify-content: center;
+  align-items: center;
 }
-/* partie droite connexion */
-.contenair_index_main{
-  margin-top: 100px;
-  width: 30%;
-  gap: 35px;
-}
-/* conteneur contenant le titre comment ça marche */
-.contenair_index_main_div1{
-  color: #fff;
-  font-size: 50px;
-  font-weight: bold;
-  text-align: start;
-}
-.big-C{
-  font-size: 95px;
-  display: inline-block;
-}
-/* partie inscription  */
-.contenair_index_main_div2{
-  gap: 30px;
-}
-.ul_index{
-  gap: 15px;
-}
-.ul_index-li{
-  text-align: center;
-  background-color: #fff;
-  border: 7px solid transparent;
-  border-radius: 20px;
-  width: 90%;
-}
-.iconR{
+/* conteneur d'inscription */
+.conteneurInscription{
+  gap: 5%;
+  width: 50%;
   justify-content: center;
 }
+.sectionInscriptionHeader{
+  text-align: justify;
+  width: 55%;
+}
+.sectionInscriptionHeader h1{
+  font-size: 60px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.sectionInscriptionMain{
+  gap: 30px;
+  width: 40%;
+}
+.conteneurBoutonInscription{
+  gap: 15px;
+}
+.conteneurBoutonInscription p{
+  text-align: justify;
+}
+.lienExterne{
+  font-size: 15px;
+  padding: 0.3em;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  background-color: #fff;
+  border: 7px solid transparent;
+  border-radius: 30px;
+  width: 100%;
+}
+.lien_créer_compte{
+  font-weight: bolder;
+  font-size: 15px;
+  align-items: center;
+  background-color: dodgerblue;
+  padding: 0.5em ;
+  border: 7px solid transparent;
+  border-radius: 30px;
+  width: 100%;
+  text-align: center;
+}
+
 .OU{
   align-items: center;
   gap: 8px;
-  width: 90%;
+  width: 100%;
 }
 .OU hr{
   flex: 1;
   border: none;
   border-top: 2px solid #aeadad;
 }
-.Creer_compte{
-  font-weight: 700;
-  background-color: dodgerblue;
-  padding: 0.3em 0;
+/* conteneur d'un compte déjà inscript */
+
+.sectionInscriptionFooter{
+  gap: 15px;
+  width: 40%;
 }
-/* déjà un compte(connexion)  */
-.connecter{
+.lien-connexion, .lien-connexionMDP {
+  font-weight: bolder;
+  font-size: 15px;
   background-color: transparent;
   border: 2px solid rgb(174, 211, 248);
-  padding: 0.6em 0;
+  padding: 0.8em ;
+  border-radius: 30px;
+  width: 100%;
+  cursor: pointer;
+  text-align: center;
 }
-.connexion{
-  font-weight: 700;
-}
-.contenair_index_main_div3{
-  gap: 15px;
-  padding-bottom: 3em;
-}
-/* PARTIE FOOTER POUR INDEX */
-.footer_index{
-  background-color: #000;
-}
+
+/* Footer Welcome  */
+
+
+
 .index_footer_ul{
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
   color:#aeadad ;
   padding-bottom: 3em;
-  margin-top: 100px;
 }
 .index_footer_ul li a{
   color:#aeadad ;
 }
-/* --------------------------PAGE COMPTE --------------------*/
-/* header */
-.header_compte{
+
+/* Chargement */
+
+.active{
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
   width: 100%;
-  position: fixed;
+  position: absolute;
   z-index: 1000;
-  background-color: #000;
-}
-.nav-compte{
-  width: 60%;
-  justify-content: space-between;
-}
-.icone-X-entete{
-  width: 50%;
-  padding-top: 1em;
-  padding-left: 2em;
-}
-.icX{
-  width: 22%;
-  justify-content: start;
 }
 
-/* Partie main compte */
-.main-compte{
-  background-color: #000;
-  height: 100vh;
+.chargement{
+  display: none;
+}
+
+.load{
+  width: 40px;
+  height: 40px;
+  border: 4px solid  dodgerblue;
+  border-top: 4px solid #878383;
+  border-radius: 50%;
+  margin: 20px auto;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+/* -- ---------------Création compte----- -- */
+
+/* page flouter */
+.blur{
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+/* classe répétitive dans créercompte, inserercode,motdepasseoubli,*/
+/* profil, reception, searchX, seconnecter1, seconnecter2 */
+
+.conteneurSecondaire{
+  justify-content: center;
   align-items: center;
+  height: 100vh;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 3;
 }
-.formulaire-compte{
-  padding-top: 10em;
-  width: 60%;
-  height: 100%;
+.conteneurSecondaire.actif{
+  display: flex;
 }
-/* premier formulaire */
-.first-formulaire{
-  gap: 20px;
+
+.SignUp{
+  background-color: rgb(38, 37, 36);
+  width: 40%;
+  height: 90%;
+  border-radius: 20px;
+  z-index: 1000;
 }
-/* insertion des données */
-.conteneur-données{
-  gap: 50px;
+/* signUp-main  */
+
+.signUp_main{
+  gap: 60px;
+  justify-content: center;
+  align-items: center;
+  padding-top: 2em;
 }
-.conteneur-données h1{
-  color: #fff;
-  font-size: 63px;
-  font-weight: bolder;
+.conteneurSignUp{
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+}
+
+/* formulaire création compte */
+
+/* section identification nom et num  */
+.identité{
+  gap: 30px;
 }
 .save{
   gap: 20px;
 }
-.save input{
+.save input, .mdp input{
   color: #fff;
   border-radius: 5px;
   border: 2px solid #aeadad;
@@ -211,587 +261,304 @@ body{
   font-size: 19px;
   background-color: #000;
 }
-/* Utilisez email?  */
-.conteneur-email{
+#email{
+  display: none;
+}
+.conteneur-email-num{
   justify-content: end;
 }
-.conteneur-email a{
+.conteneur-email-num a{
   text-decoration: none;
-  font-size: 20px;
+  font-size: 17px;
   color: dodgerblue;
 }
-/* second formulaire */
-.born{
-  margin-top: 1.5em;
-  gap: 20px;
-  width: auto;
+.user-tel{
+  display: none;
 }
-.born h2{
-  color: #fff;
+/* section identification naissance  */
+.born{
+  gap: 20px;
 }
 .born div p{
-  font-size: 19px;
   color: #aeadad;
+  text-align: justify;
 }
-
+label{
+  display: none;
+}
 .date_born{
   gap: 20px;
 }
-.date_born select{
+select{
   color: #aeadad;
   border: 2px solid #aeadad;
   border-radius: 5px;
   padding-bottom: 2em;
   padding-left: 1em;
 }
-.optiongroupe{
-  color: #fff;
-}
-#regMois{
+#Mois{
   background-color: #000;
-  width: 50%;
-  height: 100px;
-  font-size: 20px;
+  width: 60%;
+  height: 65px;
 }
-#regJour{
+#Jour{
   background-color: #000;
-  width: 25%;
-  font-size: 20px;
+  width: 20%;
 }
-#regAnnee{
+#Année{
   background-color: #000;
   width: 35%;
-  font-size: 20px;
 }
-
-/* FOOTER COMPTE */
-.footer-compte{
-  background-color: #000;
-  align-items: center;
-  width: 100%;
-  height: 200px;
-}
-.conteneur-footer{
-  width: 60%;
-  height: 100%;
-  justify-content: center;
-  align-items: center;
-}
-
-.auth-next {
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 60px;
-  border: 10px solid transparent;
-  border-radius: 20px;
-  background: color white;;
-  margin-top: 100px;
-  cursor:pointer;
-  font-size: 30px;
-}
-
-.conteneur-suivant button{
-  font-size: 25px;
-  text-decoration: none;
+.btn{
   font-weight: bolder;
-  color: #000;
-}
-/* ------------------PAGE ONE CONNECT ------------------------- */
-/* header (cfr Header Page Compte.html */
-/* Main de cconnecter1 */
-.main-connecter1{
-  background-color: #000;
+  font-size: 20px;
+  margin-bottom: 1em;
   align-items: center;
-  gap: 100px;
-  padding-top: 10em;
+  background-color:#aeadad;
+  padding: 0.5em ;
+  border: 7px solid transparent;
+  border-radius: 30px;
+  width: 100%;
 }
-/* connexion par un compte déjà créer */
-.conteneur-compteCréer{
-  gap: 50px;
-  width: 40%;
+
+
+/* --Choix de où envoyer le code (par email ou N°Tel) -- */
+
+.sectionlogin{
+  width: 100%;
+  gap: 10px;
 }
-.conteneur-compteCréer h1{
-  color: #fff;
-  font-size: 60px;
-}
-.conteneurConnexion{
+.connexionlogin{
   gap: 15px;
+  width: 100%;
 }
-.switch{
-color: blue;
-cursor: pointer;
-font-size: 20px;
+.gap{
+  gap: 10px;
 }
-/* Choix de compte pour se connecter  */
-.connecterCompte{
+.changementMDP1{
   justify-content: center;
   align-items: center;
-  background-color: #fff;
-  border: 7px solid transparent;
-  border-radius: 20px;
-  width: 100%;
-  height: 50px;
-}
-.OU-ligne{
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-.OU-ligne hr{
-  flex: 1;
-  border: none;
-  border-top: 2px solid #aeadad;
-}
-
-.connecterCompte a{
-  text-decoration: none;
-}
-/* Se connecter en insérant les informations */
-.monDePasseOublié{
-  justify-content: center;
-  align-items: center;
-  border-radius: 20px;
-  width: 100%;
-  height: 50px;
-  background-color: transparent;
-  border: 2px solid rgb(174, 211, 248);
-}
-.btn-next{
-  font-weight: bolder;
-}
-.pasDeCompte{
-  width: 40%;
-  height: 100px;
-  text-align: center;
-  font-size: 20px;
-  color:#aeadad;
-}
-/* -------------------- PAGE TWO_CONNECT ---------------------*/
-/* header(cfr Header Page compte.html) */
-/* Main de connecter2 */
-.main-connecter2{
-  align-items: center;
-  padding-top: 15em;
-  height: 100%;
-  background-color: #000;
-}
-.conteneurSectionConnecter2{
-  gap: 5px;
   width: 70%;
+  gap: 50px;
+  margin-bottom: 1em;
 }
-.MotDePasse{
-  gap: 60px;
-}
-.MotDePasse h1{
-  font-size: 65px;
-  color: #fff;
-}
-.saisieMotDePasse input{
-  border-radius: 5px;
-  border: 2px solid #aeadad;
-  padding: 1em;
-  font-size: 19px;
-  background-color: #000;
-  height: 100px;
-  color: #fff;
-}
-.saisieMotDePasse a{
-  text-decoration: none;
-  font-size: 20px;
-  padding-left: 1em;
-}
-.validéConnexion{
-  gap: 30px;
-}
-.compteNonExistant{
-  text-align: start;
-}
-.connecterCompte2{
-  justify-content: center;
-  align-items: center;
-  background-color: #fff;
-  border: 7px solid transparent;
-  border-radius: 35px;
-  width: 100%;
-  height: 70px;
-  font-size: 25px;
-}
-
-
-/* ------------------------------------------------------- */
-/* -------------------RESPONSIVE MEDIA----------------- */
-/* ------------------------------------------------------ */
-
-/* petit écran */
-@media screen and (max-width:767px){
-  /* --------------PARTIE MAIN ------------------------ */
-  .index_main{
-      flex-direction: column;
-      height: auto;
-      padding-left: 0em;
-      padding-right: 0em;
-  }
-  /* Insertion icone X partie gauche  */
-  .conteneur-img-icone{
-      width: 100%;
-      justify-content: start;
-  }
-  .iconeX{
-      height: 60px;
-      width: 60px;
-  }
-  .contenair_index_main{
-      width: 80%;
-      gap: 35px;
-  }
-  /* conteneur contenant le titre comment ça marche */
-  .contenair_index_main_div1{
-      font-size: 50px;
-      text-align: start;
-  }
-  .big-C{
-      font-size: 79px;
-      display: inline-block;
-
-  }
-  /* PARTIE FOOTER POUR INDEX*/
-  .footer_index{
-      height: auto;
-      margin-top: 10px;
-  }
-
-  /* --------------------------PAGE COMPTE --------------------*/
-  /* header */
-  .icone-quitter{
-      height: 20px;
-      width: 20px;
-  }
-  .iconX-header{
-      height: 60px;
-      width: 60px;
-  }
-  /* Partie main compte */
-  .main-compte{
-      height: auto;
-      padding-top: 5em;
-  }
-  .formulaire-compte{
-      width: auto;
-      padding: 2em;
-  }
-  /* insertion des données */
-  .conteneur-données h1{
-      font-size: 43px;
-  }
-  /* second formulaire */
-  #Mois{
-      height: auto;
-  }
-  /* FOOTER COMPTE */
-  .conteneur-footer{
-      height: auto;
-      width: 100%;
-      padding: 1.5em;
-  }
-  /* ------------------ PAGE ONE_CONNECT------------------------- */
-  /* header (cfr Header Page Compte.html */
-  /* Main de cconnecter1 */
-  .main-connecter1{
-      height: 100vh;
-  }
-  /* connexion par un compte déjà créer */
-  .conteneur-compteCréer{
-      width: 80%;
-  }
-  .conteneur-compteCréer h1{
-      font-size: 40px;
-  }
-
-  /* Choix de compte pour se connecter  */
-  /* Se connecter en insérant les informations */
-  .pasDeCompte{
-      width: 80%;
-  }
-  /* ----------------- PAGE TWO_CONNECT -------------------*/
-  /* header(cfr Header Page compte.html) */
-  /* Main de connecter2 */
-  .compteNonExistant{
-      width: 100%;
-  }
-
-}
-/* Tablette */
-@media screen  and (min-width:768px ) and (max-width:1024px){
-  /* -----------------PAGE INDEX------------------------ */
-  .index_main{
-      justify-content: center;
-      height: 100vh;
-  }
-  .iconeX{
-      height: 550px;
-      width: 450px;
-  }
-  /* partie droite connexion */
-  .contenair_index_main{
-      width: auto;
-  }
-  /* -------------------------PAGE COMPTE ----------------- */
-  /* header  */
-  /* Partie main compte */
-  .main-compte{
-      height: 100vh;
-      padding-top: 15em;
-  }
-  /* ------------------PAGE ONE_CONNECT ------------------------- */
-  /* header (cfr Header Page Compte.html */
-  /* Main de cconnecter1 */
-  .main-connecter1{
-      height: 100vh;
-  }
-  /* connexion par un compte déjà créer */
-  .conteneur-compteCréer h1{
-      font-size: 35px;
-  }
-
-
-}
-
-/*
-:root {
-  --gray-1: oklch(98.5% 0 0);
-  --gray-2: oklch(97% 0 0);
-  --gray-3: oklch(92.2% 0 0);
-  --gray-4: oklch(87% 0 0);
-  --gray-6: oklch(55.6% 0 0);
-  --gray-7: oklch(43.9% 0 0);
-  --gray-8: oklch(37.1% 0 0);
-  --gray-10: oklch(26.9% 0 0);
-  --gray-12: oklch(14.5% 0 0);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html,
-body {
-  height: 100%;
-  font-family: system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  background: var(--gray-2);
-  color: var(--gray-10);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-[x-cloak] {
+.txtchangeMDP{
   display: none;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  color: var(--gray-12);
-}
+/* --------Se connecter 1 */
 
-// Header
-header {
-  max-width: 1440px;
-  margin: auto;
-  padding: 0 30px;
-}
-header > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 64px;
-}
-header nav {
-  display: flex;
-  align-items: center;
-  gap: 26px;
-}
-header nav a {
-  font-weight: 500;
-  color: var(--gray-8);
-}
-header nav a:hover,
-header nav a.current {
-  color: var(--gray-12);
-}
 
-// Main
-main {
-  max-width: 1440px;
-  margin: 0 30px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: calc(100vh - 65px);
-  background: #fff;
-  border: 1px solid var(--gray-3);
-}
+/* -- Se connecter-main -- */
 
-.hero {
-  padding: 100px 50px;
-  max-width: 880px;
-}
-.hero h1 {
-  margin-bottom: 15px;
-  font-size: 52px;
-  font-weight: 600;
-  letter-spacing: -1px;
-  line-height: 1.05;
-}
-.hero p {
-  font-size: 22px;
-  color: var(--gray-7);
-}
-.hero .button {
-  margin-top: 30px;
-  display: inline-block;
-  padding: 10px 16px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 0 50px;
-  border-top: 1px solid var(--gray-3);
-}
-.cards a {
-  padding: 30px 40px;
-  border-right: 1px solid var(--gray-3);
-}
-.cards a:first-child {
-  border-left: 1px solid var(--gray-3);
-}
-.cards a:hover {
-  background: var(--gray-1);
-}
-.cards h3 {
-  margin-bottom: 10px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.4px;
-}
-.cards p {
-  color: var(--gray-6);
-}
-
-// Form
-.form-container {
-  display: flex;
-  flex-direction: column;
+.connecter_main{
   justify-content: center;
-  max-width: 400px;
-  margin: auto;
+  align-items: center;
+  width: 70%;
+  gap: 250px;
+  margin-bottom: 1em;
 }
-.form-container h1 {
-  font-size: 32px;
-  letter-spacing: -0.5px;
-  margin: 5px 0;
-}
-.form-container p {
-  font-size: 18px;
-  margin-bottom: 48px;
-  color: var(--gray-6);
-}
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-label {
-  margin-bottom: 4px;
-  display: block;
-  font-size: 14px;
-  font-weight: 500;
-}
-input,
-textarea,
-button {
+.sectionMDP{
   width: 100%;
-  border-radius: 4px;
-  font: inherit;
+  gap: 50px;
 }
-input {
-  height: 40px;
-  border: 1px solid var(--gray-4);
-  padding: 0 16px;
+.conteneur-oublie-mdp{
+  justify-content: start;
 }
-input[data-invalid='true'],
-textarea[data-invalid='true'] {
-  border-color: #fb2c36;
+.mdp{
+  width: 100%;
+  gap: 10px;
 }
-input[data-invalid='true'] + div,
-textarea[data-invalid='true'] + div {
-  color: #fb2c36;
-  font-size: 14px;
-  font-weight: 500;
-  margin-top: 2px;
+.connexionMDP{
+  gap: 30px;
+  width: 100%;
 }
-
-button {
-  background: var(--gray-12);
-  color: #fff;
-  border: none;
-  padding: 10px;
-  font-weight: 500;
-}
-button:hover {
-  background: var(--gray-10);
+.btnConnectedMDP{
+  font-size: 15px;
+  font-weight: bolder;
+  padding: 0.7em;
+  align-items: center;
+  gap: 5px;
+  justify-content: center;
+  background-color: #fff;
+  border: 7px solid transparent;
+  border-radius: 30px;
+  width: 100%;
 }
 
-// Alerts
-.alert {
-  background: #fff;
-  position: relative;
-  padding: 12px 16px;
-  font-size: 14px;
-  min-width: 380px;
-  font-weight: 500;
-  border: 1px solid var(--gray-3);
-  border-radius: 10px;
-  animation: scale-up 0.2s cubic-bezier(0.39, 0.575, 0.565, 1) both;
+/* !-- Se connecter 2 -- */
+
+.conteneurConnexion{
+  gap: 70px;
 }
-.alert-destructive {
-  color: #fb2c36;
-  background: #fb2c361a;
-  border-color: #fb2c36;
+.sectionConnexion{
+  text-align: center;
+  gap: 40px;
 }
-.alert-success {
-  color: #00a63e;
-  background: #00a63e1a;
-  border-color: #00a63e;
+/* Profil */
+
+.imaPhotoProfil{
+  align-items: center;
+  justify-content: center;
 }
-.flash-container {
-  position: fixed;
-  top: 80px;
-  left: 0;
-  right: 0;
-  display: flex;
-  flex-direction: column;
+.sectionloginPhoto{
+  width: 100%;
+  gap: 60px;
+}
+.connecter_main_photo{
+justify-content: center;
+align-items: center;
+width: 70%;
+gap: 100px;
+margin-bottom: 1em;
+}
+/* Connexion avec MDP */
+/* Mot de passe oublié */
+/* Envois email */
+/* Reception code envoyé par email */
+
+.radio-container{
+  justify-content: space-between;
+  height: 60px;
   align-items: center;
 }
+.text{
+  width: 50%;
+}
 
-@keyframes scale-up {
-  from {
-    transform: scale(0.7);
+/* Petit écran */
+
+@media screen and (max-width:767px){
+  .header{
+      padding-top: 0em;
   }
-  to {
-    transform: scale(1);
+
+  /* page index */
+  /* header welcome */
+
+  .index_header{
+      display: none;
+  }
+  /*  Main Welcome  */
+  .index_main{
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+  }
+  /* Insertion icone X partie gauche  */
+  .ConteneurIcone{
+      padding-top: 1em;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  }
+  .ConteneurIcone svg{
+      width: 50px;
+      height: 50px;
+  }
+  /* conteneur d'inscription  */
+  .conteneurInscription{
+      gap: 30px;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+
+  }
+  .conteneurInscription section{
+      width: 70%;
+  }
+  .sectionInscriptionHeader h1{
+      font-size: 30px;
+  }
+  .sectionInscriptionMain{
+      gap: 20px;
+  }
+  .conteneurBoutonInscription{
+      gap: 15px;
+  }
+  .conteneurBoutonInscription p{
+      text-align: justify;
+  }
+  .lienExterne{
+      padding: 0em;
+      gap: 5px;
+  }
+  .lien_créer_compte{
+      padding: 0.3em ;
+  }
+
+  /* conteneur d'un compte déjà inscript */
+
+  .sectionInscriptionFooter{
+      gap: 15px;
+      width: 40%;
+  }
+
+
+  footer{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 50vh;
+
+  }
+  .index_footer_ul{
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 3px;
+      color:#aeadad ;
+      padding-bottom: 0em;
+  }
+  /* -- ----------------seconde partie------ -- */
+  .conteneurSecondaire{
+      background-color: aqua;
+      justify-content: start;
+      align-items: start;
+      height: 100vh;
+  }
+  .SignUp{
+      background-color: black;
+      padding-top: 1em;
+      width: 100%;
+      border-radius: 0;
+      height: 100vh;
+  }
+  .conteneurSignUp{
+      width: 80%;
+  }
+  #Mois{
+      height: auto;
   }
 }
-*/
+
+/* Tablette */
+
+@media screen  and (min-width:768px ) and (max-width:1024px){
+  /* -----------------Main Welcome------------------------ */
+
+  /* conteneur d'inscription  */
+  .sectionInscriptionHeader{
+      width: 80%;
+  }
+  .sectionInscriptionHeader h1{
+      font-size: 45px;
+  }
+  .sectionInscriptionMain{
+      gap: 30px;
+      width: 70%;
+  }
+
+  .sectionInscriptionFooter{
+      width: 70%;
+  }
+  /* -- ----------------seconde partie------ --  */
+  .SignUp{
+      background-color: rgb(38, 37, 36);
+      width: 80%;
+      border-radius: 20px;
+      height: auto;
+  }
+}

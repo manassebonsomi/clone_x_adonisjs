@@ -1,63 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-    <title>Mot de passe et username</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOG 2</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
 </head>
-<body>
-    <!-- PAGE SE CONNECTER2 -->
-    <!-- header(cfr Header Page Compte.html) -->
-    <header class="header_compte">
-        <nav class="flex-row nav-compte">
-            <ul class="flex-row icone-X-entete">
-                <li class="ul-li"><a href="/"><img class="icone-quitter" src="{{ asset('images/round_16171663.png') }}" alt="" ></a></li>
-            </ul>
-            <ul class="flex-row icX">
-                <li class="ul-li"><a href="/"><img class="iconX-header" src="{{ asset('images/icone de X.jpg') }}" alt=""></a></li>
-            </ul>
-        </nav>
-    </header>
-    <!--  Main de connecter2 -->
-    <main class="main-connecter2 flex-column">
-        <!--  <form> -->
-        <div class="conteneurSectionConnecter2 flex-column">
-            <section class="MotDePasse flex-column">
-                <h1>Entrez votre mot de passe</h1>
-        <form action="/login/e2" method="POST" id="registerForm_e2" class="auth-form" autocomplete="on" novalidate>
-          {{ csrfField() }}
+<body class="bg-gray-900">
+<div class="flex items-center justify-center min-h-screen">
+  <div class="w-full max-w-md p-8 bg-black border border-gray-800 rounded-2xl">
+    <div class="flex justify-center mb-6">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="h-10 w-10 fill-white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.964H5.078z"></path></svg>
+    </div>
 
-          <div class="saisieMotDePasse flex-column">
-            <input type="password" name="password" id="regPass" placeholder="Mot de passe" autocomplete="current-password" required>
-                  <a href="/password/reset" class="txtbleu ">Mot de passe oublié ? </a>
-              </div>
-              @if(flashMessages.has('errors.password'))
-              <div class="" style="color: red;">
-                {{ flashMessages.get('errors.password') }}
-              </div>
-            @endif
-              @if(flashMessages.has('error.password'))
-              <div class="" style="color: red;">
-                {{ flashMessages.get('error.password') }}
-              </div>
-            @endif
+    <h1 class="text-3xl font-bold text-white mb-2 text-center">Entrez votre mot de passe</h1>
 
-            </section>
-            <section class="validéConnexion flex-column">
-                <ul class="flex-column conteneurConnexion  listStyleNone">
-                    <button type="submit" id="register" class="txtblack btn-next auth-next">Se connecter</button>
-                </ul>
-            <!--  </form> -->
-        </form>
+    <div class="mb-6 mt-4">
+      <input type="text" disabled value="{{ identifiant }}" class="w-full px-4 py-3 bg-gray-900 border border-gray-800 rounded-md text-gray-500 cursor-not-allowed">
+    </div>
 
-                <section class="pasDeCompte compteNonExistant">
-                    <p class="text-dec-none ">Vous n'avez pas de compte ? <a href="/signup/s1" class="txtbleu text-dec-none">Inscrivez-vous</a></p>
-                </section>
-            </section>
+    <form action="/login/e2" method="POST" class="space-y-6">
+      {{ csrfField() }}
+
+      <div>
+        <label class="block text-sm text-gray-400">Mot de passe</label>
+        <input type="password" name="password" autofocus class="mt-1 w-full px-4 py-3 bg-transparent border {{ flashMessages.has('errors.password') ? 'border-red-500' : 'border-gray-700' }} rounded-md text-white outline-none focus:border-blue-500">
+        @if(flashMessages.has('errors.password'))
+        <div class="" style="color: red;">
+          {{ flashMessages.get('errors.password') }}
         </div>
-    </main>
-    <!-- <script src="{{ asset('js/register.js') }}"></script> -->
-</body>
+      @endif
+        @if(flashMessages.has('error.password'))
+        <div class="" style="color: red;">
+          {{ flashMessages.get('error.password') }}
+        </div>
+      @endif
+      </div>
 
+      <button type="submit" class="w-full py-3 bg-white text-black font-bold rounded-full hover:bg-gray-200">Se connecter</button>
+    </form>
+    <p class="mt-6 text-gray-500 text-sm text-center">
+     <a href="/password/reset" class="text-blue-500 hover:underline">Mot de passe oublié ?</a>
+    </p>
+  </div>
+</div>
+</body>
 </html>

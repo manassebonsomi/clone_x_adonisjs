@@ -118,7 +118,7 @@ export class MessageSchema extends BaseModel {
 }
 
 export class RetweetSchema extends BaseModel {
-  static $columns = ['id', 'idUser', 'idTweet', 'dateRetweet', 'contenu'] as const
+  static $columns = ['id', 'idUser', 'idTweet', 'contenu', 'dateRetweet'] as const
   $columns = RetweetSchema.$columns
   @column({ isPrimary: true })
   declare id: number
@@ -126,10 +126,10 @@ export class RetweetSchema extends BaseModel {
   declare idUser: number | null
   @column()
   declare idTweet: number | null
+  @column()
+  declare contenu: string
   @column.dateTime()
   declare dateRetweet: DateTime | null
-  @column()
-  declare contenu: string | null
 }
 
 export class TweetHashtagSchema extends BaseModel {
@@ -157,7 +157,7 @@ export class TweetSchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = ['id', 'fullName', 'pseudo', 'email', 'phone', 'bio', 'adress', 'password', 'isVerified', 'tokenVerification', 'tokenVerificationExpiresAt', 'createdAt', 'updatedAt', 'avatarUrl', 'twoFactorCode', 'twoFactorExpiresAt'] as const
+  static $columns = ['id', 'fullName', 'pseudo', 'email', 'phone', 'bio', 'address', 'avatarUrl', 'password', 'isVerified', 'isPrivate', 'tokenVerification', 'tokenVerificationExpiresAt', 'twoFactorCode', 'twoFactorExpiresAt', 'createdAt', 'updatedAt'] as const
   $columns = UserSchema.$columns
   @column({ isPrimary: true })
   declare id: number
@@ -172,23 +172,25 @@ export class UserSchema extends BaseModel {
   @column()
   declare bio: string | null
   @column()
-  declare adress: string | null
+  declare address: string | null
+  @column()
+  declare avatarUrl: string | null
   @column({ serializeAs: null })
   declare password: string | null
   @column()
   declare isVerified: boolean | null
   @column()
+  declare isPrivate: boolean | null
+  @column()
   declare tokenVerification: string | null
   @column.dateTime()
   declare tokenVerificationExpiresAt: DateTime | null
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime | null
-  @column()
-  declare avatarUrl: string | null
   @column()
   declare twoFactorCode: string | null
   @column.dateTime()
   declare twoFactorExpiresAt: DateTime | null
+  @column.dateTime({ autoCreate: true })
+  declare createdAt: DateTime
+  @column.dateTime({ autoCreate: true, autoUpdate: true })
+  declare updatedAt: DateTime | null
 }
