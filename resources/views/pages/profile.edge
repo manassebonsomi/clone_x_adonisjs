@@ -31,7 +31,9 @@
 
       <div class="flex justify-end p-4">
         @if(isOwner)
-          {{-- Bouton Toggle Confidentialité --}}
+          <button onclick="runProfileAnalysis()" class="border border-gray-600 ml-2 mr-2 px-4 py-2 rounded-full font-bold hover:bg-gray-900 transition">
+            <span>✨</span> <span>Demander un audit à Grok</span>
+          </button>
           <form action="{{ route('profile.togglePrivacy') }}" method="POST">
             {{ csrfField() }}
             <button type="submit"
@@ -87,25 +89,21 @@
           <p class="mt-3 text-gray-200">{{ userProfile.bio }}</p>
         @end
 
-        <button onclick="runProfileAnalysis()" class="mt-4 w-full border border-blue-500 text-blue-500 hover:bg-blue-500/10 font-bold py-2 rounded-full transition flex items-center justify-center space-x-2">
-          <span>✨</span> <span>Demander un audit à Grok</span>
-        </button>
-
         <div id="grokModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div class="bg-gray-900 border border-gray-800 w-full max-w-lg rounded-2xl p-6 shadow-2xl">
             <div class="flex justify-between items-center mb-4">
               <h3 class="text-xl font-bold flex items-center">
-                <span class="mr-2 text-blue-400">/</span> Rapport Grok
+                 Rapport Grok
               </h3>
               <button onclick="closeGrokModal()" class="text-gray-500 hover:text-white">✕</button>
             </div>
 
-            <div id="grokAnalysisContent" class="text-gray-200 leading-relaxed whitespace-pre-wrap italic">
-              <!-- Le texte de Grok s'affichera ici -->
+            <div id="grokAnalysisContent" class="text-gray-200 leading-relaxed whitespace-pre-wrap italic max-h-96 overflow-y-auto pr-2 custom-scrollbar">
+              <!-- Le texte de Grok s'affiche ici -->
             </div>
 
             <button onclick="closeGrokModal()" class="mt-6 w-full bg-white text-black font-bold py-2 rounded-full">
-              Compris !
+              J'ai Compris !
             </button>
           </div>
         </div>

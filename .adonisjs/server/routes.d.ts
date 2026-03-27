@@ -55,6 +55,7 @@ export type ScannedRoutes = {
     'session.logout': { paramsTuple?: []; params?: {} }
     'groks.generate': { paramsTuple?: []; params?: {} }
     'groks.hashtags': { paramsTuple?: []; params?: {} }
+    'groks.analyze': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'home': { paramsTuple?: []; params?: {} }
@@ -80,6 +81,7 @@ export type ScannedRoutes = {
     'follow_requests.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
+    'groks.analyze': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'home': { paramsTuple?: []; params?: {} }
@@ -105,6 +107,7 @@ export type ScannedRoutes = {
     'follow_requests.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
+    'groks.analyze': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'new_account.process_step_1': { paramsTuple?: []; params?: {} }

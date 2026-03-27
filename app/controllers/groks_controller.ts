@@ -24,7 +24,7 @@ export default class GroksController {
     const user = auth.user!
 
     const recentTweets = await Tweet.query()
-      .where('user_id', user.id)
+      .where('id_user', user.id)
       .withCount('likes')
       .withCount('commentaires')
       .orderBy('date_publication', 'desc')
