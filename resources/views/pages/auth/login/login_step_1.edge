@@ -7,37 +7,83 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
 </head>
 <body class="bg-gray-900">
-<div class="flex items-center justify-center min-h-screen">
-  <div class="w-full max-w-md p-8 bg-black border border-gray-800 rounded-2xl">
-    <div class="flex justify-center mb-6">
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="h-10 w-10 fill-white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.964H5.078z"></path></svg>
+<div class="flex items-center justify-center min-h-screen p-4">
+  <div class="relative w-full max-w-md p-6 sm:p-8 bg-black border border-gray-800 rounded-2xl shadow-2xl">
+
+    <div class="absolute top-4 left-4">
+      <a href="/" class="text-white hover:bg-gray-900 p-2 rounded-full transition-all flex items-center justify-center">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-current">
+          <path d="M10.586 12L4.543 5.957l1.414-1.414L12 10.586l6.043-6.043 1.414 1.414L13.414 12l6.043 6.043-1.414 1.414L12 13.414l-6.043 6.043-1.414-1.414L10.586 12z"></path>
+        </svg>
+      </a>
     </div>
 
-    <h1 class="text-3xl font-bold text-white mb-8 text-center">Connectez-vous à X</h1>
+    <div class="flex justify-center mb-6">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="h-10 w-10 text-white fill-current">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 5.964H5.078z"></path>
+      </svg>
+    </div>
 
-    <form action="/login/e1" method="POST" class="space-y-6">
+    <h1 class="text-2xl sm:text-3xl font-bold text-white mb-8 text-center">Connectez-vous à NovaTech</h1>
+
+    <div class="space-y-3 mb-6">
+      <button class="w-full flex items-center justify-center space-x-2 bg-white text-black font-bold py-2.5 rounded-full hover:bg-gray-200 transition text-sm">
+        <svg viewBox="0 0 48 48" class="h-5 w-5">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+          <path fill="#4285F4" d="M46.64 24.55c0-1.65-.15-3.23-.42-4.75H24v9.03h12.73c-.55 2.87-2.18 5.31-4.62 7.02l7.19 5.56C43.34 37.15 46.64 31.41 46.64 24.55z"></path>
+          <path fill="#FBBC05" d="M10.54 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59L2.56 13.22C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.98-6.19z"></path>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.78l-7.19-5.56c-2.19 1.51-4.99 2.41-8.72 2.41-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+        </svg>
+        <span>S'identifier avec Google</span>
+      </button>
+
+      <button class="w-full flex items-center justify-center space-x-2 bg-white text-black font-bold py-2.5 rounded-full hover:bg-gray-200 transition text-sm">
+        <svg viewBox="0 0 24 24" class="h-5 w-5 fill-current">
+          <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.671-1.48 3.675-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.039 2.48-4.5 2.597-4.584-1.428-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701z"></path>
+        </svg>
+        <span>S'identifier avec Apple</span>
+      </button>
+    </div>
+
+    <div class="flex items-center my-4">
+      <div class="flex-grow border-t border-gray-800"></div>
+      <span class="px-3 text-white text-sm">ou</span>
+      <div class="flex-grow border-t border-gray-800"></div>
+    </div>
+
+    <!-- Formulaire -->
+    <form action="/login/e1" method="POST" class="space-y-4">
       {{ csrfField() }}
 
       <div>
-        <label class="block text-sm text-gray-400">Adresse email ou @nom_d_utilisateur</label>
-        <input type="text" name="email" value="{{ old('email') || '' }}" autofocus class="mt-1 w-full px-4 py-3 bg-transparent border {{ flashMessages.has('errors.identifiant') ? 'border-red-500' : 'border-gray-700' }} rounded-md text-white outline-none focus:border-blue-500">
+        <input
+            type="text"
+            name="email"
+            placeholder="Adresse e-mail ou nom d'utilisateur"
+            value="{{ old('email') || '' }}"
+            autofocus
+            class="w-full px-4 py-3.5 bg-transparent border {{ flashMessages.has('errors.identifiant') || flashMessages.has('error.email') ? 'border-red-500' : 'border-gray-700' }} rounded-md text-white outline-none focus:border-blue-500 transition"
+        >
+
         @if(flashMessages.has('error.email'))
-        <div class="" style="color: red;">
-          {{ flashMessages.get('error.email') }}
-        </div>
+          <p class="text-red-500 text-xs mt-1">{{ flashMessages.get('error.email') }}</p>
         @endif
         @if(flashMessages.has('errors.identifiant'))
-        <div class="" style="color: red;">
-          {{ flashMessages.get('errors.identifiant') }}
-        </div>
+          <p class="text-red-500 text-xs mt-1">{{ flashMessages.get('errors.identifiant') }}</p>
         @endif
       </div>
 
-      <button type="submit" class="w-full py-3 bg-white text-black font-bold rounded-full hover:bg-gray-200">Suivant</button>
+      <button type="submit" class="w-full py-2.5 bg-white text-black font-bold rounded-full hover:bg-gray-200 transition">
+        Suivant
+      </button>
+
+      <button type="button" class="w-full py-2.5 bg-transparent text-white border border-gray-700 font-bold rounded-full hover:bg-gray-900 transition mt-2">
+        <a href="/password/reset" class="text-blue-400 hover:underline"> Mot de passe oublié ?</a>
+      </button>
     </form>
 
-    <p class="mt-6 text-gray-500 text-sm text-center">
-      Vous n'avez pas de compte ? <a href="/signup/s1" class="text-blue-500 hover:underline">Inscrivez-vous</a>
+    <p class="mt-10 text-gray-500 text-sm">
+      Vous n'avez pas de compte ? <a href="/signup/s1" class="text-blue-400 hover:underline">Inscrivez-vous</a>
     </p>
   </div>
 </div>
