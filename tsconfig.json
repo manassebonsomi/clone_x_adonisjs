@@ -3,7 +3,7 @@
   "compilerOptions": {
     "rootDir": "./",
     "outDir": "./build",
-    "baseUrl": ".",
+    "baseUrl": "./",
     "paths": {
       "#generated/*": ["./.adonisjs/server/*"],
       "#start/*": ["./start/*"],

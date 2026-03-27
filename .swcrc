@@ -1,0 +1,17 @@
+{
+  "jsc": {
+    "baseUrl": "./",
+    "paths": {
+      "#controllers/*": ["./app/controllers/*"],
+      "#models/*": ["./app/models/*"],
+      "#services/*": ["./app/services/*"],
+      "#validators/*": ["./app/validators/*"],
+      "#middleware/*": ["./app/middleware/*"],
+      "#config/*": ["./config/*"],
+      "#start/*": ["./start/*"]
+    }
+  },
+  "module": {
+    "type": "es6"
+  }
+}
