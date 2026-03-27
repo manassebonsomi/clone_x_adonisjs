@@ -1,23 +1,25 @@
 import { BaseSeeder } from '@adonisjs/lucid/seeders'
 import db from '@adonisjs/lucid/services/db'
+import hash from '@adonisjs/core/services/hash'
+import { DateTime } from 'luxon'
 
 export default class extends BaseSeeder {
   async run() {
+    const password = await hash.make('password123')
+    const now = DateTime.now().toSQL()
 
-    // Insertion des Utilisateurs
     await db.table('users').multiInsert([
-      { full_name: 'Manassé Production', pseudo: 'bmmprod', email: 'manassebonsomi@mail.com', password: 'hash123', created_at: new Date(), updated_at: new Date() },
-      { full_name: 'Kent Ngala', pseudo: 'kent', email: 'kentngala@mail.com', password: 'hash456', created_at: new Date(), updated_at: new Date() },
-      { full_name: 'Sacré Mbiku', pseudo: 'sacre', email: 'sacre@kadea.co', password: 'hash789', created_at: new Date(), updated_at: new Date() },
-      { full_name: 'Bmm Prod', pseudo: 'prod', email: 'bmmprod@mail.com', password: 'hash321', created_at: new Date(), updated_at: new Date() },
+      { full_name: 'Kent Ngala', pseudo: 'kent', email: 'kentngala@mail.com', password: password, created_at: now, updated_at: now },
+      { full_name: 'Sacré Mbiku', pseudo: 'sacre', email: 'sacre@kadea.co', password: password, created_at: now, updated_at: now },
+      { full_name: 'Bmm Prod', pseudo: 'prod', email: 'bmmprod@mail.com', password: password, created_at: now, updated_at: now },
     ])
 
     // Insertion des Tweets
     await db.table('tweets').multiInsert([
-      { contenu: 'Bonjour Twitter', id_user: 1 },
-      { contenu: 'PostgreSQL est vraiment bon', id_user: 2 },
-      { contenu: 'Je travaille sur un projet X', id_user: 3 },
-      { contenu: 'Apprendre SQL change tout', id_user: 4 },
+      { contenu: 'Bonjour NovaTech !', id_user: 1 },
+      { contenu: 'PostgreSQL est vraiment puissant pour le scale.', id_user: 2 },
+      { contenu: 'Je travaille sur la nouvelle interface de login.', id_user: 3 },
+      { contenu: 'Apprendre le SQL, c’est comme apprendre à parler à sa base de données.', id_user: 4 },
     ])
 
     // Insertion des Likes
@@ -40,8 +42,8 @@ export default class extends BaseSeeder {
     // Insertion des Commentaires
     await db.table('commentaires').multiInsert([
       { contenu: 'Très bon post !', id_user: 2, id_tweet: 1 },
-      { contenu: 'Je suis totalement d’accord', id_user: 3, id_tweet: 2 },
-      { contenu: 'Excellent sujet', id_user: 4, id_tweet: 3 },
+      { contenu: 'Je suis totalement d’accord avec toi.', id_user: 3, id_tweet: 2 },
+      { contenu: 'C’est un excellent sujet de discussion.', id_user: 4, id_tweet: 3 },
     ])
 
     // Insertion des Retweets
@@ -49,7 +51,5 @@ export default class extends BaseSeeder {
       { id_user: 2, id_tweet: 1 },
       { id_user: 4, id_tweet: 2 },
     ])
-
   }
 }
-
