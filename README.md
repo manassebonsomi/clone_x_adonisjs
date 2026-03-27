@@ -26,8 +26,8 @@ Suivez ces étapes pour installer le projet localement :
 
 ### 1. Cloner le projet
 
-* git clone [https://github.com/votre-utilisateur/novatech.git](https://github.com/votre-utilisateur/novatech.git)
-* cd novatech
+* git clone https://github.com/kadea-academy-learners/capstone-x-clone-adonis-manassebonsomi.git
+* cd capstone-x-clone-adonis-manassebonsomi
 
 ### 2. Installer les dépendances
 * npm install
@@ -53,10 +53,9 @@ Pour tester rapidement l'application sans créer de compte, utilisez les identif
 * **Mot de passe commun :** password123
 
 ### Email	--- Pseudo
-* manassebonsomi@mail.com ---	@bmmprod
 * kentngala@mail.com	--- @kent
 * sacre@kadea.co	-- @sacre
-* Test	bmmprod@mail.com	--- @prod
+* bmmprod@mail.com	--- @prod
 
 ## Application en ligne
 
