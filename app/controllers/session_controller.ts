@@ -105,6 +105,7 @@ export default class SessionController {
 
       // Envoi du mail via Mailtrap
 
+      /*
       await mail.send((message) => {
           message
             .to(utilisateur.email)
@@ -116,24 +117,8 @@ export default class SessionController {
               <p>Voici votre code OTP pour la confirmation de votre connexion au compte : ${otpCode}</p>
               `)
         })
-
-
-        /*
-        utilisateur.twoFactorCode = otpCode
-        utilisateur.twoFactorExpiresAt = DateTime.now().plus({ minutes: 10 })
-        await utilisateur.save()
         */
 
-
-      // Authentification et nettoyage de session
-      /*
-      await auth.use('web').login(utilisateur)
-      session.forget('login_identifiant')
-
-      // Redirection vers la Timeline
-      // session.flash('success', 'Bon retour sur X !')
-      return response.redirect('/home')
-      */
       session.put('login', utilisateur.email)
       session.put('login_code', otpCode)
       return response.redirect('/login/s3')
