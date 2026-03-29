@@ -2,7 +2,7 @@ import User from '#models/user'
 import type { HttpContext } from '@adonisjs/core/http'
 import vine from '@vinejs/vine'
 import hash from '@adonisjs/core/services/hash'
-import mail from '@adonisjs/mail/services/main'
+// import mail from '@adonisjs/mail/services/main'
 import { DateTime } from 'luxon'
 
 
