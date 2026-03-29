@@ -2,8 +2,8 @@ import User from '#models/user'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
 import vine from '@vinejs/vine'
-import mail from '@adonisjs/mail/services/main'
-import VerifyEmailNotification from '#mails/verify_email_notification'
+// import mail from '@adonisjs/mail/services/main'
+// import VerifyEmailNotification from '#mails/verify_email_notification'
 
 type ValidationErrorItem = {
   field: string
@@ -106,8 +106,10 @@ export default class NewAccountController {
     // Stockage en session
     session.put('register_email', utilisateur.email)
 
+    /*
     const info = { email: payload.email, name: payload.fullname, code: otpCode }
     await mail.send(new VerifyEmailNotification(info))
+    */
 
     return response.redirect('/signup/s2')
   }

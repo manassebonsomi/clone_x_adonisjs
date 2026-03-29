@@ -60,4 +60,4 @@ Pour tester rapidement l'application sans créer de compte, utilisez les identif
 ## Application en ligne
 
 Retrouvez la version fonctionnelle de NovaTech ici :
-* Lien vers l'application : 
+* Lien vers l'application : https://x-clone-bmm-production.up.railway.app/
