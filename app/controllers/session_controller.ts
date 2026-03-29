@@ -100,11 +100,11 @@ export default class SessionController {
       const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
 
       // Envoi du mail via Mailtrap
-      
+
       await mail.send((message) => {
           message
             .to(utilisateur.email)
-            .from('noreply@novatech.com')
+            .from('manassebonsomi.bmm@gmail.com')
             .subject('Votre code de sécurité NovaTech')
             .html(`
               <h1>Salut ${utilisateur.name}</h1>
@@ -112,7 +112,7 @@ export default class SessionController {
               <p>Voici votre code OTP pour la confirmation de votre connexion au compte : ${otpCode}</p>
               `)
         })
-        
+
 
         utilisateur.twoFactorCode = otpCode
         utilisateur.twoFactorExpiresAt = DateTime.now().plus({ minutes: 10 })
