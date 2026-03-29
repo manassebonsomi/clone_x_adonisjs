@@ -26,7 +26,7 @@ export default class UploadService {
    * Supprime l'ancien avatar du disque pour ne pas gaspiller de l'espace
    */
   async deleteAvatar(fileName: string) {
-    const filePath = app.makePath('uploads/avatars', fileName)
+    const filePath = app.makePath('public/uploads/avatars', fileName)
     try {
       await fs.unlink(filePath)
     } catch (error) {
