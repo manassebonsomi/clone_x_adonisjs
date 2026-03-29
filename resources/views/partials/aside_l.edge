@@ -7,7 +7,7 @@
     <a href="/home" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
       <span>🏠 Accueil</span>
     </a>
-    <a href="#" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
+    <a href="{{ route('search.index') }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
       <span>🔍 Explorer</span>
     </a>
     <a href="{{ route('profile.show', [auth.user.id]) }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
@@ -44,8 +44,8 @@
       </div>
       <form action="/logout" method="POST" class="mt-2">
         {{ csrfField() }}
-        <button type="submit" class="text-xs text-gray-500 hover:text-red-500 px-4">
-          Se déconnecter
+        <button type="submit" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl hover:text-red-500 px-4">
+          🚪  Se déconnecter
         </button>
       </form>
     </div>
