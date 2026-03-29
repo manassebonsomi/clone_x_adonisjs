@@ -3,7 +3,6 @@
 
     <header class="sticky top-0 bg-black/80 backdrop-blur-md p-4 border-b border-gray-800 z-10">
       <h1 class="text-xl font-bold">Accueil</h1>
-      <a href="{{ route('profile.show', [auth.user.id]) }}" class="sm:hidden text-2xl">👤</a>
     </header>
 
     <div class="p-4 border-b border-gray-800">
@@ -89,7 +88,21 @@
               <span>🔄</span>
               <span>{{ item.actor_id === auth.user.id ? 'Vous avez retweeté' : item.actor_name + ' a retweeté' }}</span>
               <span>·</span>
-              <span class="font-normal">{{ item.activity_at }}</span>
+              <span class="font-normal">
+                {{
+                  new Date(item.activity_at).toLocaleDateString('fr-FR', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                  })
+                }} à {{
+                  new Date(item.activity_at ).toLocaleTimeString('fr-FR', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  }).replace(':', 'h')
+                }}
+              </span>
+
             </div>
 
           @if(auth.user && auth.user.id === item.actor_id)
@@ -146,8 +159,7 @@
                   </a>
                   <span class="text-gray-500 truncate max-w-[80px] sm:max-w-none">@ {{ tweet.user.pseudo }}</span>
                   <span class="text-gray-500 hidden xs:inline">·</span>
-                  <!-- <span class="text-gray-500 text-sm">{{ isRetweet ? 'Il y a un instant' : tweet.datePublication }}</span> -->
-                  <span class="text-gray-500 text-xs sm:text-sm">{{ tweet.datePublication }}</span>
+                  <span class="text-gray-500 text-xs sm:text-sm">{{ tweet.datePublication.setLocale('fr').toFormat("d MMMM yyyy 'à' HH'h'mm") }}</span>
                 </div>
 
                 @if(!isRetweet && auth.user && auth.user.id === tweet.idUser)

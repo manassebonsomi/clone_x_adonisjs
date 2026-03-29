@@ -218,7 +218,7 @@
                       <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
                       <span class="text-gray-500 text-sm">{{ '@' + tweet.user.pseudo }}</span>
                       <span class="text-gray-500">·</span>
-                      <span class="text-gray-500 text-sm">{{ tweet.datePublication || 'Récemment' }}</span>
+                      <span class="text-gray-500 text-sm">{{ tweet.datePublication.setLocale('fr').toFormat("d MMMM yyyy 'à' HH'h'mm") || 'Récemment' }}</span>
                     </div>
                     @if(!isRetweet && auth.user && auth.user.id === tweet.userId)
                       <div class="flex space-x-2 text-xs">

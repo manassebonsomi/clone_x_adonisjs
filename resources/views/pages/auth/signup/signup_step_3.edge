@@ -26,9 +26,9 @@
       <div>
         <label class="block text-sm text-gray-400">Mot de passe</label>
         <input type="password" name="password" class="mt-1 w-full px-4 py-3 bg-transparent border {{ flashMessages.has('errors.password') ? 'border-red-500' : 'border-gray-700' }} rounded-md text-white outline-none focus:border-blue-500">
-        @if(flashMessages.has('error.password'))
+        @if(flashMessages.has('error'))
               <div class="" style="color: red;">
-                {{ flashMessages.get('error.password') }}
+                {{ flashMessages.get('error') }}
               </div>
             @endif
       </div>

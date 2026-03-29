@@ -170,21 +170,20 @@ export default class NewAccountController {
 
     const step3Schema = vine.compile(
       vine.object({
-       /*
         pseudo: vine.string().trim().minLength(3).maxLength(50).unique({
           table: 'users',
           column: 'pseudo'
-        }), */
+        }),
         password: vine.string().minLength(8)
       })
     )
 
-    let payload: { password: string; }
+    let payload: { password: string; pseudo: string }
 
     try {
       payload = await request.validateUsing(step3Schema)
     } catch (error) {
-      session.flash('error.password', 'Le mot de passe doit contenir au moins 8 caractères.')
+      session.flash('error', 'Une erreur est survenue. Essayer un pseudo correcte et un mot de passe de plus de 8 caractères')
       return response.redirect().back()
       }
 
@@ -192,7 +191,7 @@ export default class NewAccountController {
       const utilisateur = await User.findByOrFail('email', email)
 
       // Mise à jour finale en base de données
-      // utilisateur.pseudo = payload.pseudo
+      utilisateur.pseudo = payload.pseudo
       utilisateur.password = payload.password
       await utilisateur.save()
 
