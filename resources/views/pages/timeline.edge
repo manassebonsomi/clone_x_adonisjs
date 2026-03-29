@@ -15,11 +15,9 @@
               id="tweetContent"
               name="contenu"
               placeholder="Quoi de neuf ?"
-              class="w-full bg-transparent border-none text-xl outline-none resize-none placeholder-gray-600"
+              class="w-full bg-transparent border-none text-xl outline-none resize-none placeholder-gray-600 text-white"
               rows="3"
-            >
-            {{ old('contenu') || '' }}
-          </textarea>
+            >{{ old('contenu') || '' }}</textarea>
           <div id="grokStatus" class="hidden text-xs text-blue-400 animate-pulse mb-2">
             ✨ Grok analyse et génère...
           </div>

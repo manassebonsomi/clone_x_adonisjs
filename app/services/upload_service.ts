@@ -1,4 +1,3 @@
-// app/services/upload_service.ts
 import app from '@adonisjs/core/services/app'
 import { MultipartFile } from '@adonisjs/core/bodyparser'
 import { randomUUID } from 'node:crypto'
