@@ -99,6 +99,10 @@ export default class SessionController {
 
       const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
 
+      utilisateur.twoFactorCode = otpCode
+      utilisateur.twoFactorExpiresAt = DateTime.now().plus({ minutes: 10 })
+      await utilisateur.save()
+
       // Envoi du mail via Mailtrap
 
       await mail.send((message) => {
@@ -114,9 +118,12 @@ export default class SessionController {
         })
 
 
+        /*
         utilisateur.twoFactorCode = otpCode
         utilisateur.twoFactorExpiresAt = DateTime.now().plus({ minutes: 10 })
         await utilisateur.save()
+        */
+
 
       // Authentification et nettoyage de session
       /*
