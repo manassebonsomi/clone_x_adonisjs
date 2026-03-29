@@ -34,11 +34,12 @@ const mailConfig = defineConfig({
     smtp: transports.smtp({
       host: env.get('SMTP_HOST'),
       port: env.get('SMTP_PORT'),
-      secure: false,
-			/**
-       * Uncomment the auth block if your SMTP
-       * server needs authentication
-       */
+      secure: true,
+
+      tls: {
+        rejectUnauthorized: false
+      },
+
        auth: {
         type: 'login',
         user: env.get('SMTP_USERNAME'),
