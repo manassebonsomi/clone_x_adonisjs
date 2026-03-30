@@ -53,9 +53,10 @@ Pour tester rapidement l'application sans créer de compte, utilisez les identif
 * **Mot de passe commun :** password123
 
 ### Email	--- Pseudo
-* kentngala@mail.com	--- @kent
 * sacre@kadea.co	-- @sacre
 * bmmprod@mail.com	--- @prod
+* test@example.com --- john_doe
+* jane@example.com --- jane_private
 
 ## Application en ligne
 

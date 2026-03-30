@@ -37,7 +37,7 @@
             <span class="font-bold hover:underline">{{ tweet.user.name }}</span>
             <span class="text-gray-500">@ {{ tweet.user.pseudo }}</span>
             <span class="text-gray-500">·</span>
-            <span class="text-gray-500 text-sm">{{ tweet.$attributes.datePublication }}</span>
+            <span class="text-gray-500 text-sm">{{ tweet.$attributes.datePublication.setLocale('fr').toFormat("d MMMM yyyy 'à' HH'h'mm") }}</span>
           </div>
 
           <p class="mt-1 text-white leading-5">
@@ -172,7 +172,7 @@
                   <span class="font-bold hover:underline">{{ commentaire.user.name }}</span>
                   <span class="text-gray-500">@ {{ commentaire.user.pseudo }}</span>
                   <span class="text-gray-500">·</span>
-                  <span class="text-gray-500 text-sm">{{ commentaire.dateCommentaire }}</span>
+                  <span class="text-gray-500 text-sm">{{ commentaire.dateCommentaire.setLocale('fr').toFormat("d MMMM yyyy 'à' HH'h'mm") }}</span>
                 </div>
                 <p class="mt-1 text-white leading-5">
                   {{ commentaire.contenu }}

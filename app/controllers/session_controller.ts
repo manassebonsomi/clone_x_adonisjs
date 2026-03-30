@@ -60,7 +60,7 @@ export default class SessionController {
     return view.render('pages/auth/login/login_step_2', { identifiant })
   }
 
-  async processStep2({ request, session, response }: HttpContext) {
+  async processStep2({ request, session, response, auth }: HttpContext) {
     // Sécurité au cas où l'utilisateur accède directement à la route post
     if (!session.has('login_identifiant')) {
       return response.redirect('/login/s1')
@@ -103,7 +103,7 @@ export default class SessionController {
       utilisateur.twoFactorExpiresAt = DateTime.now().plus({ minutes: 10 })
       await utilisateur.save()
 
-      // Envoi du mail via Mailtrap
+      // Envoi du mail via Mailtrap    :    // Code à remettre si Gmail est fonctionnel en ligne
 
       /*
       await mail.send((message) => {
@@ -121,7 +121,12 @@ export default class SessionController {
 
       session.put('login', utilisateur.email)
       session.put('login_code', otpCode)
-      return response.redirect('/login/s3')
+
+
+      await auth.use('web').login(utilisateur)  // Code à supprimer si Gmail est fonctionnel en ligne
+      return response.redirect('/home')  // Code à supprimer si Gmail est fonctionnel en ligne
+
+      // return response.redirect('/login/s3')  // Code à remettre si Gmail est fonctionnel en ligne
 
     } catch (error) {
       session.flash('error', 'Une erreur inattendue est survenue.')

@@ -111,7 +111,8 @@ export default class NewAccountController {
     await mail.send(new VerifyEmailNotification(info))
     */
 
-    return response.redirect('/signup/s2')
+    // return response.redirect('/signup/s1')  // Code à remettre si Gmail est fonctionnel en ligne
+    return response.redirect('/signup/s3') // Code à supprimer si Gmail est fonctionnel en ligne
   }
 
   async showStep2({ view, session, response }: HttpContext) {
@@ -193,6 +194,10 @@ export default class NewAccountController {
       // Mise à jour finale en base de données
       utilisateur.pseudo = payload.pseudo
       utilisateur.password = payload.password
+
+
+      utilisateur.is_verified = true // Code à supprimer si Gmail est fonctionnel en ligne
+
       await utilisateur.save()
 
       // Nettoyage
