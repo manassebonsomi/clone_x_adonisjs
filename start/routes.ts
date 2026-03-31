@@ -6,6 +6,7 @@ import BlocksController from '#controllers/blocks_controller'
 import HashtagsController from '#controllers/hashtags_controller'
 import FollowRequestsController from '#controllers/follow_requests_controller'
 import GrokController from '#controllers/groks_controller'
+import GoogleAuthController from '#controllers/google_auths_controller'
 
 router.on('/').render('pages/home').as('home')
 
@@ -24,6 +25,9 @@ router
     router.post('login/e2', [controllers.Session, 'processStep2'])
     router.get('login/s3', [controllers.Session, 'showStep3'])
     router.post('login/e3', [controllers.Session, 'processStep3'])
+
+    router.get('/google/redirect', [GoogleAuthController, 'redirect']).as('google.redirect')  
+    router.get('/google/callback', [GoogleAuthController, 'callback'])
   }).use(middleware.guest())
 
   router.group(() => {

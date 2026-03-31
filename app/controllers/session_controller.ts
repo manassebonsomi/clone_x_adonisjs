@@ -13,7 +13,7 @@ export default class SessionController {
   }
 
   async processStep1({ request, session, response }: HttpContext) {
-    // 1. Validateur simple pour s'assurer que le champ n'est pas vide
+    // Validateur simple pour s'assurer que le champ n'est pas vide
     const step1Schema = vine.compile(
       vine.object({
         email: vine.string().trim().email().normalizeEmail()
@@ -104,7 +104,6 @@ export default class SessionController {
       await utilisateur.save()
 
       // Envoi du mail via Mailtrap    :    // Code à remettre si Gmail est fonctionnel en ligne
-
       /*
       await mail.send((message) => {
           message
@@ -123,10 +122,10 @@ export default class SessionController {
       session.put('login_code', otpCode)
 
 
-      await auth.use('web').login(utilisateur)  // Code à supprimer si Gmail est fonctionnel en ligne
-      return response.redirect('/home')  // Code à supprimer si Gmail est fonctionnel en ligne
+    await auth.use('web').login(utilisateur)  // Code à supprimer si Gmail est fonctionnel en ligne
+    return response.redirect('/home')  // Code à supprimer si Gmail est fonctionnel en ligne
 
-      // return response.redirect('/login/s3')  // Code à remettre si Gmail est fonctionnel en ligne
+   // return response.redirect('/login/s3')  // Code à remettre si Gmail est fonctionnel en ligne
 
     } catch (error) {
       session.flash('error', 'Une erreur inattendue est survenue.')
@@ -166,12 +165,6 @@ export default class SessionController {
     const utilisateur = await User.query()
         .where('email', info)
         .firstOrFail()
-
-
-    /* if (code !== payload.code) {
-      session.flash('errors.code', 'Le code de vérification est incorrect.')
-      return response.redirect().back()
-    } */
 
     // Vérification de la validité du code
     const isCodeValid = utilisateur.twoFactorCode === payload.code

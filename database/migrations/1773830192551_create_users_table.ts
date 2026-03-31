@@ -20,6 +20,7 @@ export default class extends BaseSchema {
       table.timestamp('token_verification_expires_at').nullable()
       table.string('two_factor_code').nullable()
       table.dateTime('two_factor_expires_at').nullable()
+      table.string('google_id').nullable().unique()
       table.timestamp('created_at').notNullable().defaultTo(this.now())
       table.timestamp('updated_at').nullable().defaultTo(this.now())
     })

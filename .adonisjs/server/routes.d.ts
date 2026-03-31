@@ -17,6 +17,8 @@ export type ScannedRoutes = {
     'session.process_step_2': { paramsTuple?: []; params?: {} }
     'session.show_step_3': { paramsTuple?: []; params?: {} }
     'session.process_step_3': { paramsTuple?: []; params?: {} }
+    'google.redirect': { paramsTuple?: []; params?: {} }
+    'google_auth.callback': { paramsTuple?: []; params?: {} }
     'password.reset.step1': { paramsTuple?: []; params?: {} }
     'forgot_passwords.process_step_1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
@@ -65,6 +67,8 @@ export type ScannedRoutes = {
     'session.show_step_1': { paramsTuple?: []; params?: {} }
     'session.show_step_2': { paramsTuple?: []; params?: {} }
     'session.show_step_3': { paramsTuple?: []; params?: {} }
+    'google.redirect': { paramsTuple?: []; params?: {} }
+    'google_auth.callback': { paramsTuple?: []; params?: {} }
     'password.reset.step1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }
@@ -91,6 +95,8 @@ export type ScannedRoutes = {
     'session.show_step_1': { paramsTuple?: []; params?: {} }
     'session.show_step_2': { paramsTuple?: []; params?: {} }
     'session.show_step_3': { paramsTuple?: []; params?: {} }
+    'google.redirect': { paramsTuple?: []; params?: {} }
+    'google_auth.callback': { paramsTuple?: []; params?: {} }
     'password.reset.step1': { paramsTuple?: []; params?: {} }
     'password.reset.step2': { paramsTuple?: []; params?: {} }
     'password.reset.step3': { paramsTuple?: []; params?: {} }

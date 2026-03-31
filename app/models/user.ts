@@ -64,6 +64,10 @@ export default class User extends compose(BaseModel, AuthFinder) {
   @column()
   declare isPrivate: boolean
 
+  @column()
+  declare googleId: string
+
+
   /*
   @column.dateTime({ autoCreate: true, columnName: 'date_creation' })
   declare dateCreation: DateTime */

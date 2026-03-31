@@ -31,13 +31,6 @@ function mapErrors(errors: ValidationErrorItem[]) {
 
 export default class NewAccountController {
 
-  /*
-  public async accueil({ view, auth }: HttpContext) {
-    const user = auth.user!
-    await user
-    return view.render('pages/home')
-  } */
-
   async showStep1({ view }: HttpContext) {
     return view.render('pages/auth/signup/signup_step_1')
   }
@@ -70,30 +63,9 @@ export default class NewAccountController {
       )
      }
 
-    /*
-    const existingUser = await User.findBy('email', payload.email)
-
-      if (existingUser) {
-        const message = 'Cet email est deja utilisé'
-        return response.status(422).send(
-        await view.render('pages/auth/signup/signup_step_1', {
-          errors: [{ field: 'email', message }],
-          errorMap: { email: message },
-          values: request.only(['fullname', 'email']),
-        })
-      )
-      }
-      */
-
     // Génération d'un code OTP numérique à 6 chiffres
     const otpCode = Math.floor(100000 + Math.random() * 900000).toString()
 
-    /*
-    const utilisateur = await User.firstOrNew({ email: payload.email })
-    utilisateur.name = payload.fullname
-    utilisateur.token_verification = otpCode
-    await utilisateur.save()
-      */
     const utilisateur = await User.updateOrCreate(
       { email: payload.email },
       {
@@ -106,12 +78,12 @@ export default class NewAccountController {
     // Stockage en session
     session.put('register_email', utilisateur.email)
 
-    /*
-    const info = { email: payload.email, name: payload.fullname, code: otpCode }
-    await mail.send(new VerifyEmailNotification(info))
-    */
+    
+   // const info = { email: payload.email, name: payload.fullname, code: otpCode } // Code à remettre si Gmail est fonctionnel en ligne
+    // await mail.send(new VerifyEmailNotification(info)) // Code à remettre si Gmail est fonctionnel en ligne
+    
 
-    // return response.redirect('/signup/s1')  // Code à remettre si Gmail est fonctionnel en ligne
+    // return response.redirect('/signup/s2')  // Code à remettre si Gmail est fonctionnel en ligne
     return response.redirect('/signup/s3') // Code à supprimer si Gmail est fonctionnel en ligne
   }
 
