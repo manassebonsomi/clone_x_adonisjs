@@ -1,6 +1,6 @@
 # 🚀 NovaTech - Le Réseau Social Nouvelle Génération
 
-NovaTech est une application de micro-blogging inspirée par X (Twitter), conçue pour offrir une expérience utilisateur fluide, moderne et sécurisée. Le projet est bâti sur une architecture robuste utilisant **AdonisJS** pour le backend et **Tailwind CSS** pour une interface ultra-responsive.
+NovaTech est une application inspirée par X (Twitter), conçue pour offrir une expérience utilisateur fluide, moderne et sécurisée. Le projet est bâti sur une architecture robuste utilisant **AdonisJS** pour le backend et **Tailwind CSS** pour une interface ultra-responsive.
 
 ---
 
