@@ -8,7 +8,7 @@ import FollowRequestsController from '#controllers/follow_requests_controller'
 import GrokController from '#controllers/groks_controller'
 import GoogleAuthController from '#controllers/google_auths_controller'
 
-router.on('/').render('pages/home').as('home')
+router.on('/').render('pages/home').as('home').use(middleware.guest())
 
 router
   .group(() => {
