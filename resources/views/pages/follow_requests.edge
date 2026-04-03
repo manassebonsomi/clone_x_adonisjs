@@ -23,7 +23,6 @@
         @each(request in requests)
           <div class="p-4 flex items-center justify-between hover:bg-gray-900/30 transition">
 
-            {{-- Infos de l utilisateur qui demande --}}
             <div class="flex items-center space-x-3">
               <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white overflow-hidden">
                 @if(request.follower.avatarUrl)
@@ -38,9 +37,7 @@
               </div>
             </div>
 
-            {{-- Actions : Accepter / Refuser --}}
             <div class="flex space-x-2">
-              {{-- Bouton Accepter --}}
               <form action="{{ route('follow_requests.accept', { id: request.id }) }}" method="POST">
                 {{ csrfField() }}
                 <button type="submit" class="bg-white text-black px-4 py-1.5 rounded-full font-bold text-sm hover:bg-gray-200 transition">
@@ -48,7 +45,6 @@
                 </button>
               </form>
 
-              {{-- Bouton Refuser --}}
               <form action="{{ route('follow_requests.reject', { id: request.id }) }}" method="POST">
                 {{ csrfField() }}
                 <button type="submit" class="border border-gray-600 text-white px-4 py-1.5 rounded-full font-bold text-sm hover:bg-red-900/20 hover:text-red-500 hover:border-red-500 transition">
@@ -59,7 +55,6 @@
 
           </div>
         @else
-          {{-- État vide --}}
           <div class="flex flex-col items-center justify-center p-20 text-center">
             <span class="text-5xl mb-4">📩</span>
             <h2 class="text-2xl font-bold">Aucune demande</h2>

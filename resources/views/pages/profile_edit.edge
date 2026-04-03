@@ -12,9 +12,7 @@
       {{ csrfField() }}
 
 
-      {{-- Section Avatar --}}
   <div class="flex items-center space-x-6 pb-6 border-b border-gray-800">
-    {{-- Prévisualisation de l avatar actuel ou initiale --}}
     @if(user.avatarUrl)
       <img src="/uploads/avatars/{{ user.avatarUrl }}" alt="Avatar" class="w-24 h-24 rounded-full object-cover border-4 border-gray-800">
     @else
@@ -23,7 +21,6 @@
       </div>
     @end
 
-    {{-- Champ File --}}
     <div>
       <label class="block text-gray-500 text-sm mb-1">Photo de profil</label>
       <input type="file" name="avatar" accept="image/png, image/jpeg, image/webp"
@@ -36,14 +33,12 @@
     </div>
   </div>
 
-      {{-- Nom complet --}}
       <div>
         <label class="block text-gray-500 text-sm mb-1">Nom complet</label>
         <input type="text" name="name" value="{{ old('name') || user.name }}"
                class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
       </div>
 
-      {{-- Pseudo --}}
       <div>
         <label class="block text-gray-500 text-sm mb-1">Nom d'utilisateur (@)</label>
         <input type="text" name="pseudo" value="{{ old('pseudo') || user.pseudo }}"
@@ -56,14 +51,12 @@
                class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">
       </div>
 
-      {{-- Bio --}}
       <div>
         <label class="block text-gray-500 text-sm mb-1">Bio</label>
         <textarea name="bio" rows="3"
                   class="w-full bg-black border border-gray-800 rounded px-3 py-2 focus:border-blue-500 outline-none">{{ old('bio') || user.bio || '' }}</textarea>
       </div>
 
-      {{-- Adresse --}}
       <div>
         <label class="block text-gray-500 text-sm mb-1">Localisation</label>
         <input type="text" name="address" value="{{ old('address') || user.address || '' }}"
@@ -72,7 +65,6 @@
 
       <hr class="border-gray-800">
 
-      {{-- Section Sécurité --}}
       <h3 class="text-blue-500 font-bold uppercase text-xs tracking-widest">Changer le mot de passe</h3>
 
       <div class="grid grid-cols-2 gap-4">

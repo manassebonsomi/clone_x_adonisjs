@@ -60,9 +60,17 @@
     @end
 
     <div class="flex space-x-3">
-      <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
-        {{ tweet.user.name ? tweet.user.name.charAt(0).toUpperCase() : 'U' }}
-      </div>
+      <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-500 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-white">
+        @if(tweet.user.avatarUrl)
+          <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}"
+               alt="Avatar de {{ tweet.user.name }}"
+               class="w-10 h-10 rounded-full object-cover">
+        @else
+          <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
+            {{ tweet.user.name.charAt(0).toUpperCase() }}
+          </div>
+        @end
+    </div>
 
       <div class="flex-grow">
         <div class="flex items-center space-x-1">

@@ -11,12 +11,10 @@
     </div>
   </header>
 
-  {{-- Liste des utilisateurs bloqués --}}
   <div class="divide-y divide-gray-800">
     @each(blockedUser in blockedUsers)
       <div class="p-4 flex items-center justify-between hover:bg-gray-900/50 transition">
 
-        {{-- Infos de l utilisateur --}}
         <div class="flex items-center space-x-3">
           <div class="w-12 h-12 flex-shrink-0">
             @if(blockedUser.avatarUrl)
@@ -34,7 +32,6 @@
           </div>
         </div>
 
-        {{-- Bouton de déblocage --}}
         <form action="{{ route('users.block', [blockedUser.id]) }}" method="POST">
           {{ csrfField() }}
           <button type="submit" class="bg-transparent border border-gray-500 text-white px-4 py-1.5 rounded-full font-bold text-sm hover:bg-gray-800 hover:text-red-500 hover:border-red-500 transition">
@@ -44,7 +41,6 @@
 
       </div>
     @else
-      {{-- État vide --}}
       <div class="p-10 text-center text-gray-500 mt-10">
         <div class="text-4xl mb-4">🛡️</div>
         <h2 class="text-xl font-bold text-white mb-2">Vous n'avez bloqué personne</h2>

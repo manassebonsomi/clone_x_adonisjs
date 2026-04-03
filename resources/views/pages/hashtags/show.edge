@@ -9,13 +9,11 @@
         </div>
       </div>
 
-      {{-- Flux des tweets --}}
       <div class="divide-y divide-gray-800">
         @each(tweet in tweets)
           <div class="p-4 hover:bg-gray-900/50 transition">
             <div class="flex space-x-3">
 
-              {{-- Avatar --}}
               <div class="w-10 h-10 flex-shrink-0">
                 @if(tweet.user.avatarUrl)
                   <img src="/uploads/avatars/{{ tweet.user.avatarUrl }}" class="w-10 h-10 rounded-full object-cover">
@@ -34,7 +32,6 @@
                   <span class="text-gray-500 text-sm">{{ tweet.datePublication }}</span>
                 </div>
 
-                {{-- Contenu du tweet avec hashtags cliquables --}}
                 <p class="mt-1 text-white leading-5">
                   {{{
                     tweet.contenu.replace(
@@ -44,7 +41,6 @@
                   }}}
                 </p>
 
-                {{-- Affichage des images si présentes --}}
                 @if(tweet.medias && tweet.medias.length > 0)
                   <div class="mt-3 grid gap-2 {{ tweet.medias.length > 1 ? 'grid-cols-2' : 'grid-cols-1' }}">
                     @each(media in tweet.medias)
@@ -55,7 +51,6 @@
                   </div>
                 @end
 
-                {{-- Actions --}}
                 <div class="flex justify-between mt-3 max-w-md text-gray-500">
                   {{-- Commentaires --}}
                   <a href="/tweets/{{ tweet.id }}/comments" class="hover:text-blue-400 flex items-center space-x-2">
@@ -63,7 +58,6 @@
                     <span class="text-sm">{{ tweet.$extras.commentaires_count || 0 }}</span>
                   </a>
 
-                  {{-- Retweets (Toggle) --}}
                   @let(hasRT = tweet.utilisateursRetweets && tweet.utilisateursRetweets.length > 0)
                   <form action="/tweets/{{ tweet.id }}" method="POST">
                     {{ csrfField() }}
@@ -73,7 +67,6 @@
                     </button>
                   </form>
 
-                  {{-- Likes (Toggle) --}}
                   @let(hasLiked = tweet.utilisateursLikes && tweet.utilisateursLikes.length > 0)
                   <form action="/tweets/{{ tweet.id }}/like" method="POST">
                     {{ csrfField() }}
