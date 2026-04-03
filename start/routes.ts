@@ -26,7 +26,7 @@ router
     router.get('login/s3', [controllers.Session, 'showStep3'])
     router.post('login/e3', [controllers.Session, 'processStep3'])
 
-    router.get('/google/redirect', [GoogleAuthController, 'redirect']).as('google.redirect')  
+    router.get('/google/redirect', [GoogleAuthController, 'redirect']).as('google.redirect')
     router.get('/google/callback', [GoogleAuthController, 'callback'])
   }).use(middleware.guest())
 

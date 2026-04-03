@@ -2,7 +2,6 @@ import User from '#models/user'
 import type { HttpContext } from '@adonisjs/core/http'
 import vine from '@vinejs/vine'
 import hash from '@adonisjs/core/services/hash'
-// import mail from '@adonisjs/mail/services/main'
 import { DateTime } from 'luxon'
 
 
@@ -103,29 +102,12 @@ export default class SessionController {
       utilisateur.twoFactorExpiresAt = DateTime.now().plus({ minutes: 10 })
       await utilisateur.save()
 
-      // Envoi du mail via Mailtrap    :    // Code à remettre si Gmail est fonctionnel en ligne
-      /*
-      await mail.send((message) => {
-          message
-            .to(utilisateur.email)
-            .from('manassebonsomi.bmm@gmail.com')
-            .subject('Votre code de sécurité NovaTech')
-            .html(`
-              <h1>Salut ${utilisateur.name}</h1>
-              <p>Ce code expire dans 10 minutes</p>
-              <p>Voici votre code OTP pour la confirmation de votre connexion au compte : ${otpCode}</p>
-              `)
-        })
-        */
-
       session.put('login', utilisateur.email)
       session.put('login_code', otpCode)
 
 
-    await auth.use('web').login(utilisateur)  // Code à supprimer si Gmail est fonctionnel en ligne
-    return response.redirect('/home')  // Code à supprimer si Gmail est fonctionnel en ligne
-
-   // return response.redirect('/login/s3')  // Code à remettre si Gmail est fonctionnel en ligne
+    await auth.use('web').login(utilisateur)
+    return response.redirect('/home')
 
     } catch (error) {
       session.flash('error', 'Une erreur inattendue est survenue.')

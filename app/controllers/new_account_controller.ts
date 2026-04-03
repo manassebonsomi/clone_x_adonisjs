@@ -2,8 +2,6 @@ import User from '#models/user'
 import type { HttpContext } from '@adonisjs/core/http'
 import { DateTime } from 'luxon'
 import vine from '@vinejs/vine'
-// import mail from '@adonisjs/mail/services/main'
-// import VerifyEmailNotification from '#mails/verify_email_notification'
 
 type ValidationErrorItem = {
   field: string
@@ -77,14 +75,7 @@ export default class NewAccountController {
 
     // Stockage en session
     session.put('register_email', utilisateur.email)
-
-    
-   // const info = { email: payload.email, name: payload.fullname, code: otpCode } // Code à remettre si Gmail est fonctionnel en ligne
-    // await mail.send(new VerifyEmailNotification(info)) // Code à remettre si Gmail est fonctionnel en ligne
-    
-
-    // return response.redirect('/signup/s2')  // Code à remettre si Gmail est fonctionnel en ligne
-    return response.redirect('/signup/s3') // Code à supprimer si Gmail est fonctionnel en ligne
+    return response.redirect('/signup/s3')
   }
 
   async showStep2({ view, session, response }: HttpContext) {
@@ -166,9 +157,7 @@ export default class NewAccountController {
       // Mise à jour finale en base de données
       utilisateur.pseudo = payload.pseudo
       utilisateur.password = payload.password
-
-
-      utilisateur.is_verified = true // Code à supprimer si Gmail est fonctionnel en ligne
+      utilisateur.is_verified = true
 
       await utilisateur.save()
 
