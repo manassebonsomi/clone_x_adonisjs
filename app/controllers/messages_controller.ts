@@ -45,7 +45,7 @@ export default class MessagesController {
   }
 
   // Envoyer un message
-  async store({ request, params, auth, response }: HttpContext) {
+  async store({ request, params, auth, response, session }: HttpContext) {
     const contenu = request.input('contenu')
     if (!contenu) return response.redirect().back()
 
@@ -55,8 +55,7 @@ export default class MessagesController {
       contenu
     })
 
-    console.log("Message envoyé")
-
+    session.flash('success', 'Message envoyé.')
     return response.redirect().back()
   }
 }

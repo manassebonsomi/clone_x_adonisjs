@@ -3,7 +3,7 @@
 @component("layouts/app", { title: `${ pageTitle }` })
 @slot('main')
 
-<div class="max-w-2xl mx-auto border-x border-gray-800 h-screen flex flex-col bg-black">
+<div class="max-w-2xl mx-auto border-x border-gray-800 h-[100dvh] flex flex-col bg-black">
 
   <div class="p-4 border-b border-gray-800 flex items-center gap-4 bg-black/80 backdrop-blur-md sticky top-0 z-10">
     <a href="{{ route('messages.index') }}" class="text-white">←</a>
@@ -33,22 +33,25 @@
     @endeach
   </div>
 
-  <div class="p-4 border-t border-gray-800">
+  <div class="sticky bottom-0 bg-black p-4 border-t border-gray-800 z-20 w-full">
     <form action="{{ route('messages.store', [otherUser.id]) }}" method="POST" class="flex items-center gap-2">
       {{ csrfField() }}
       <input
         type="text"
         name="contenu"
         placeholder="Écrivez un message..."
-        class="flex-grow bg-gray-900 border-none rounded-full px-4 py-2 text-white outline-none focus:ring-1 focus:ring-blue-500"
+        class="flex-grow bg-gray-900 border-none rounded-full px-4 py-3 text-white outline-none focus:ring-1 focus:ring-blue-500"
         required
         autocomplete="off"
       >
-      <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-full font-bold hover:bg-blue-600 transition">
-        Envoyer
+      <button type="submit" class="bg-blue-500 text-white px-4 py-3 rounded-full font-bold hover:bg-blue-600 transition flex items-center justify-center">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"></path>
+        </svg>
       </button>
     </form>
   </div>
+
 </div>
 
 <script>
