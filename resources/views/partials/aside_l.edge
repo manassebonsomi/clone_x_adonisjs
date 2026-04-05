@@ -7,7 +7,7 @@
     <a href="/home" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl font-bold">
       <span>🏠 Accueil</span>
     </a>
-    <a href="{{ route('search.index') }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
+    <a href="{{ route('search.show') }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
       <span>🔍 Explorer</span>
     </a>
     <a href="{{ route('profile.show', [auth.user.id]) }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
@@ -18,6 +18,9 @@
     </a>
     <a href="{{ route('follow_requests.index') }}" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
       <span>🔔 Démande</span>
+    </a>
+    <a href="/messages" class="flex items-center space-x-4 p-3 hover:bg-gray-900 rounded-full text-xl">
+      <span>✉️ Messages</span>
     </a>
     <div class="mb-4">
       <div class="flex items-center justify-between p-3 hover:bg-gray-900 rounded-full cursor-pointer transition">

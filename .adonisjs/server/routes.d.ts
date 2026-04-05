@@ -47,6 +47,7 @@ export type ScannedRoutes = {
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
     'profile.update': { paramsTuple?: []; params?: {} }
     'profile.togglePrivacy': { paramsTuple?: []; params?: {} }
+    'search.show': { paramsTuple?: []; params?: {} }
     'search.index': { paramsTuple?: []; params?: {} }
     'follow_requests.index': { paramsTuple?: []; params?: {} }
     'follow_requests.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
@@ -54,6 +55,9 @@ export type ScannedRoutes = {
     'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
+    'messages.index': { paramsTuple?: []; params?: {} }
+    'messages.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'messages.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
     'groks.generate': { paramsTuple?: []; params?: {} }
     'groks.hashtags': { paramsTuple?: []; params?: {} }
@@ -81,10 +85,13 @@ export type ScannedRoutes = {
     'users.following': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
+    'search.show': { paramsTuple?: []; params?: {} }
     'search.index': { paramsTuple?: []; params?: {} }
     'follow_requests.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
+    'messages.index': { paramsTuple?: []; params?: {} }
+    'messages.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'groks.analyze': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
@@ -109,10 +116,13 @@ export type ScannedRoutes = {
     'users.following': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'profile.edit': { paramsTuple?: []; params?: {} }
     'profile.show': { paramsTuple?: [ParamValue?]; params?: {'id'?: ParamValue} }
+    'search.show': { paramsTuple?: []; params?: {} }
     'search.index': { paramsTuple?: []; params?: {} }
     'follow_requests.index': { paramsTuple?: []; params?: {} }
     'blocks.index': { paramsTuple?: []; params?: {} }
     'hashtags.show': { paramsTuple: [ParamValue]; params: {'name': ParamValue} }
+    'messages.index': { paramsTuple?: []; params?: {} }
+    'messages.show': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'groks.analyze': { paramsTuple?: []; params?: {} }
   }
   POST: {
@@ -135,6 +145,7 @@ export type ScannedRoutes = {
     'follow_requests.accept': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'follow_requests.reject': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'users.block': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
+    'messages.store': { paramsTuple: [ParamValue]; params: {'id': ParamValue} }
     'session.logout': { paramsTuple?: []; params?: {} }
     'groks.generate': { paramsTuple?: []; params?: {} }
     'groks.hashtags': { paramsTuple?: []; params?: {} }

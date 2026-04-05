@@ -1,0 +1,25 @@
+@component("layouts/app", { title: "Rechercher..." })
+@slot('main')
+
+<div class="w-full border-b border-gray-800 pt-6 pb-6 flex justify-center">
+
+  <div class="relative w-full max-w-xl px-4 mb-4">
+    <form action="{{ route('search.index') }}" method="GET">
+
+      <div class="absolute inset-y-0 left-4 pl-3 flex items-center pointer-events-none">
+        <span class="text-gray-500">🔍</span>
+      </div>
+
+      <input
+        type="text"
+        name="q"
+        placeholder="Chercher sur NovaTech"
+        class="block w-full bg-gray-900 border-none rounded-full py-2.5 pl-12 pr-3 text-sm placeholder-gray-500 focus:ring-2 focus:ring-blue-500 text-white outline-none transition"
+      >
+    </form>
+  </div>
+
+</div>
+
+@endslot
+@end

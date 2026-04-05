@@ -1,0 +1,39 @@
+@component("layouts/app", { title: `Messages` })
+@slot('main')
+
+<div class="max-w-2xl mx-auto border-x border-gray-800 min-h-screen bg-black text-white">
+  <div class="p-4 border-b border-gray-800 flex justify-between items-center">
+    <h1 class="text-xl font-bold">✉️ Messages</h1>
+  </div>
+
+  @each(contact in contacts)
+    <a href="{{ route('messages.show', [contact.id]) }}" class="flex items-center gap-3 p-4 hover:bg-gray-900 transition border-b border-gray-900">
+      <div class="w-12 h-12 bg-gray-700 rounded-full flex-shrink-0 overflow-hidden">
+        @if(contact.avatarUrl)
+          <img src="/uploads/avatars/{{ contact.avatarUrl }}"
+              alt="Avatar de {{ contact.name }}"
+              class="w-12 h-12 rounded-full object-cover">
+        @else
+          <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center font-bold text-white">
+            {{ contact.name.charAt(0).toUpperCase() }}
+          </div>
+        @end
+      </div>
+      <div class="flex-grow">
+        <div class="flex justify-between">
+          <span class="font-bold">{{ contact.name }}</span>
+          <span class="text-gray-500 text-sm">@ {{ contact.pseudo }}</span>
+        </div>
+        <p class="text-gray-500 text-sm truncate italic">Cliquer pour voir la conversation</p>
+      </div>
+    </a>
+  @else
+    <div class="p-10 text-center text-gray-500">
+      <p>Vous n'avez pas encore de messages.</p>
+    </div>
+  @endeach
+</div>
+
+@endslot
+@end
+

@@ -3,6 +3,12 @@ import User from '#models/user'
 import Tweet from '#models/tweet' // Assure-toi d'avoir ce modèle
 
 export default class SearchesController {
+
+  // Liste de toutes les conversations
+  async show({ view }: HttpContext) {
+    return view.render('pages/search')
+  }
+
   async index({ request, view }: HttpContext) {
     const query = request.input('q')
 

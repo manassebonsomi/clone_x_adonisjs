@@ -7,6 +7,7 @@ import HashtagsController from '#controllers/hashtags_controller'
 import FollowRequestsController from '#controllers/follow_requests_controller'
 import GrokController from '#controllers/groks_controller'
 import GoogleAuthController from '#controllers/google_auths_controller'
+import MessagesController from '#controllers/messages_controller'
 
 router.on('/').render('pages/home').as('home').use(middleware.guest())
 
@@ -71,6 +72,7 @@ router
     router.put('/profile/edit', [controllers.Profile, 'update']).as('profile.update')
     router.post('/profile/privacy', [controllers.Profile, 'togglePrivacy']).as('profile.togglePrivacy')
 
+    router.get('/find', [SearchesController, 'show']).as('search.show')
     router.get('/search', [SearchesController, 'index']).as('search.index')
 
     router.get('/follow-requests', [FollowRequestsController, 'index']).as('follow_requests.index')
@@ -81,6 +83,10 @@ router
     router.get('/settings/blocks', [BlocksController, 'index']).as('blocks.index')
 
     router.get('/tags/:name', [HashtagsController, 'show']).as('hashtags.show')
+
+    router.get('/messages', [MessagesController, 'index']).as('messages.index')
+    router.get('/messages/:id', [MessagesController, 'show']).as('messages.show')
+    router.post('/messages/:id', [MessagesController, 'store']).as('messages.store')
 
     router.post('logout', [controllers.Session, 'logout'])
   }).use(middleware.auth())

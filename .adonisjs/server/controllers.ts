@@ -13,6 +13,7 @@ export const controllers = {
   Groks: () => import('#controllers/groks_controller'),
   Hashtags: () => import('#controllers/hashtags_controller'),
   Likes: () => import('#controllers/likes_controller'),
+  Messages: () => import('#controllers/messages_controller'),
   NewAccount: () => import('#controllers/new_account_controller'),
   Profile: () => import('#controllers/profile_controller'),
   Retweets: () => import('#controllers/retweets_controller'),

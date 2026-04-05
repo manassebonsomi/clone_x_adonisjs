@@ -2,7 +2,7 @@
 @slot('main')
 
       <div class="p-3 sm:p-4 border-b border-gray-800 flex items-center space-x-3 sm:space-x-4">
-        <a href="/home" class="hover:bg-gray-900 p-2 rounded-full text-lg sm:text-xl">⬅️</a>
+        <a href="/home" class="hover:bg-gray-900 p-2 rounded-full text-lg sm:text-xl">←</a>
         <div>
           <h1 class="text-lg sm:text-xl font-bold truncate">{{ userProfile.name }}</h1>
           <p class="text-gray-500 text-xs sm:text-sm">{{ userProfile.$extras.tweets_count || 0 }} posts</p>
@@ -81,6 +81,12 @@
                 Bloquer
               </button>
             </form>
+            <a href="{{ route('messages.show', [userProfile.id]) }}"
+                  class="border border-gray-500 text-white px-4 py-2 rounded-full font-bold hover:bg-gray-900 transition flex items-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+              </a>
           @end
         @end
       </div>
