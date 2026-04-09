@@ -5,8 +5,7 @@ export default class GrokService {
 private apiUrl = 'https://api.groq.com/openai/v1/chat/completions' // env.get('GROQ_API_URL')
 private apiKey = env.get('GROQ_API_KEY')
 
-// Expected response shape from Groq/OpenAI-compatible chat completions.
-// We validate at runtime because `response.json()` is typed as `unknown`.
+
 private isChatCompletionResponse(
   data: unknown
 ): data is { choices: Array<{ message: { content: string } }> } {

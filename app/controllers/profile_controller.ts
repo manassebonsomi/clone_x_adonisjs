@@ -51,12 +51,12 @@ export default class ProfileController {
       }
     }
 
-    // 2. Définir si on peut voir le contenu
+    // Définir si on peut voir le contenu
     const canSeeContent = isOwner || !userProfile.isPrivate || isFollowing
 
     let feed: any[] = []
 
-    // 3. Exécuter la requête SQL UNIQUEMENT si autorisé et non bloqué
+    // Exécuter la requête SQL UNIQUEMENT si autorisé et non bloqué
     if (canSeeContent && !isBlockedByMe) {
       const result = await db.rawQuery(`
         SELECT

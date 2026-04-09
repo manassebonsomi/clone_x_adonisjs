@@ -38,7 +38,7 @@ export default class BlocksController {
       // Bloquer
       await currentUser.related('blockedUsers').attach([targetUser.id])
 
-      // Sécurité : Supprimer les follows mutuels
+      // Sécurité : Supprimer les follows mutuellements
       await currentUser.related('abonnements').detach([targetUser.id])
       await currentUser.related('abonnes').detach([targetUser.id])
 

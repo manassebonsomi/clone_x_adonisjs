@@ -6,7 +6,7 @@ import { DateTime } from 'luxon'
 export default class FollowRequestsController {
 
   async index({ auth, view }: HttpContext) {
-    // On récupère l'utilisateur connecté (le destinataire des demandes)
+    // On récupère l'utilisateur connecté
     const user = auth.user!
 
     const requests = await FollowRequest.query()

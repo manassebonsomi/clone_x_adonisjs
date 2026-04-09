@@ -16,16 +16,16 @@ export default class SearchesController {
     let tweetResults: Tweet[] = []
 
     if (query && query.length > 0) {
-      // 1. Recherche des utilisateurs
+      // Recherche des utilisateurs
       userResults = await User.query()
         .where((builder) => {
           builder
             .where('full_name', 'like', `%${query}%`)
             .orWhere('pseudo', 'like', `%${query}%`)
         })
-        .limit(5) // On limite pour laisser de la place aux tweets
+        .limit(5)
 
-      // 2. Recherche des tweets
+      // Recherche des tweets
       tweetResults = await Tweet.query()
         .where('contenu', 'like', `%${query}%`)
         .preload('user')

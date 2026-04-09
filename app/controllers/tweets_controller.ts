@@ -11,15 +11,6 @@ export default class TweetsController {
 
     async store({ request, response, auth, session }: HttpContext) {
 
-    // Validation du contenu
-    /*
-    const validation = vine.compile(
-      vine.object({
-        contenu: vine.string().trim().minLength(2).maxLength(280),
-      })
-    )
-    */
-
     let payload: { contenu: string; }
     try {
        payload = await request.validateUsing(validation)
@@ -27,13 +18,6 @@ export default class TweetsController {
       session.flash('error.contenu', 'Contenu Invalide.')
       return response.redirect().back()
       }
-    //  Création du tweet lié à l'utilisateur connecté
-    /*
-    await Tweet.create({
-      contenu: payload.contenu,
-      idUser: auth.user!.id,
-    })
-      */
 
     const tweet = new Tweet()
     tweet.contenu = payload.contenu
@@ -47,14 +31,14 @@ export default class TweetsController {
     if (tags) {
       const hashtagIds = []
       for (let tag of tags) {
-        const name = tag.substring(1).toLowerCase() // on retire le # et on passe en minuscule
+        const name = tag.substring(1).toLowerCase()
 
         // On récupère le hashtag s'il existe, sinon on le crée
         const hashtag = await Hashtag.firstOrCreate({ name }, { name })
         hashtagIds.push(hashtag.id)
       }
 
-      // On lie le tweet aux hashtags via la table pivot (méthode attach de Lucid)
+      // On lie le tweet aux hashtags via la table pivot
       await tweet.related('hashtags').attach(hashtagIds)
     }
 

@@ -32,7 +32,7 @@ export default class FollowsController {
       .first()
 
     if (pendingRequest) {
-      // Si demande existante -> On l'annule (Toggle)
+      // Si demande existante, On l'annule
       await db.from('follow_requests').where('id', pendingRequest.id).delete()
       return response.redirect().back()
     }
